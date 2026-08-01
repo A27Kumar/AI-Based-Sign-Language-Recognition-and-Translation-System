@@ -1,5 +1,6 @@
 package com.signlanguage.backend.feedback.service;
 
+import com.signlanguage.backend.common.constants.AppConstants;
 import com.signlanguage.backend.feedback.dto.FeedbackRequest;
 import com.signlanguage.backend.feedback.dto.FeedbackResponse;
 import com.signlanguage.backend.feedback.entity.Feedback;
@@ -59,7 +60,7 @@ public class FeedbackServiceImpl implements FeedbackService {
         Feedback feedback = feedbackRepository
                 .findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Feedback not found."));
+                        new RuntimeException(AppConstants.FEEDBACK_NOT_FOUND));
 
         return mapToResponse(feedback);
     }
@@ -75,7 +76,7 @@ public class FeedbackServiceImpl implements FeedbackService {
         Feedback feedback = feedbackRepository
                 .findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Feedback not found."));
+                        new RuntimeException(AppConstants.FEEDBACK_NOT_FOUND));
 
         feedback.setRating(request.getRating());
         feedback.setComment(request.getComment());
@@ -95,7 +96,7 @@ public class FeedbackServiceImpl implements FeedbackService {
         Feedback feedback = feedbackRepository
                 .findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Feedback not found."));
+                        new RuntimeException(AppConstants.FEEDBACK_NOT_FOUND));
 
         feedbackRepository.delete(feedback);
     }
@@ -116,7 +117,7 @@ public class FeedbackServiceImpl implements FeedbackService {
 
         return userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found."));
+                        new RuntimeException(AppConstants.USER_NOT_FOUND));
     }
 
     /**

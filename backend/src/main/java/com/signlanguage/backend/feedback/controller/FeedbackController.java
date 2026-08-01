@@ -1,6 +1,6 @@
 package com.signlanguage.backend.feedback.controller;
 
-import com.signlanguage.backend.auth.dto.ApiResponse;
+import com.signlanguage.backend.common.response.ApiResponse;
 import com.signlanguage.backend.feedback.dto.FeedbackRequest;
 import com.signlanguage.backend.feedback.dto.FeedbackResponse;
 import com.signlanguage.backend.feedback.service.FeedbackService;

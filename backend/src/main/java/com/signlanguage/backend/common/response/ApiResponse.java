@@ -1,4 +1,4 @@
-package com.signlanguage.backend.auth.dto;
+package com.signlanguage.backend.common.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
