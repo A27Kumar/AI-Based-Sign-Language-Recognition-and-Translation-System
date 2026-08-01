@@ -1,5 +1,7 @@
 package com.signlanguage.backend.user.service;
 
+import com.signlanguage.backend.common.constants.AppConstants;
+import com.signlanguage.backend.common.exception.ResourceNotFoundException;
 import com.signlanguage.backend.user.dto.ChangePasswordRequest;
 import com.signlanguage.backend.user.dto.UpdateProfileRequest;
 import com.signlanguage.backend.user.dto.UserResponse;
@@ -48,7 +50,7 @@ public class UserServiceImpl implements UserService {
                 request.getCurrentPassword(),
                 user.getPassword())) {
 
-            throw new RuntimeException("Current password is incorrect.");
+            throw new RuntimeException(AppConstants.INVALID_PASSWORD);
         }
 
         if (!request.getNewPassword()
@@ -76,7 +78,9 @@ public class UserServiceImpl implements UserService {
 
         return userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found."));
+                  new ResourceNotFoundException(
+                     AppConstants.USER_NOT_FOUND
+                 ));
     }
 
     /**

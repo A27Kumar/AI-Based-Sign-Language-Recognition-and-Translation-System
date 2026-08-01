@@ -1,10 +1,11 @@
 package com.signlanguage.backend.auth.controller;
 
-import com.signlanguage.backend.auth.dto.ApiResponse;
 import com.signlanguage.backend.auth.dto.AuthenticationResponse;
 import com.signlanguage.backend.auth.dto.LoginRequest;
 import com.signlanguage.backend.auth.dto.RegisterRequest;
 import com.signlanguage.backend.auth.service.AuthService;
+import com.signlanguage.backend.common.response.ApiResponse;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

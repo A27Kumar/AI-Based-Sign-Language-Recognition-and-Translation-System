@@ -4,9 +4,11 @@ import com.signlanguage.backend.auth.dto.AuthenticationResponse;
 import com.signlanguage.backend.auth.dto.LoginRequest;
 import com.signlanguage.backend.auth.dto.RegisterRequest;
 import com.signlanguage.backend.auth.security.JwtService;
+import com.signlanguage.backend.common.constants.AppConstants;
 import com.signlanguage.backend.user.entity.Role;
 import com.signlanguage.backend.user.entity.User;
 import com.signlanguage.backend.user.repository.UserRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,7 +28,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthenticationResponse register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists.");
+            throw new RuntimeException(AppConstants.EMAIL_ALREADY_EXISTS);
         }
 
         User user = User.builder()

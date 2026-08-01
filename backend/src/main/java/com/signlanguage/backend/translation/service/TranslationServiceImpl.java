@@ -1,5 +1,6 @@
 package com.signlanguage.backend.translation.service;
 
+import com.signlanguage.backend.common.constants.AppConstants;
 import com.signlanguage.backend.translation.dto.TranslationRequest;
 import com.signlanguage.backend.translation.dto.TranslationResponse;
 import com.signlanguage.backend.translation.entity.Translation;
@@ -63,7 +64,7 @@ public class TranslationServiceImpl implements TranslationService {
                 translationRepository
                         .findByIdAndUser(id, user)
                         .orElseThrow(() ->
-                                new RuntimeException("Translation not found."));
+                                new RuntimeException( AppConstants.TRANSLATION_NOT_FOUND));
 
         return mapToResponse(translation);
     }
@@ -79,7 +80,7 @@ public class TranslationServiceImpl implements TranslationService {
                 translationRepository
                         .findByIdAndUser(id, user)
                         .orElseThrow(() ->
-                                new RuntimeException("Translation not found."));
+                                new RuntimeException( AppConstants.TRANSLATION_NOT_FOUND));
 
         translationRepository.delete(translation);
     }
@@ -100,7 +101,7 @@ public class TranslationServiceImpl implements TranslationService {
 
         return userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found."));
+                        new RuntimeException(AppConstants.USER_NOT_FOUND));
     }
 
     /**

@@ -1,40 +1,37 @@
 package com.signlanguage.backend.translation.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
-@Builder
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class TranslationRequest {
 
     @NotBlank(message = "Recognized text is required.")
-    @Size(max = 5000,
-            message = "Recognized text cannot exceed 5000 characters.")
+    @Size(max = 500, message = "Recognized text must not exceed 500 characters.")
     private String recognizedText;
 
     @NotBlank(message = "Translated text is required.")
-    @Size(max = 5000,
-            message = "Translated text cannot exceed 5000 characters.")
+    @Size(max = 500, message = "Translated text must not exceed 500 characters.")
     private String translatedText;
 
     @NotBlank(message = "Language is required.")
-    @Size(max = 30,
-            message = "Language cannot exceed 30 characters.")
+    @Size(max = 50, message = "Language name must not exceed 50 characters.")
     private String language;
 
-    @NotNull(message = "Confidence is required.")
-    @Min(value = 0,
-            message = "Confidence cannot be less than 0.")
-    @Max(value = 100,
-            message = "Confidence cannot be greater than 100.")
+    @NotNull(message = "Confidence score is required.")
+    @DecimalMin(value = "0.0", message = "Confidence must be at least 0.")
+    @DecimalMax(value = "100.0", message = "Confidence cannot exceed 100.")
     private Double confidence;
 }

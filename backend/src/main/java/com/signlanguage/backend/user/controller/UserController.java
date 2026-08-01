@@ -1,6 +1,6 @@
 package com.signlanguage.backend.user.controller;
 
-import com.signlanguage.backend.auth.dto.ApiResponse;
+import com.signlanguage.backend.common.response.ApiResponse;
 import com.signlanguage.backend.user.dto.ChangePasswordRequest;
 import com.signlanguage.backend.user.dto.UpdateProfileRequest;
 import com.signlanguage.backend.user.dto.UserResponse;

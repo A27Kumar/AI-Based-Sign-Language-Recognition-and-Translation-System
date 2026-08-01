@@ -1,6 +1,6 @@
 package com.signlanguage.backend.translation.controller;
 
-import com.signlanguage.backend.auth.dto.ApiResponse;
+import com.signlanguage.backend.common.response.ApiResponse;
 import com.signlanguage.backend.translation.dto.TranslationRequest;
 import com.signlanguage.backend.translation.dto.TranslationResponse;
 import com.signlanguage.backend.translation.service.TranslationService;

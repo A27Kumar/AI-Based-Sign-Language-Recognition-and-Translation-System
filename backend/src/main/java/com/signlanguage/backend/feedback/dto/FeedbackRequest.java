@@ -7,13 +7,15 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
-@Builder
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class FeedbackRequest {
 
     @NotNull(message = "Rating is required.")
@@ -22,10 +24,7 @@ public class FeedbackRequest {
     private Integer rating;
 
     @NotBlank(message = "Comment is required.")
-    @Size(
-            min = 5,
-            max = 1000,
-            message = "Comment must be between 5 and 1000 characters."
-    )
+    @Size(min = 5, max = 1000,
+            message = "Comment must be between 5 and 1000 characters.")
     private String comment;
 }
