@@ -233,18 +233,3 @@ The application consists of:
 
 ---
 
-## Sprint 1 Deliverable
-
-Save this as:
-
-```text
-docs/SRS.md
-```
-
-or
-
-```text
-docs/Software_Requirement_Specification.pdf
-```
-
-This is a solid first version. As the project progresses, you can expand it with detailed use cases, constraints, and interface specifications if your guide asks for a more comprehensive SRS.
