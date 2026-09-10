@@ -1,0 +1,290 @@
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+  width: 100%;
+
+  margin-top: 0;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   FOOTER CONTAINER
+========================================================= */
+
+.footer-container {
+  width: 100%;
+  max-width: 1450px;
+
+  margin: 0 auto;
+
+  padding: 60px 32px 28px;
+}
+
+
+/* =========================================================
+   FOOTER GRID
+========================================================= */
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns: 1.5fr 1fr 1fr;
+
+  gap: 70px;
+}
+
+
+/* =========================================================
+   FOOTER ABOUT
+========================================================= */
+
+.footer-about {
+  max-width: 480px;
+}
+
+
+/* =========================================================
+   FOOTER LOGO
+========================================================= */
+
+.footer-logo {
+  display: inline-flex;
+
+  align-items: center;
+
+  text-decoration: none;
+
+  font-size: 27px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  color: #0f172a;
+
+  transition: color 0.25s ease;
+}
+
+
+/* AI */
+
+.footer-logo span {
+  color: #06b6d4;
+}
+
+
+/* Translator */
+
+.footer-logo strong {
+  color: #0f172a;
+
+  font-weight: 800;
+}
+
+
+/* Logo hover */
+
+.footer-logo:hover strong {
+  color: #0891b2;
+}
+
+
+/* =========================================================
+   ABOUT DESCRIPTION
+========================================================= */
+
+.footer-about p {
+  max-width: 430px;
+
+  margin: 18px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   FOOTER COLUMN
+========================================================= */
+
+.footer-column h3 {
+  margin: 0 0 18px;
+
+  color: #0f172a;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   QUICK LINKS
+========================================================= */
+
+.footer-links {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+
+.footer-links a {
+  width: fit-content;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.footer-links a:hover {
+  color: #0891b2;
+
+  transform: translateX(3px);
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.footer-contact {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+.footer-project {
+  margin: 8px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.footer-bottom {
+  margin-top: 45px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid #e2e8f0;
+
+  text-align: center;
+}
+
+
+.footer-bottom p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .footer-container {
+    padding: 50px 28px 25px;
+  }
+
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 45px;
+  }
+
+
+  .footer-about {
+    grid-column: 1 / -1;
+
+    max-width: 650px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .footer-container {
+    padding: 45px 20px 22px;
+  }
+
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+
+  .footer-logo {
+    font-size: 24px;
+  }
+
+
+  .footer-about p {
+    font-size: 13px;
+  }
+
+
+  .footer-bottom {
+    margin-top: 35px;
+
+    padding-top: 18px;
+  }
+
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+
+}

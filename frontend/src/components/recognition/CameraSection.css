@@ -1,0 +1,812 @@
+/* =========================================================
+   CAMERA CARD
+========================================================= */
+
+.camera-card {
+  width: 100%;
+  min-height: 500px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.07);
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+.camera-card:hover {
+  border-color: #cbd5e1;
+
+  box-shadow:
+    0 18px 45px rgba(15, 23, 42, 0.09);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.camera-card-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.camera-header-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   HEADER ICON
+========================================================= */
+
+.camera-header-icon {
+  width: 40px;
+
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #ecfeff;
+
+  border: 1px solid #cffafe;
+
+  color: #0891b2;
+}
+
+
+/* =========================================================
+   HEADER TEXT
+========================================================= */
+
+.camera-card-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 20px;
+
+  font-weight: 700;
+}
+
+
+.camera-card-header p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.camera-status {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+.camera-status-online {
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+
+  color: #16a34a;
+}
+
+
+.camera-status-offline {
+  background: #fef2f2;
+
+  border-color: #fecaca;
+
+  color: #dc2626;
+}
+
+
+/* =========================================================
+   STATUS DOT
+========================================================= */
+
+.camera-status-dot {
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+
+.camera-dot-online {
+  background: #22c55e;
+
+  animation: cameraPulse 1.6s infinite;
+}
+
+
+.camera-dot-offline {
+  background: #ef4444;
+}
+
+
+@keyframes cameraPulse {
+
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 1;
+  }
+
+}
+
+
+/* =========================================================
+   CAMERA PREVIEW
+========================================================= */
+
+.camera-preview {
+  position: relative;
+
+  width: 100%;
+
+  height: 500px;
+
+  overflow: hidden;
+
+  background: #f8fafc;
+}
+
+
+/* =========================================================
+   LIVE CAMERA
+========================================================= */
+
+.camera-live-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  height: 100%;
+}
+
+
+.camera-video {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  background: #0f172a;
+}
+
+
+/* =========================================================
+   CAMERA OVERLAY
+========================================================= */
+
+.camera-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   GRADIENTS
+========================================================= */
+
+.camera-gradient-top {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 90px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0.45),
+      transparent
+    );
+}
+
+
+.camera-gradient-bottom {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 90px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.45),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   SCANNING FRAME
+========================================================= */
+
+.camera-scan-frame {
+  position: absolute;
+
+  inset: 48px;
+
+  border: 1px solid rgba(34, 211, 238, 0.45);
+
+  border-radius: 18px;
+}
+
+
+/* =========================================================
+   SCAN CORNERS
+========================================================= */
+
+.scan-corner {
+  position: absolute;
+
+  width: 30px;
+
+  height: 30px;
+
+  border-color: #06b6d4;
+
+  border-style: solid;
+}
+
+
+.scan-corner-tl {
+  top: 48px;
+  left: 48px;
+
+  border-width: 2px 0 0 2px;
+
+  border-radius: 8px 0 0 0;
+}
+
+
+.scan-corner-tr {
+  top: 48px;
+  right: 48px;
+
+  border-width: 2px 2px 0 0;
+
+  border-radius: 0 8px 0 0;
+}
+
+
+.scan-corner-bl {
+  bottom: 48px;
+  left: 48px;
+
+  border-width: 0 0 2px 2px;
+
+  border-radius: 0 0 0 8px;
+}
+
+
+.scan-corner-br {
+  right: 48px;
+  bottom: 48px;
+
+  border-width: 0 2px 2px 0;
+
+  border-radius: 0 0 8px 0;
+}
+
+
+/* =========================================================
+   LIVE BADGE
+========================================================= */
+
+.camera-live-badge {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  background: rgba(15, 23, 42, 0.72);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(8px);
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+}
+
+
+.camera-live-dot {
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #f87171;
+
+  animation: cameraPulse 1.2s infinite;
+}
+
+
+/* =========================================================
+   UPLOADED IMAGE
+========================================================= */
+
+.camera-upload-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 24px;
+
+  background: #f8fafc;
+}
+
+
+.camera-upload-image {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+  border-radius: 12px;
+}
+
+
+.camera-upload-badge {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border: 1px solid #bae6fd;
+
+  color: #0891b2;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 18px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.camera-empty-state {
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 24px;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   EMPTY ICON
+========================================================= */
+
+.camera-empty-icon {
+  width: 96px;
+
+  height: 96px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 24px;
+
+  background: #ecfeff;
+
+  border: 1px solid #cffafe;
+
+  color: #0891b2;
+
+  box-shadow:
+    0 12px 30px rgba(6, 182, 212, 0.08);
+}
+
+
+/* =========================================================
+   EMPTY TEXT
+========================================================= */
+
+.camera-empty-state h3 {
+  margin: 28px 0 0;
+
+  color: #0f172a;
+
+  font-size: 28px;
+
+  font-weight: 800;
+}
+
+
+.camera-empty-state p {
+  max-width: 460px;
+
+  margin: 12px 0 0;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   WAITING STATUS
+========================================================= */
+
+.camera-waiting {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 22px;
+
+  padding: 10px 15px;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+
+.camera-waiting > span:first-child {
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #06b6d4;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.camera-card-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 14px 24px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+.camera-card-footer p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+
+.camera-ready {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  flex-shrink: 0;
+}
+
+
+.camera-ready span:first-child {
+  width: 6px;
+
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #06b6d4;
+}
+
+
+.camera-ready span:last-child {
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .camera-preview {
+    height: 460px;
+  }
+
+
+  .camera-scan-frame {
+    inset: 40px;
+  }
+
+
+  .scan-corner-tl {
+    top: 40px;
+    left: 40px;
+  }
+
+
+  .scan-corner-tr {
+    top: 40px;
+    right: 40px;
+  }
+
+
+  .scan-corner-bl {
+    bottom: 40px;
+    left: 40px;
+  }
+
+
+  .scan-corner-br {
+    right: 40px;
+    bottom: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .camera-card {
+    border-radius: 20px;
+  }
+
+
+  .camera-card-header {
+    padding: 16px;
+
+    gap: 12px;
+  }
+
+
+  .camera-header-icon {
+    width: 36px;
+
+    height: 36px;
+  }
+
+
+  .camera-card-header h2 {
+    font-size: 17px;
+  }
+
+
+  .camera-card-header p {
+    font-size: 11px;
+  }
+
+
+  .camera-status {
+    padding: 7px 9px;
+
+    font-size: 10px;
+  }
+
+
+  .camera-preview {
+    height: 380px;
+  }
+
+
+  .camera-scan-frame {
+    inset: 28px;
+
+    border-radius: 14px;
+  }
+
+
+  .scan-corner-tl {
+    top: 28px;
+    left: 28px;
+  }
+
+
+  .scan-corner-tr {
+    top: 28px;
+    right: 28px;
+  }
+
+
+  .scan-corner-bl {
+    bottom: 28px;
+    left: 28px;
+  }
+
+
+  .scan-corner-br {
+    right: 28px;
+    bottom: 28px;
+  }
+
+
+  .camera-live-badge {
+    top: 14px;
+    left: 14px;
+  }
+
+
+  .camera-empty-icon {
+    width: 80px;
+
+    height: 80px;
+  }
+
+
+  .camera-empty-state h3 {
+    margin-top: 22px;
+
+    font-size: 23px;
+  }
+
+
+  .camera-empty-state p {
+    font-size: 13px;
+  }
+
+
+  .camera-card-footer {
+    padding: 12px 16px;
+  }
+
+
+  .camera-card-footer p {
+    font-size: 10px;
+  }
+
+}

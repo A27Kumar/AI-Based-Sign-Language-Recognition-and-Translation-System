@@ -5,112 +5,149 @@ import {
 } from "lucide-react";
 
 import AuthLogo from "./AuthLogo";
+import "./AuthBanner.css";
 
 const AuthBanner = () => {
   return (
-    <div className="relative h-full flex items-center">
+    <div className="auth-banner">
 
-      {/* Decorative Glow */}
-      <div className="absolute -top-32 -right-32 w-[380px] h-[380px] rounded-full border-[60px] border-cyan-400/5 blur-sm pointer-events-none" />
+      {/* =====================================================
+          DECORATIVE BACKGROUND
+      ====================================================== */}
 
-      <div className="absolute -bottom-32 -left-32 w-[400px] h-[250px] rounded-full bg-cyan-400/10 blur-[90px] pointer-events-none" />
+      <div className="auth-banner-ring" />
 
-      <div className="relative z-10 w-full">
+      <div className="auth-banner-glow" />
 
-        {/* Logo */}
+
+      <div className="auth-banner-content">
+
+        {/* =====================================================
+            LOGO
+        ====================================================== */}
+
         <AuthLogo />
 
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 mt-8 px-4 py-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 text-cyan-400 text-xs sm:text-sm font-medium">
+
+        {/* =====================================================
+            BADGE
+        ====================================================== */}
+
+        <div className="auth-banner-badge">
+
           <Sparkles size={15} />
-          AI Powered Communication
+
+          <span>
+            Indian Sign Language Communication
+          </span>
+
         </div>
 
-        {/* Heading */}
-        <h1 className="mt-7 text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.12] tracking-tight">
+
+        {/* =====================================================
+            HEADING
+        ====================================================== */}
+
+        <h1 className="auth-banner-title">
 
           Welcome to
 
           <br />
 
-          <span className="text-cyan-400 drop-shadow-[0_0_22px_rgba(34,211,238,0.35)]">
-            AI Sign Language
+          <span className="auth-banner-highlight">
+            Indian Sign Language
           </span>
 
           <br />
 
-          <span className="text-white">
+          <span className="auth-banner-dark">
             Recognition
           </span>
 
         </h1>
 
-        {/* Description */}
-        <p className="mt-6 max-w-[520px] text-base sm:text-lg leading-7 text-slate-400">
-          Experience real-time AI powered communication
-          with accurate sign language recognition and
-          seamless translation.
+
+        {/* =====================================================
+            DESCRIPTION
+        ====================================================== */}
+
+        <p className="auth-banner-description">
+          Experience real-time communication with accurate
+          Indian Sign Language recognition and seamless
+          translation.
         </p>
 
-        {/* Stats */}
-        <div className="mt-9 flex flex-wrap items-center gap-8">
+
+        {/* =====================================================
+            STATS
+        ====================================================== */}
+
+        <div className="auth-banner-stats">
 
           {/* Accuracy */}
-          <div className="flex items-center gap-3">
 
-            <div className="w-12 h-12 rounded-xl border border-cyan-400/30 bg-cyan-400/10 flex items-center justify-center shrink-0">
-              <Zap
-                size={23}
-                className="text-cyan-400"
-              />
+          <div className="auth-stat">
+
+            <div className="auth-stat-icon">
+              <Zap size={23} />
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white leading-none">
+
+              <h3>
                 98%
               </h3>
 
-              <p className="text-xs text-slate-400 mt-1">
+              <p>
                 Recognition Accuracy
               </p>
+
             </div>
 
           </div>
 
-          {/* AI */}
-          <div className="flex items-center gap-3">
 
-            <div className="w-12 h-12 rounded-xl border border-cyan-400/30 bg-cyan-400/10 flex items-center justify-center shrink-0">
-              <ShieldCheck
-                size={23}
-                className="text-cyan-400"
-              />
+          {/* Indian Sign Language */}
+
+          <div className="auth-stat">
+
+            <div className="auth-stat-icon">
+              <ShieldCheck size={23} />
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white leading-none">
-                AI
+
+              <h3>
+                ISL
               </h3>
 
-              <p className="text-xs text-slate-400 mt-1">
-                Powered System
+              <p>
+                Recognition System
               </p>
+
             </div>
 
           </div>
 
         </div>
 
-        {/* Bottom line */}
-        <div className="mt-8 flex items-center gap-2 text-xs text-slate-500">
 
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+        {/* =====================================================
+            BOTTOM STATUS
+        ====================================================== */}
 
-          Fast • Accurate • Accessible Communication
+        <div className="auth-banner-status">
+
+          <span className="auth-status-dot" />
+
+          <span>
+            Fast • Accurate • Accessible Communication
+          </span>
 
         </div>
 
       </div>
+
     </div>
   );
 };

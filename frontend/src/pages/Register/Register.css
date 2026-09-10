@@ -1,0 +1,298 @@
+/* =========================================================
+   REGISTER PAGE
+========================================================= */
+
+.register-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 45px 32px;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(6, 182, 212, 0.09),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(59, 130, 246, 0.08),
+      transparent 30%
+    ),
+    #f8fafc;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND DECORATION
+========================================================= */
+
+.register-bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(5px);
+}
+
+.register-bg-shape-one {
+  width: 380px;
+  height: 380px;
+
+  top: -180px;
+  left: -140px;
+
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.register-bg-shape-two {
+  width: 420px;
+  height: 420px;
+
+  right: -180px;
+  bottom: -200px;
+
+  background: rgba(59, 130, 246, 0.07);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.register-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1320px;
+  min-height: 700px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, 0.1),
+    0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================================
+   LEFT SIDE
+========================================================= */
+
+.register-left {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  padding: 60px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ecfeff 0%,
+      #f0f9ff 48%,
+      #eef2ff 100%
+    );
+
+  border-right: 1px solid #e2e8f0;
+}
+
+
+/* Cyan decoration */
+
+.register-left::before {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  top: -100px;
+  right: -90px;
+
+  border-radius: 50%;
+
+  background: rgba(6, 182, 212, 0.1);
+}
+
+
+/* Blue decoration */
+
+.register-left::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  left: -150px;
+  bottom: -160px;
+
+  border-radius: 50%;
+
+  background: rgba(59, 130, 246, 0.07);
+}
+
+
+.register-left-glow {
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: rgba(6, 182, 212, 0.08);
+
+  filter: blur(90px);
+
+  pointer-events: none;
+}
+
+
+.register-banner-wrapper {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.register-right {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px;
+
+  background: #ffffff;
+}
+
+
+/* Small decorative gradient */
+
+.register-right::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  top: -120px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: rgba(6, 182, 212, 0.05);
+
+  pointer-events: none;
+}
+
+
+.register-form-wrapper {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 440px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .register-page {
+    padding: 35px 24px;
+  }
+
+  .register-container {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
+
+  .register-left {
+    min-height: 360px;
+
+    padding: 45px;
+
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .register-right {
+    padding: 55px 45px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .register-page {
+    align-items: flex-start;
+
+    padding: 20px 14px;
+
+    background: #f8fafc;
+  }
+
+  .register-container {
+    min-height: auto;
+
+    border-radius: 22px;
+  }
+
+  .register-left {
+    min-height: 300px;
+
+    padding: 32px 24px;
+  }
+
+  .register-right {
+    padding: 40px 24px;
+  }
+
+  .register-form-wrapper {
+    max-width: 100%;
+  }
+}

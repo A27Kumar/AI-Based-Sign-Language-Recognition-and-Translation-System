@@ -1,0 +1,104 @@
+/* =========================================================
+   AUTH LOGO
+========================================================= */
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  text-decoration: none;
+
+  transition: transform 0.25s ease;
+}
+
+.auth-logo:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   LOGO ICON
+========================================================= */
+
+.auth-logo-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: linear-gradient(
+    135deg,
+    #06b6d4,
+    #0891b2
+  );
+
+  color: #ffffff;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  box-shadow:
+    0 8px 20px rgba(6, 182, 212, 0.20);
+}
+
+
+/* =========================================================
+   LOGO TEXT
+========================================================= */
+
+.auth-logo-content h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 24px;
+
+  line-height: 1.1;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+}
+
+
+.auth-logo-content p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .auth-logo-icon {
+    width: 44px;
+    height: 44px;
+
+    font-size: 20px;
+  }
+
+  .auth-logo-content h2 {
+    font-size: 21px;
+  }
+
+  .auth-logo-content p {
+    font-size: 11px;
+  }
+
+}

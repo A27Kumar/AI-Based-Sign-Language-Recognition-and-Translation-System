@@ -1,0 +1,195 @@
+/* =========================================================
+   RECOGNITION PAGE
+========================================================= */
+
+.recognition-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #ffffff;
+  color: #0f172a;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.recognition-container {
+  width: 100%;
+  max-width: 1550px;
+
+  margin: 0 auto;
+
+  padding: 48px 32px 0;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.recognition-header-wrapper {
+  width: 100%;
+
+  margin-bottom: 42px;
+}
+
+
+/* =========================================================
+   CAMERA + RESULT WORKSPACE
+========================================================= */
+
+.recognition-workspace {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(420px, 0.85fr);
+
+  gap: 32px;
+
+  align-items: stretch;
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+.recognition-camera {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.recognition-result {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.recognition-controls-wrapper {
+  width: 100%;
+
+  margin-top: 42px;
+}
+
+
+/* =========================================================
+   BOTTOM SPACE
+========================================================= */
+
+.recognition-bottom-space {
+  height: 80px;
+}
+
+
+/* =========================================================
+   LARGE SCREEN
+========================================================= */
+
+@media (min-width: 1600px) {
+
+  .recognition-container {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .recognition-container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .recognition-workspace {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .recognition-container {
+    padding: 40px 24px 0;
+  }
+
+
+  .recognition-header-wrapper {
+    margin-bottom: 32px;
+  }
+
+
+  .recognition-workspace {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+  }
+
+
+  .recognition-controls-wrapper {
+    margin-top: 34px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .recognition-container {
+    padding: 30px 16px 0;
+  }
+
+
+  .recognition-header-wrapper {
+    margin-bottom: 26px;
+  }
+
+
+  .recognition-workspace {
+    gap: 22px;
+  }
+
+
+  .recognition-controls-wrapper {
+    margin-top: 28px;
+  }
+
+
+  .recognition-bottom-space {
+    height: 55px;
+  }
+
+}

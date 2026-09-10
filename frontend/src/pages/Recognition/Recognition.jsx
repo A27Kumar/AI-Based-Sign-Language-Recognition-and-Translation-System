@@ -7,6 +7,8 @@ import CameraSection from "../../components/recognition/CameraSection";
 import ResultPanel from "../../components/recognition/ResultPanel";
 import ControlPanel from "../../components/recognition/ControlPanel";
 
+import "./Recognition.css";
+
 const Recognition = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -26,7 +28,7 @@ const Recognition = () => {
   });
 
   /* =========================================================
-     OPEN UPLOAD FROM DASHBOARD
+     OPEN IMAGE UPLOAD FROM DASHBOARD
   ========================================================== */
 
   useEffect(() => {
@@ -43,6 +45,7 @@ const Recognition = () => {
       });
     }
   }, [location, navigate]);
+
 
   /* =========================================================
      START CAMERA
@@ -61,11 +64,16 @@ const Recognition = () => {
       }
 
       setIsCameraOn(true);
+
     } catch (error) {
-      console.error(error);
-      alert("Unable to access camera.");
+      console.error("Camera Error:", error);
+
+      alert(
+        "Unable to access camera. Please allow camera permission."
+      );
     }
   };
+
 
   /* =========================================================
      STOP CAMERA
@@ -73,9 +81,10 @@ const Recognition = () => {
 
   const stopCamera = () => {
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => {
-        track.stop();
-      });
+
+      streamRef.current
+        .getTracks()
+        .forEach((track) => track.stop());
 
       streamRef.current = null;
     }
@@ -87,11 +96,13 @@ const Recognition = () => {
     setIsCameraOn(false);
   };
 
+
   /* =========================================================
      PREDICT
   ========================================================== */
 
   const handlePredict = async () => {
+
     if (!uploadedImage && !isCameraOn) {
       alert("Please start camera or upload an image.");
       return;
@@ -102,22 +113,54 @@ const Recognition = () => {
       loading: true,
     }));
 
+
+    // ========================================================
+    // BACKEND API:
+    //
+    // Replace this temporary prediction with the actual
+    // backend API call when the ML/FastAPI endpoint is ready.
+    //
+    // Example:
+    //
+    // const response = await fetch(
+    //   "YOUR_BACKEND_RECOGNITION_API_URL",
+    //   {
+    //     method: "POST",
+    //     body: formData,
+    //   }
+    // );
+    //
+    // Expected response:
+    //
+    // {
+    //   text: "Hello",
+    //   confidence: "98%",
+    //   translation: "नमस्ते"
+    // }
+    //
+    // ========================================================
+
+
     // Temporary prediction
     setTimeout(() => {
+
       setPrediction({
         text: "Hello",
         confidence: "98%",
         translation: "",
         loading: false,
       });
+
     }, 1500);
   };
+
 
   /* =========================================================
      CLEAR EVERYTHING
   ========================================================== */
 
   const handleClear = () => {
+
     stopCamera();
 
     setUploadedImage(null);
@@ -130,35 +173,62 @@ const Recognition = () => {
     });
   };
 
+
   /* =========================================================
      COPY RESULT
   ========================================================== */
 
   const handleCopy = async () => {
+
     if (!prediction.text) {
       alert("Nothing to copy!");
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(prediction.text);
+
+      await navigator.clipboard.writeText(
+        prediction.text
+      );
 
       alert("Copied successfully!");
+
     } catch (error) {
-      console.error(error);
+
+      console.error("Copy Error:", error);
+
       alert("Copy failed!");
     }
   };
+
 
   /* =========================================================
      TRANSLATE
   ========================================================== */
 
   const handleTranslate = () => {
+
     if (!prediction.text) {
       alert("Please predict something first.");
       return;
     }
+
+
+    // ========================================================
+    // BACKEND API:
+    //
+    // Later this can call the translation API.
+    //
+    // Example:
+    // POST /api/translate
+    //
+    // Send:
+    // {
+    //   text: prediction.text
+    // }
+    //
+    // ========================================================
+
 
     setPrediction((prev) => ({
       ...prev,
@@ -166,19 +236,22 @@ const Recognition = () => {
     }));
   };
 
+
   /* =========================================================
      SPEAK
   ========================================================== */
 
   const handleSpeak = () => {
+
     if (!prediction.text) {
       alert("Please predict something first.");
       return;
     }
 
-    const speech = new SpeechSynthesisUtterance(
-      prediction.text
-    );
+    const speech =
+      new SpeechSynthesisUtterance(
+        prediction.text
+      );
 
     speech.lang = "en-US";
     speech.rate = 1;
@@ -186,65 +259,40 @@ const Recognition = () => {
     speech.volume = 1;
 
     window.speechSynthesis.cancel();
+
     window.speechSynthesis.speak(speech);
   };
+
 
   /* =========================================================
      PAGE
   ========================================================== */
 
   return (
-    <main
-      className="
-        min-h-screen
-        w-full
-        bg-slate-950
-        text-white
-        overflow-x-hidden
-        overflow-y-auto
-      "
-    >
+    <main className="recognition-page">
 
-      <div
-        className="
-          w-full
-          min-h-screen
-          px-6
-          sm:px-8
-          lg:px-10
-          xl:px-14
-          2xl:px-20
-          py-10
-          sm:py-12
-          lg:py-14
-          pb-16
-        "
-      >
+      <div className="recognition-container">
 
-        {/* ================= HEADER ================= */}
 
-        <section className="mb-12">
+        {/* =====================================================
+            HEADER
+        ====================================================== */}
+
+        <section className="recognition-header-wrapper">
           <RecognitionHeader />
         </section>
 
 
-        {/* ================= CAMERA + RESULT ================= */}
+        {/* =====================================================
+            CAMERA + RESULT
+        ====================================================== */}
 
-        <section
-          className="
-            w-full
-            grid
-            grid-cols-1
-            xl:grid-cols-[minmax(0,1.35fr)_minmax(420px,0.85fr)]
-            gap-8
-            xl:gap-10
-            items-stretch
-          "
-        >
+        <section className="recognition-workspace">
+
 
           {/* ================= CAMERA ================= */}
 
-          <div className="min-w-0 w-full">
+          <div className="recognition-camera">
 
             <CameraSection
               videoRef={videoRef}
@@ -258,7 +306,7 @@ const Recognition = () => {
 
           {/* ================= RESULT ================= */}
 
-          <div className="min-w-0 w-full">
+          <div className="recognition-result">
 
             <ResultPanel
               prediction={prediction}
@@ -268,22 +316,22 @@ const Recognition = () => {
 
         </section>
 
-        {/* ================= IMAGE UPLOAD ================= */}
 
-          <ImageUpload
-            ref={imageUploadRef}
-            onImageSelect={setUploadedImage}
-          />
+        {/* =====================================================
+            IMAGE UPLOAD
+        ====================================================== */}
 
-
-        {/* ================= SPACE BEFORE CONTROLS ================= */}
-
-        <div className="h-12 sm:h-14 lg:h-16" />
+        <ImageUpload
+          ref={imageUploadRef}
+          onImageSelect={setUploadedImage}
+        />
 
 
-        {/* ================= CONTROLS ================= */}
+        {/* =====================================================
+            CONTROLS
+        ====================================================== */}
 
-        <section className="w-full">
+        <section className="recognition-controls-wrapper">
 
           <ControlPanel
             startCamera={startCamera}
@@ -308,9 +356,11 @@ const Recognition = () => {
         </section>
 
 
-        {/* ================= BOTTOM SPACE ================= */}
+        {/* =====================================================
+            BOTTOM SPACE
+        ====================================================== */}
 
-        <div className="h-16 sm:h-20" />
+        <div className="recognition-bottom-space" />
 
       </div>
 
