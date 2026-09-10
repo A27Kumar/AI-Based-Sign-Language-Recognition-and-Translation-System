@@ -1,0 +1,205 @@
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  position: relative;
+  z-index: 50;
+
+  width: 100%;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   NAVBAR CONTAINER
+========================================================= */
+
+.navbar-container {
+  width: 100%;
+  max-width: 1500px;
+
+  height: 80px;
+
+  margin: 0 auto;
+
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.navbar-logo {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+
+  text-decoration: none;
+
+  font-size: 30px;
+  font-weight: 900;
+
+  letter-spacing: -0.8px;
+
+  transition: transform 0.25s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.03);
+}
+
+
+.navbar-logo-ai {
+  color: #06b6d4;
+}
+
+
+.navbar-logo-text {
+  color: #0f172a;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar-links {
+  display: none;
+
+  align-items: center;
+
+  gap: 40px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.navbar-link {
+  position: relative;
+
+  padding: 8px 0;
+
+  color: #475569;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.navbar-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: #06b6d4;
+
+  transition: width 0.25s ease;
+}
+
+
+.navbar-link:hover {
+  color: #06b6d4;
+
+  transform: translateY(-1px);
+}
+
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   AUTH BUTTONS
+========================================================= */
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (min-width: 768px) {
+
+  .navbar-container {
+    padding: 0 32px;
+  }
+
+  .navbar-links {
+    display: flex;
+  }
+
+}
+
+
+@media (min-width: 1024px) {
+
+  .navbar-container {
+    padding: 0 40px;
+  }
+
+  .navbar-links {
+    gap: 46px;
+  }
+
+}
+
+
+@media (min-width: 1280px) {
+
+  .navbar-container {
+    padding: 0 56px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .navbar-container {
+    height: 70px;
+
+    padding: 0 18px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .navbar-auth {
+    gap: 7px;
+  }
+
+}

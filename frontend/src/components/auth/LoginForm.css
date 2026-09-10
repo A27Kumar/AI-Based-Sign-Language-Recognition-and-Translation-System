@@ -1,0 +1,487 @@
+/* =========================================================
+   LOGIN FORM
+========================================================= */
+
+.login-form {
+  width: 100%;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.login-form-header {
+  margin-bottom: 30px;
+}
+
+
+.login-form-line {
+  width: 48px;
+  height: 4px;
+
+  margin-bottom: 20px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #06b6d4,
+    #3b82f6
+  );
+
+  box-shadow:
+    0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+
+.login-form-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: clamp(30px, 3vw, 38px);
+
+  line-height: 1.2;
+
+  font-weight: 800;
+
+  letter-spacing: -0.8px;
+}
+
+
+.login-form-header p {
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.login-form-fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   FIELD
+========================================================= */
+
+.login-field {
+  width: 100%;
+}
+
+
+.login-field label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #334155;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   PASSWORD HEADER
+========================================================= */
+
+.login-password-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+
+.login-password-header label {
+  margin-bottom: 0;
+}
+
+
+.forgot-password {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #0891b2;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease;
+}
+
+
+.forgot-password:hover {
+  color: #0369a1;
+}
+
+
+/* =========================================================
+   INPUT WRAPPER
+========================================================= */
+
+.login-input-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+.login-input-icon {
+  position: absolute;
+
+  left: 15px;
+  top: 50%;
+
+  z-index: 3;
+
+  transform: translateY(-50%);
+
+  color: #94a3b8;
+
+  pointer-events: none;
+
+  transition:
+    color 0.2s ease;
+}
+
+
+.login-input-wrapper:focus-within .login-input-icon {
+  color: #0891b2;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.login-input {
+  width: 100% !important;
+
+  height: 50px !important;
+
+  padding-left: 46px !important;
+  padding-right: 16px !important;
+
+  border: 1px solid #cbd5e1 !important;
+
+  border-radius: 12px !important;
+
+  background: #f8fafc !important;
+
+  color: #0f172a !important;
+
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.login-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+
+.login-input:hover {
+  border-color: #94a3b8 !important;
+
+  background: #ffffff !important;
+}
+
+
+.login-input:focus {
+  border-color: #06b6d4 !important;
+
+  background: #ffffff !important;
+
+  box-shadow:
+    0 0 0 3px rgba(6, 182, 212, 0.10) !important;
+}
+
+
+/* Password input extra space */
+
+.login-password-input {
+  padding-right: 48px !important;
+}
+
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+  position: absolute;
+
+  right: 14px;
+  top: 50%;
+
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  border: none;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease;
+}
+
+
+.password-toggle:hover {
+  color: #0891b2;
+}
+
+
+/* =========================================================
+   REMEMBER ME
+========================================================= */
+
+.remember-wrapper {
+  display: flex;
+  align-items: center;
+
+  padding-top: 1px;
+}
+
+
+.remember-label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+
+.remember-checkbox {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: #06b6d4;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.login-error {
+  padding: 12px 14px;
+
+  border: 1px solid rgba(239, 68, 68, 0.20);
+
+  border-radius: 10px;
+
+  background: rgba(239, 68, 68, 0.06);
+
+  color: #dc2626;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SIGN IN BUTTON
+========================================================= */
+
+.login-submit-button {
+  width: 100% !important;
+
+  height: 50px !important;
+
+  margin-top: 4px !important;
+
+  border-radius: 12px !important;
+
+  font-size: 15px !important;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 8px 20px rgba(6, 182, 212, 0.18);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.login-submit-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 25px rgba(6, 182, 212, 0.22);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin: 28px 0;
+}
+
+
+.login-divider div {
+  flex: 1;
+
+  height: 1px;
+
+  background: #e2e8f0;
+}
+
+
+.login-divider span {
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   REGISTER
+========================================================= */
+
+.login-register-text {
+  margin: 0;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+
+.login-register-link {
+  color: #0891b2;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease;
+}
+
+
+.login-register-link:hover {
+  color: #0369a1;
+
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+.login-security {
+  margin: 18px 0 0;
+
+  text-align: center;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .login-form-header {
+    margin-bottom: 25px;
+  }
+
+  .login-form-header h2 {
+    font-size: 30px;
+  }
+
+  .login-form-header p {
+    font-size: 14px;
+  }
+
+  .login-form-fields {
+    gap: 17px;
+  }
+
+  .login-input {
+    height: 48px !important;
+  }
+
+  .login-submit-button {
+    height: 48px !important;
+  }
+
+}

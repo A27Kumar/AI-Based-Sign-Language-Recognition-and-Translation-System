@@ -1,6 +1,8 @@
 import { Camera, ScanLine } from "lucide-react";
 import { useEffect } from "react";
 
+import "./CameraSection.css";
+
 const CameraSection = ({
   videoRef,
   streamRef,
@@ -8,107 +10,81 @@ const CameraSection = ({
   uploadedImage,
 }) => {
 
+  /* =========================================================
+     CONNECT CAMERA STREAM TO VIDEO
+  ========================================================== */
+
   useEffect(() => {
+
     if (
       isCameraOn &&
       videoRef.current &&
       streamRef.current
     ) {
-      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.srcObject =
+        streamRef.current;
     }
+
   }, [isCameraOn, videoRef, streamRef]);
 
 
   return (
-    <div className="
-      w-full
-      h-full
-      min-h-[500px]
-      bg-slate-900
-      border
-      border-slate-800
-      rounded-3xl
-      overflow-hidden
-      shadow-xl
-    ">
+    <div className="camera-card">
+
 
       {/* =====================================================
           HEADER
       ====================================================== */}
-      <div className="
-        flex
-        items-center
-        justify-between
-        px-6
-        sm:px-7
-        py-5
-        border-b
-        border-slate-800
-      ">
 
-        <div className="flex items-center gap-3">
+      <div className="camera-card-header">
 
-          <div className="
-            w-10
-            h-10
-            rounded-xl
-            bg-cyan-500/10
-            border
-            border-cyan-400/10
-            flex
-            items-center
-            justify-center
-          ">
-            <Camera
-              size={19}
-              className="text-cyan-400"
-            />
+        <div className="camera-header-left">
+
+          <div className="camera-header-icon">
+
+            <Camera size={19} />
+
           </div>
 
 
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-white">
+
+            <h2>
               Live Camera
             </h2>
 
-            <p className="text-slate-500 text-xs sm:text-sm mt-1">
-              Real-time gesture detection
+            <p>
+              Real-time Indian Sign Language detection
             </p>
+
           </div>
 
         </div>
 
 
-        {/* Status */}
-        <div className={`
-          flex
-          items-center
-          gap-2
-          px-3
-          py-2
-          rounded-xl
-          border
-          text-xs
-          font-semibold
-          ${
+        {/* ================= CAMERA STATUS ================= */}
+
+        <div
+          className={`camera-status ${
             isCameraOn
-              ? "bg-green-500/10 border-green-500/20 text-green-400"
-              : "bg-red-500/10 border-red-500/20 text-red-400"
-          }
-        `}>
+              ? "camera-status-online"
+              : "camera-status-offline"
+          }`}
+        >
 
-          <span className={`
-            w-2
-            h-2
-            rounded-full
-            ${
+          <span
+            className={`camera-status-dot ${
               isCameraOn
-                ? "bg-green-400 animate-pulse"
-                : "bg-red-400"
-            }
-          `} />
+                ? "camera-dot-online"
+                : "camera-dot-offline"
+            }`}
+          />
 
-          {isCameraOn ? "Online" : "Offline"}
+          <span>
+            {isCameraOn
+              ? "Online"
+              : "Offline"}
+          </span>
 
         </div>
 
@@ -118,157 +94,66 @@ const CameraSection = ({
       {/* =====================================================
           CAMERA PREVIEW
       ====================================================== */}
-      <div className="
-        relative
-        h-[430px]
-        sm:h-[460px]
-        lg:h-[500px]
-        bg-slate-950
-        overflow-hidden
-      ">
 
-        {/* =================================================
+      <div className="camera-preview">
+
+
+        {/* ===================================================
             LIVE CAMERA
-        ================================================== */}
+        ==================================================== */}
+
         {isCameraOn ? (
 
-          <div className="relative w-full h-full">
+          <div className="camera-live-wrapper">
 
             <video
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              className="
-                w-full
-                h-full
-                object-cover
-              "
+              className="camera-video"
             />
 
-            {/* Camera overlay */}
-            <div className="
-              absolute
-              inset-0
-              pointer-events-none
-            ">
+
+            {/* ================= CAMERA OVERLAY ================= */}
+
+            <div className="camera-overlay">
 
               {/* Top gradient */}
-              <div className="
-                absolute
-                top-0
-                left-0
-                right-0
-                h-24
-                bg-gradient-to-b
-                from-black/40
-                to-transparent
-              " />
+
+              <div className="camera-gradient-top" />
+
 
               {/* Bottom gradient */}
-              <div className="
-                absolute
-                bottom-0
-                left-0
-                right-0
-                h-24
-                bg-gradient-to-t
-                from-black/50
-                to-transparent
-              " />
+
+              <div className="camera-gradient-bottom" />
+
 
               {/* Scanning frame */}
-              <div className="
-                absolute
-                inset-8
-                sm:inset-12
-                border
-                border-cyan-400/30
-                rounded-2xl
-              " />
+
+              <div className="camera-scan-frame" />
+
 
               {/* Corner indicators */}
-              <div className="
-                absolute
-                top-8
-                left-8
-                sm:top-12
-                sm:left-12
-                w-8
-                h-8
-                border-l-2
-                border-t-2
-                border-cyan-400
-              " />
 
-              <div className="
-                absolute
-                top-8
-                right-8
-                sm:top-12
-                sm:right-12
-                w-8
-                h-8
-                border-r-2
-                border-t-2
-                border-cyan-400
-              " />
+              <div className="scan-corner scan-corner-tl" />
 
-              <div className="
-                absolute
-                bottom-8
-                left-8
-                sm:bottom-12
-                sm:left-12
-                w-8
-                h-8
-                border-l-2
-                border-b-2
-                border-cyan-400
-              " />
+              <div className="scan-corner scan-corner-tr" />
 
-              <div className="
-                absolute
-                bottom-8
-                right-8
-                sm:bottom-12
-                sm:right-12
-                w-8
-                h-8
-                border-r-2
-                border-b-2
-                border-cyan-400
-              " />
+              <div className="scan-corner scan-corner-bl" />
+
+              <div className="scan-corner scan-corner-br" />
 
             </div>
 
 
-            {/* Live indicator */}
-            <div className="
-              absolute
-              top-5
-              left-5
-              flex
-              items-center
-              gap-2
-              px-3
-              py-2
-              rounded-xl
-              bg-black/50
-              backdrop-blur-sm
-              border
-              border-white/10
-            ">
+            {/* ================= LIVE BADGE ================= */}
 
-              <span className="
-                w-2
-                h-2
-                rounded-full
-                bg-red-400
-                animate-pulse
-              " />
+            <div className="camera-live-badge">
 
-              <span className="text-white text-xs font-semibold">
+              <span className="camera-live-dot" />
+
+              <span>
                 LIVE
               </span>
 
@@ -283,42 +168,20 @@ const CameraSection = ({
              UPLOADED IMAGE
           ================================================== */
 
-          <div className="relative w-full h-full">
+          <div className="camera-upload-wrapper">
 
             <img
               src={uploadedImage.preview}
-              alt="Uploaded sign"
-              className="
-                w-full
-                h-full
-                object-contain
-                bg-slate-950
-                p-4
-              "
+              alt="Uploaded Indian Sign Language"
+              className="camera-upload-image"
             />
 
-            <div className="
-              absolute
-              top-5
-              left-5
-              flex
-              items-center
-              gap-2
-              px-3
-              py-2
-              rounded-xl
-              bg-slate-950/80
-              backdrop-blur-sm
-              border
-              border-cyan-400/20
-            ">
 
-              <ScanLine
-                size={15}
-                className="text-cyan-400"
-              />
+            <div className="camera-upload-badge">
 
-              <span className="text-cyan-300 text-xs font-semibold">
+              <ScanLine size={15} />
+
+              <span>
                 Uploaded Image
               </span>
 
@@ -333,79 +196,32 @@ const CameraSection = ({
              EMPTY CAMERA STATE
           ================================================== */
 
-          <div className="
-            w-full
-            h-full
-            flex
-            flex-col
-            items-center
-            justify-center
-            px-6
-            text-center
-          ">
+          <div className="camera-empty-state">
 
-            <div className="
-              w-24
-              h-24
-              rounded-3xl
-              bg-cyan-500/10
-              border
-              border-cyan-400/10
-              flex
-              items-center
-              justify-center
-              shadow-[0_0_40px_rgba(34,211,238,0.08)]
-            ">
+            <div className="camera-empty-icon">
 
-              <Camera
-                size={42}
-                className="text-cyan-400"
-              />
+              <Camera size={42} />
 
             </div>
 
 
-            <h3 className="
-              text-2xl
-              sm:text-3xl
-              font-bold
-              text-white
-              mt-7
-            ">
+            <h3>
               Camera Preview
             </h3>
 
 
-            <p className="
-              text-slate-500
-              text-sm
-              sm:text-base
-              mt-3
-              max-w-md
-              leading-6
-            ">
-              Start your camera to detect sign language
+            <p>
+              Start your camera to detect Indian Sign Language
               gestures in real-time, or upload an image
               for recognition.
             </p>
 
 
-            <div className="
-              flex
-              items-center
-              gap-2
-              mt-6
-              px-4
-              py-2.5
-              rounded-xl
-              bg-slate-800/70
-              border
-              border-slate-700
-            ">
+            <div className="camera-waiting">
 
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span />
 
-              <span className="text-slate-400 text-xs sm:text-sm">
+              <span>
                 Waiting for camera input
               </span>
 
@@ -421,28 +237,20 @@ const CameraSection = ({
       {/* =====================================================
           FOOTER INFO
       ====================================================== */}
-      <div className="
-        px-6
-        sm:px-7
-        py-4
-        border-t
-        border-slate-800
-        flex
-        items-center
-        justify-between
-        gap-4
-      ">
 
-        <p className="text-slate-500 text-xs">
-          Camera input is processed for sign recognition.
+      <div className="camera-card-footer">
+
+        <p>
+          Camera input is processed for Indian Sign Language recognition.
         </p>
 
-        <div className="hidden sm:flex items-center gap-2">
 
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+        <div className="camera-ready">
 
-          <span className="text-slate-500 text-xs">
-            AI Ready
+          <span />
+
+          <span>
+            Indian Sign Language Ready
           </span>
 
         </div>

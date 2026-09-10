@@ -5,11 +5,11 @@ import {
   Lock,
   Eye,
   EyeOff,
+  ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
 
-import Button from "../ui/Button";
-import Input from "../ui/Input";
+import "./RegisterForm.css";
 
 const RegisterForm = () => {
   const navigate = useNavigate();
@@ -24,107 +24,117 @@ const RegisterForm = () => {
 
   const [error, setError] = useState("");
 
-  const handleRegister = (e) => {
+  /* =====================================================
+     REGISTER HANDLER
+  ====================================================== */
+
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     setError("");
 
-    // Empty fields
+    /* ================= FRONTEND VALIDATION ================= */
+
     if (!name || !email || !password || !confirmPassword) {
       setError("Please fill in all fields.");
       return;
     }
 
-    // Email validation
     if (!email.includes("@")) {
       setError("Please enter a valid email.");
       return;
     }
 
-    // Password validation
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
     }
 
-    // Confirm password
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
 
-    // Backend API can be connected here later
+    /* =====================================================
+       BACKEND API INTEGRATION
+
+       IMPORTANT:
+       Friend ke backend se Register API milne ke baad
+       niche API URL aur response handling add karna.
+
+       Example:
+
+       const response = await fetch("BACKEND_REGISTER_API_URL", {
+         method: "POST",
+         headers: {
+           "Content-Type": "application/json",
+         },
+         body: JSON.stringify({
+           name,
+           email,
+           password,
+         }),
+       });
+
+       const data = await response.json();
+
+       if (!response.ok) {
+         setError(data.message || "Registration failed.");
+         return;
+       }
+
+       ===================================================== */
+
+    // TEMPORARY FLOW
+    // Backend connect hone ke baad isko remove karna.
     navigate("/dashboard");
   };
 
   return (
-    <div className="w-full">
+    <div className="register-form">
 
       {/* ================= HEADING ================= */}
-      <div className="mb-7">
 
-        {/* Cyan line */}
-        <div className="w-12 h-1 rounded-full bg-cyan-400 mb-5 shadow-[0_0_12px_rgba(34,211,238,0.6)]" />
+      <div className="register-form-heading">
 
-        <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
+        <div className="register-accent-line" />
+
+        <h2>
           Create Account 🚀
         </h2>
 
-        <p className="text-slate-400 text-sm sm:text-base mt-3">
-          Create your account to start using AI Translator.
+        <p>
+          Create your account to start using ISL Translator.
         </p>
 
       </div>
 
 
       {/* ================= FORM ================= */}
+
       <form
         onSubmit={handleRegister}
-        className="space-y-4"
+        className="register-form-fields"
       >
 
-        {/* FULL NAME */}
-        <div>
+        {/* ================= FULL NAME ================= */}
 
-          <label className="block text-sm font-medium text-slate-300 mb-2">
+        <div className="register-field">
+
+          <label>
             Full Name
           </label>
 
-          <div className="relative">
+          <div className="register-input-wrapper">
 
-            <User
-              size={18}
-              className="
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                z-10
-                pointer-events-none
-              "
-            />
+            <User className="register-input-icon" size={18} />
 
-            <Input
+            <input
               type="text"
               placeholder="Enter your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-4
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              className="register-input"
             />
 
           </div>
@@ -132,48 +142,24 @@ const RegisterForm = () => {
         </div>
 
 
-        {/* EMAIL */}
-        <div>
+        {/* ================= EMAIL ================= */}
 
-          <label className="block text-sm font-medium text-slate-300 mb-2">
+        <div className="register-field">
+
+          <label>
             Email Address
           </label>
 
-          <div className="relative">
+          <div className="register-input-wrapper">
 
-            <Mail
-              size={18}
-              className="
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                z-10
-                pointer-events-none
-              "
-            />
+            <Mail className="register-input-icon" size={18} />
 
-            <Input
+            <input
               type="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-4
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              className="register-input"
             />
 
           </div>
@@ -181,63 +167,30 @@ const RegisterForm = () => {
         </div>
 
 
-        {/* PASSWORD */}
-        <div>
+        {/* ================= PASSWORD ================= */}
 
-          <label className="block text-sm font-medium text-slate-300 mb-2">
+        <div className="register-field">
+
+          <label>
             Password
           </label>
 
-          <div className="relative">
+          <div className="register-input-wrapper">
 
-            <Lock
-              size={18}
-              className="
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                z-10
-                pointer-events-none
-              "
-            />
+            <Lock className="register-input-icon" size={18} />
 
-            <Input
+            <input
               type={showPassword ? "text" : "password"}
               placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-11
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              className="register-input register-password-input"
             />
 
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="
-                absolute
-                right-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                hover:text-cyan-400
-                transition
-                z-10
-              "
+              className="register-password-toggle"
             >
               {showPassword ? (
                 <EyeOff size={18} />
@@ -251,48 +204,26 @@ const RegisterForm = () => {
         </div>
 
 
-        {/* CONFIRM PASSWORD */}
-        <div>
+        {/* ================= CONFIRM PASSWORD ================= */}
 
-          <label className="block text-sm font-medium text-slate-300 mb-2">
+        <div className="register-field">
+
+          <label>
             Confirm Password
           </label>
 
-          <div className="relative">
+          <div className="register-input-wrapper">
 
-            <Lock
-              size={18}
-              className="
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                z-10
-                pointer-events-none
-              "
-            />
+            <Lock className="register-input-icon" size={18} />
 
-            <Input
+            <input
               type={showConfirmPassword ? "text" : "password"}
               placeholder="Confirm your password"
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-11
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              onChange={(e) =>
+                setConfirmPassword(e.target.value)
+              }
+              className="register-input register-password-input"
             />
 
             <button
@@ -300,16 +231,7 @@ const RegisterForm = () => {
               onClick={() =>
                 setShowConfirmPassword(!showConfirmPassword)
               }
-              className="
-                absolute
-                right-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                hover:text-cyan-400
-                transition
-                z-10
-              "
+              className="register-password-toggle"
             >
               {showConfirmPassword ? (
                 <EyeOff size={18} />
@@ -323,58 +245,51 @@ const RegisterForm = () => {
         </div>
 
 
-        {/* ERROR */}
+        {/* ================= ERROR ================= */}
+
         {error && (
-          <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">
+          <div className="register-error">
             {error}
           </div>
         )}
 
 
-        {/* CREATE ACCOUNT */}
-        <Button
+        {/* ================= CREATE ACCOUNT ================= */}
+
+        <button
           type="submit"
-          className="
-            w-full
-            !h-12
-            !rounded-xl
-            text-sm
-            sm:text-base
-            font-semibold
-            !mt-6
-          "
+          className="register-submit-button"
         >
           Create Account
-        </Button>
+        </button>
 
       </form>
 
 
-      {/* LOGIN LINK */}
-      <p className="text-center text-slate-400 text-sm mt-6">
+      {/* ================= LOGIN LINK ================= */}
+
+      <p className="register-login-link">
 
         Already have an account?{" "}
 
-        <Link
-          to="/login"
-          className="
-            text-cyan-400
-            font-semibold
-            hover:text-cyan-300
-            hover:underline
-            transition
-          "
-        >
+        <Link to="/login">
           Sign In
         </Link>
 
       </p>
 
 
-      {/* SECURITY */}
-      <p className="text-center text-xs text-slate-600 mt-5">
-        Your account information is securely protected.
-      </p>
+      {/* ================= SECURITY ================= */}
+
+      <div className="register-security">
+
+        <ShieldCheck size={14} />
+
+        <span>
+          Your account information is securely protected.
+        </span>
+
+      </div>
 
     </div>
   );

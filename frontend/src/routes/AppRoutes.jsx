@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Layouts
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
-import DashboardLayout from "../layouts/DashboardLayout";
 
 // Pages
 import LandingPage from "../pages/Landing/LandingPage";
@@ -22,36 +21,37 @@ const AppRoutes = () => {
     <BrowserRouter>
       <Routes>
 
-        {/* Landing Page */}
+        {/* ================= LANDING ================= */}
+
         <Route element={<MainLayout />}>
           <Route path="/" element={<LandingPage />} />
         </Route>
 
-        {/* Authentication */}
+
+        {/* ================= AUTH ================= */}
+
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
 
+
         {/* ================= DASHBOARD ================= */}
-        <Route element={<DashboardLayout />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-        </Route>
+
+        <Route path="/dashboard" element={<Dashboard />} />
 
 
-        {/* ================= RECOGNITION ================= */}
+        {/* ================= APP PAGES ================= */}
+
         <Route path="/recognition" element={<Recognition />} />
+        <Route path="/result" element={<Result />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/feedback" element={<Feedback />} />
 
 
-        {/* ================= OTHER PAGES ================= */}
-        <Route element={<DashboardLayout />}>
-          <Route path="/result" element={<Result />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/feedback" element={<Feedback />} />
-        </Route>
+        {/* ================= 404 ================= */}
 
-        {/* 404 */}
         <Route path="*" element={<NotFound />} />
 
       </Routes>

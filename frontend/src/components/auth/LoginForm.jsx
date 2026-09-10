@@ -10,6 +10,8 @@ import { useState } from "react";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 
+import "./LoginForm.css";
+
 const LoginForm = () => {
   const navigate = useNavigate();
 
@@ -19,12 +21,15 @@ const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     setError("");
 
-    // Validation
+    /* =====================================================
+       FRONTEND VALIDATION
+    ====================================================== */
+
     if (!email || !password) {
       setError("Please enter email and password.");
       return;
@@ -40,137 +45,167 @@ const LoginForm = () => {
       return;
     }
 
-    // Backend integration later
+
+    /* =====================================================
+       BACKEND LOGIN API
+    ======================================================
+
+       TODO:
+       Friend ke backend ka login endpoint milne ke baad
+       yaha API request add karni hai.
+
+       Example:
+
+       const response = await fetch(
+         "BACKEND_API_URL/api/auth/login",
+         {
+           method: "POST",
+           headers: {
+             "Content-Type": "application/json",
+           },
+           body: JSON.stringify({
+             email,
+             password,
+           }),
+         }
+       );
+
+       const data = await response.json();
+
+       if (!response.ok) {
+         setError(data.message || "Login failed.");
+         return;
+       }
+
+       // Token / user data yaha store karna hai.
+       // Backend ke actual response ke according implement karenge.
+
+    ====================================================== */
+
+
+    /* =====================================================
+       TEMPORARY LOGIN
+       Remove this after backend integration.
+    ====================================================== */
+
     navigate("/dashboard");
   };
 
+
   return (
-    <div className="w-full">
+    <div className="login-form">
 
-      {/* Heading */}
-      <div className="mb-8">
+      {/* =====================================================
+          HEADING
+      ====================================================== */}
 
-        {/* Cyan line */}
-        <div className="w-12 h-1 rounded-full bg-cyan-400 mb-5 shadow-[0_0_12px_rgba(34,211,238,0.6)]" />
+      <div className="login-form-header">
 
-        <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
+        <div className="login-form-line" />
+
+        <h2>
           Welcome Back 👋
         </h2>
 
-        <p className="text-slate-400 text-sm sm:text-base mt-3">
-          Login to continue using AI Translator.
+        <p>
+          Login to continue using ISL Translator.
         </p>
 
       </div>
 
-      {/* Form */}
+
+      {/* =====================================================
+          FORM
+      ====================================================== */}
+
       <form
         onSubmit={handleLogin}
-        className="space-y-5"
+        className="login-form-fields"
       >
 
-        {/* EMAIL */}
-        <div>
+        {/* ===================================================
+            EMAIL
+        ==================================================== */}
 
-          <label className="block text-sm font-medium text-slate-300 mb-2">
+        <div className="login-field">
+
+          <label htmlFor="login-email">
             Email Address
           </label>
 
-          <div className="relative">
+          <div className="login-input-wrapper">
 
-            <Mail
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 z-10 pointer-events-none"
-            />
+            <Mail className="login-input-icon" size={18} />
 
             <Input
+              id="login-email"
               type="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-4
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              className="login-input"
             />
 
           </div>
 
         </div>
 
-        {/* PASSWORD */}
-        <div>
 
-          <div className="flex items-center justify-between mb-2">
+        {/* ===================================================
+            PASSWORD
+        ==================================================== */}
 
-            <label className="text-sm font-medium text-slate-300">
+        <div className="login-field">
+
+          <div className="login-password-header">
+
+            <label htmlFor="login-password">
               Password
             </label>
 
+            {/* 
+              TODO:
+              Forgot password backend functionality baad me
+              backend ke endpoint ke according connect karenge.
+            */}
+
             <button
               type="button"
-              className="text-xs sm:text-sm text-cyan-400 hover:text-cyan-300 transition"
+              className="forgot-password"
             >
               Forgot Password?
             </button>
 
           </div>
 
-          <div className="relative">
 
-            <Lock
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 z-10 pointer-events-none"
-            />
+          <div className="login-input-wrapper">
+
+            <Lock className="login-input-icon" size={18} />
 
             <Input
+              id="login-password"
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="
-                w-full
-                !h-12
-                !pl-11
-                !pr-11
-                !rounded-xl
-                !bg-slate-900/70
-                !border
-                !border-slate-700
-                !text-white
-                placeholder:!text-slate-600
-                focus:!border-cyan-400
-                focus:!ring-1
-                focus:!ring-cyan-400/30
-              "
+              className="login-input login-password-input"
             />
+
+
+            {/* Show / Hide Password */}
 
             <button
               type="button"
               onClick={() =>
                 setShowPassword(!showPassword)
               }
-              className="
-                absolute
-                right-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-500
-                hover:text-cyan-400
-                transition
-                z-10
-              "
+              className="password-toggle"
+              aria-label={
+                showPassword
+                  ? "Hide password"
+                  : "Show password"
+              }
             >
               {showPassword ? (
                 <EyeOff size={18} />
@@ -183,76 +218,94 @@ const LoginForm = () => {
 
         </div>
 
-        {/* Remember */}
-        <div className="flex items-center pt-1">
 
-          <label className="flex items-center gap-2.5 text-sm text-slate-400 cursor-pointer">
+        {/* ===================================================
+            REMEMBER ME
+        ==================================================== */}
+
+        <div className="remember-wrapper">
+
+          <label className="remember-label">
 
             <input
               type="checkbox"
-              className="w-4 h-4 accent-cyan-400 cursor-pointer"
+              className="remember-checkbox"
             />
 
-            Remember me
+            <span>
+              Remember me
+            </span>
 
           </label>
 
         </div>
 
-        {/* Error */}
+
+        {/* ===================================================
+            ERROR
+        ==================================================== */}
+
         {error && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+          <div className="login-error">
             {error}
           </div>
         )}
 
-        {/* SIGN IN */}
+
+        {/* ===================================================
+            SIGN IN
+        ==================================================== */}
+
         <Button
           type="submit"
-          className="
-            w-full
-            !h-12
-            !rounded-xl
-            text-sm
-            sm:text-base
-            font-semibold
-            !mt-6
-          "
+          className="login-submit-button"
         >
           Sign In
         </Button>
 
       </form>
 
-      {/* Divider */}
-      <div className="flex items-center gap-4 my-6">
 
-        <div className="flex-1 h-px bg-slate-800" />
+      {/* =====================================================
+          DIVIDER
+      ====================================================== */}
 
-        <span className="text-xs text-slate-600">
+      <div className="login-divider">
+
+        <div />
+
+        <span>
           OR
         </span>
 
-        <div className="flex-1 h-px bg-slate-800" />
+        <div />
 
       </div>
 
-      {/* Register */}
-      <p className="text-center text-sm text-slate-400">
+
+      {/* =====================================================
+          REGISTER
+      ====================================================== */}
+
+      <p className="login-register-text">
 
         Don't have an account?{" "}
 
         <Link
           to="/register"
-          className="font-semibold text-cyan-400 hover:text-cyan-300 hover:underline transition"
+          className="login-register-link"
         >
           Create Account
         </Link>
 
       </p>
 
-      {/* Security */}
-      <p className="text-center text-xs text-slate-600 mt-5">
+
+      {/* =====================================================
+          SECURITY
+      ====================================================== */}
+
+      <p className="login-security">
         Your account information is securely protected.
       </p>
 

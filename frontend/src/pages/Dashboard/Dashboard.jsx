@@ -1,109 +1,662 @@
-import { Activity } from "lucide-react";
+import {
+  Activity,
+  Camera,
+  CheckCircle2,
+  History as HistoryIcon,
+  Languages,
+  LayoutDashboard,
+  LogOut,
+  Search,
+  Target,
+  Upload,
+  UserRound,
+  ArrowUpRight,
+} from "lucide-react";
 
-import DashboardHeader from "../../components/dashboard/DashboardHeader";
-import StatsCards from "../../components/dashboard/StatsCards";
-import QuickActions from "../../components/dashboard/QuickActions";
-import RecentActivity from "../../components/dashboard/RecentActivity";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import "./Dashboard.css";
+
+/* =========================================================
+   TEMPORARY DASHBOARD DATA
+
+   BACKEND API:
+   Friend ke backend se data aane ke baad in dummy values ko
+   API response se replace karenge.
+
+   Example future API:
+   GET /api/dashboard/stats
+   GET /api/history/recent
+========================================================= */
+
+const stats = [
+  {
+    title: "Total Predictions",
+    value: "0",
+    description: "Total sign recognitions",
+    icon: Activity,
+    type: "cyan",
+  },
+  {
+    title: "Successful",
+    value: "0",
+    description: "Successfully recognized",
+    icon: CheckCircle2,
+    type: "green",
+  },
+  {
+    title: "Accuracy",
+    value: "98%",
+    description: "Recognition accuracy",
+    icon: Target,
+    type: "purple",
+  },
+  {
+    title: "Active Sessions",
+    value: "0",
+    description: "Current recognition sessions",
+    icon: Activity,
+    type: "orange",
+  },
+];
+
+const activities = [
+  {
+    id: 1,
+    text: "Hello",
+    translation: "नमस्ते",
+    confidence: "98%",
+    time: "Just now",
+  },
+  {
+    id: 2,
+    text: "Thank You",
+    translation: "धन्यवाद",
+    confidence: "95%",
+    time: "2 hours ago",
+  },
+  {
+    id: 3,
+    text: "Good Morning",
+    translation: "सुप्रभात",
+    confidence: "97%",
+    time: "Yesterday",
+  },
+];
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  /* =========================================================
+     SIDEBAR MENU
+  ========================================================== */
+
+  const menuItems = [
+    {
+      title: "Dashboard",
+      icon: LayoutDashboard,
+      path: "/dashboard",
+    },
+    {
+      title: "Recognition",
+      icon: Camera,
+      path: "/recognition",
+    },
+    {
+      title: "History",
+      icon: HistoryIcon,
+      path: "/history",
+    },
+    {
+      title: "Translation",
+      icon: Languages,
+      path: "/recognition",
+    },
+  ];
+
+  /* =========================================================
+     QUICK ACTIONS
+
+     BACKEND:
+     Navigation only hai.
+     Recognition page ke andar actual API call hogi.
+  ========================================================== */
+
+  const quickActions = [
+    {
+      title: "Start Recognition",
+      description: "Use your camera to recognize signs",
+      icon: Camera,
+      type: "cyan",
+      action: () => navigate("/recognition"),
+    },
+    {
+      title: "Upload Image",
+      description: "Recognize a sign from an image",
+      icon: Upload,
+      type: "blue",
+      action: () =>
+        navigate("/recognition", {
+          state: {
+            openUpload: true,
+          },
+        }),
+    },
+    {
+      title: "View History",
+      description: "Check your previous recognitions",
+      icon: HistoryIcon,
+      type: "purple",
+      action: () => navigate("/history"),
+    },
+    {
+      title: "Translation",
+      description: "Translate recognized signs",
+      icon: Languages,
+      type: "orange",
+      action: () => navigate("/recognition"),
+    },
+  ];
+
   return (
-    <div className="min-h-[calc(100vh-88px)] bg-slate-950">
+    <main className="dashboard-page">
 
-      <div className="w-full px-5 sm:px-7 lg:px-9 xl:px-10 py-8 lg:py-10">
+      {/* =====================================================
+          SIDEBAR
+      ====================================================== */}
 
-        <div className="w-full max-w-[1500px] mx-auto">
+      <aside className="dashboard-sidebar">
 
-          {/* ================= HEADER ================= */}
-          <DashboardHeader />
+        {/* Logo */}
+
+        <div className="sidebar-logo">
+
+          <div className="sidebar-logo-icon">
+            <Activity size={20} />
+          </div>
+
+          <div className="sidebar-logo-text">
+
+            <h2>
+              ISL Translator
+            </h2>
+
+            <p>
+              Indian Sign Language System
+            </p>
+
+          </div>
+
+        </div>
 
 
-          {/* ================= STATS ================= */}
-          <section className="mt-9">
-            <StatsCards />
-          </section>
+        {/* Navigation */}
+
+        <nav className="sidebar-navigation">
+
+          <p className="sidebar-menu-label">
+            Main Menu
+          </p>
+
+          <div className="sidebar-menu">
+
+            {menuItems.map((item) => {
+
+              const Icon = item.icon;
+
+              const isActive =
+                location.pathname === item.path &&
+                item.title !== "Translation";
+
+              return (
+                <button
+                  key={item.title}
+                  onClick={() => navigate(item.path)}
+                  className={`sidebar-nav-item ${
+                    isActive
+                      ? "sidebar-nav-item-active"
+                      : ""
+                  }`}
+                >
+
+                  <Icon size={18} />
+
+                  <span>
+                    {item.title}
+                  </span>
+
+                </button>
+              );
+
+            })}
+
+          </div>
+
+        </nav>
 
 
-          {/* ================= RECENT + QUICK ACTIONS ================= */}
-          <section className="mt-9">
+        {/* User Account */}
 
-            <div
-              className="
-                grid
-                grid-cols-1
-                xl:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.95fr)]
-                gap-7
-                items-stretch
-              "
-            >
+        <div className="sidebar-user-wrapper">
 
-              <div className="min-w-0">
-                <RecentActivity />
+          <div className="sidebar-user">
+
+            <div className="sidebar-user-info">
+
+              <div className="sidebar-user-icon">
+                <UserRound size={18} />
               </div>
 
-              <div className="min-w-0">
-                <QuickActions />
+              <div>
+                <p>
+                  User Account
+                </p>
+
+                <span>
+                  ISL Translator
+                </span>
               </div>
 
             </div>
 
-          </section>
 
-
-          {/* ================= AI SYSTEM OVERVIEW ================= */}
-          <section className="mt-9">
-
-            <div
-              className="
-                bg-slate-900
-                border
-                border-slate-800
-                rounded-3xl
-                p-6
-                sm:p-7
-                lg:p-8
-              "
+            <button
+              onClick={() => navigate("/login")}
+              className="sidebar-signout"
             >
 
-              {/* Header */}
-              <div
-                className="
-                  flex
-                  flex-col
-                  sm:flex-row
-                  sm:items-center
-                  sm:justify-between
-                  gap-5
-                "
-              >
+              <LogOut size={14} />
 
-                <div className="flex items-center gap-3">
+              <span>
+                Sign Out
+              </span>
 
+            </button>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      {/* =====================================================
+          MAIN AREA
+      ====================================================== */}
+
+      <div className="dashboard-main">
+
+        {/* ===================================================
+            TOP BAR
+        ==================================================== */}
+
+        <header className="dashboard-topbar">
+
+          {/* Search */}
+
+          <div className="dashboard-search">
+
+            <Search size={17} />
+
+            <input
+              type="text"
+              placeholder="Search dashboard..."
+            />
+
+          </div>
+
+
+          {/* Mobile Title */}
+
+          <div className="dashboard-mobile-title">
+
+            <span>
+              ISL Translator
+            </span>
+
+            <strong>
+              Dashboard
+            </strong>
+
+          </div>
+
+
+          {/* User */}
+
+          <div className="dashboard-top-user">
+
+            <div className="dashboard-top-user-icon">
+              <UserRound size={17} />
+            </div>
+
+            <div className="dashboard-top-user-info">
+
+              <p>
+                User
+              </p>
+
+              <span>
+                Account
+              </span>
+
+            </div>
+
+          </div>
+
+        </header>
+
+
+        {/* ===================================================
+            CONTENT
+        ==================================================== */}
+
+        <div className="dashboard-content">
+
+          <div className="dashboard-container">
+
+            {/* =================================================
+                HEADER
+            ================================================== */}
+
+            <section className="dashboard-welcome">
+
+              <div className="dashboard-welcome-content">
+
+                <p className="dashboard-eyebrow">
+                  Indian Sign Language System
+                </p>
+
+                <h1>
+                  Welcome Back 👋
+                </h1>
+
+                <p>
+                  Manage your sign language recognition and
+                  translation activities from one powerful
+                  dashboard.
+                </p>
+
+              </div>
+
+
+              {/* ISL Status */}
+
+              <div className="dashboard-ai-status">
+
+                <div className="dashboard-ai-icon">
+                  <Activity size={19} />
+                </div>
+
+                <div>
+
+                  <strong>
+                    Indian Sign Language
+                  </strong>
+
+                  <span>
+                    Recognition System
+                  </span>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+            {/* =================================================
+                STATS
+            ================================================== */}
+
+            <section className="dashboard-stats">
+
+              {stats.map((stat) => {
+
+                const Icon = stat.icon;
+
+                return (
                   <div
-                    className="
-                      w-11
-                      h-11
-                      rounded-xl
-                      bg-cyan-500/10
-                      border
-                      border-cyan-400/10
-                      flex
-                      items-center
-                      justify-center
-                    "
+                    key={stat.title}
+                    className="dashboard-stat-card"
                   >
-                    <Activity
-                      size={20}
-                      className="text-cyan-400"
-                    />
+
+                    <div className="dashboard-stat-top">
+
+                      <div>
+
+                        <p>
+                          {stat.title}
+                        </p>
+
+                        <h2>
+                          {stat.value}
+                        </h2>
+
+                      </div>
+
+
+                      <div
+                        className={`dashboard-stat-icon dashboard-stat-icon-${stat.type}`}
+                      >
+                        <Icon size={21} />
+                      </div>
+
+                    </div>
+
+
+                    <span className="dashboard-stat-description">
+                      {stat.description}
+                    </span>
+
+                  </div>
+                );
+
+              })}
+
+            </section>
+
+
+            {/* =================================================
+                RECENT + QUICK ACTIONS
+            ================================================== */}
+
+            <section className="dashboard-main-grid">
+
+              {/* =================================================
+                  RECENT RECOGNITION
+              ================================================== */}
+
+              <div className="dashboard-card">
+
+                <div className="dashboard-card-header">
+
+                  <div className="dashboard-card-title">
+
+                    <div className="dashboard-section-icon">
+                      <HistoryIcon size={19} />
+                    </div>
+
+                    <div>
+
+                      <h2>
+                        Recent Recognition
+                      </h2>
+
+                      <p>
+                        Your latest sign language activity
+                      </p>
+
+                    </div>
+
+                  </div>
+
+
+                  <span className="dashboard-recent-badge">
+                    Recent
+                  </span>
+
+                </div>
+
+
+                {/* Recent Items */}
+
+                <div className="recent-items">
+
+                  {activities.map((activity) => (
+
+                    <div
+                      key={activity.id}
+                      className="recent-item"
+                    >
+
+                      <div className="recent-item-left">
+
+                        <div className="recent-success-icon">
+                          <CheckCircle2 size={19} />
+                        </div>
+
+                        <div className="recent-item-content">
+
+                          <strong>
+                            {activity.text}
+                          </strong>
+
+                          <p>
+                            Translation:
+
+                            <span>
+                              {activity.translation}
+                            </span>
+
+                          </p>
+
+                        </div>
+
+                      </div>
+
+
+                      <div className="recent-item-right">
+
+                        <strong>
+                          {activity.confidence}
+                        </strong>
+
+                        <span>
+                          {activity.time}
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
+
+                <button
+                  onClick={() => navigate("/history")}
+                  className="view-history-btn"
+                >
+                  View Full Recognition History
+                </button>
+
+              </div>
+
+
+              {/* =================================================
+                  QUICK ACTIONS
+              ================================================== */}
+
+              <div className="dashboard-card">
+
+                <div className="dashboard-card-heading">
+
+                  <h2>
+                    Quick Actions
+                  </h2>
+
+                  <p>
+                    Start your next recognition task
+                  </p>
+
+                </div>
+
+
+                <div className="quick-items">
+
+                  {quickActions.map((action) => {
+
+                    const Icon = action.icon;
+
+                    return (
+                      <button
+                        key={action.title}
+                        onClick={action.action}
+                        className="quick-action-item"
+                      >
+
+                        <div
+                          className={`quick-action-icon quick-action-icon-${action.type}`}
+                        >
+                          <Icon size={20} />
+                        </div>
+
+
+                        <div className="quick-action-content">
+
+                          <strong>
+                            {action.title}
+                          </strong>
+
+                          <span>
+                            {action.description}
+                          </span>
+
+                        </div>
+
+
+                        <ArrowUpRight
+                          size={17}
+                          className="quick-action-arrow"
+                        />
+
+                      </button>
+                    );
+
+                  })}
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+            {/* =================================================
+                INDIAN SIGN LANGUAGE SYSTEM OVERVIEW
+            ================================================== */}
+
+            <section className="dashboard-overview">
+
+              {/* Header */}
+
+              <div className="overview-header">
+
+                <div className="dashboard-card-title">
+
+                  <div className="dashboard-section-icon">
+                    <Activity size={20} />
                   </div>
 
                   <div>
 
-                    <h2 className="text-xl font-bold text-white">
-                      AI System Overview
+                    <h2>
+                      Indian Sign Language System Overview
                     </h2>
 
-                    <p className="text-slate-500 text-sm mt-1">
+                    <p>
                       Current recognition system status
                     </p>
 
@@ -112,130 +665,99 @@ const Dashboard = () => {
                 </div>
 
 
-                {/* Status */}
-                <div
-                  className="
-                    flex
-                    items-center
-                    gap-2
-                    w-fit
-                    px-3.5
-                    py-2
-                    rounded-xl
-                    bg-green-500/10
-                    border
-                    border-green-500/20
-                  "
-                >
+                <div className="system-ready">
 
-                  <span className="w-2 h-2 rounded-full bg-green-400" />
+                  <span />
 
-                  <span className="text-green-400 text-xs font-semibold">
+                  <strong>
                     System Ready
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              {/* Overview Cards */}
+
+              <div className="overview-grid">
+
+                <div className="overview-item">
+
+                  <span>
+                    Recognition
                   </span>
 
-                </div>
-
-              </div>
-
-
-              {/* Status Cards */}
-              <div
-                className="
-                  grid
-                  grid-cols-1
-                  md:grid-cols-3
-                  gap-5
-                  mt-7
-                "
-              >
-
-                <div
-                  className="
-                    bg-slate-800/50
-                    border
-                    border-slate-700/70
-                    rounded-2xl
-                    p-5
-                    min-h-[125px]
-                  "
-                >
-                  <p className="text-slate-500 text-xs uppercase tracking-wider">
-                    Recognition
-                  </p>
-
-                  <p className="text-white font-semibold mt-3">
+                  <strong>
                     Ready
-                  </p>
+                  </strong>
 
-                  <p className="text-slate-500 text-xs mt-1.5 leading-5">
+                  <p>
                     Camera & image input available
                   </p>
+
                 </div>
 
 
-                <div
-                  className="
-                    bg-slate-800/50
-                    border
-                    border-slate-700/70
-                    rounded-2xl
-                    p-5
-                    min-h-[125px]
-                  "
-                >
-                  <p className="text-slate-500 text-xs uppercase tracking-wider">
+                <div className="overview-item">
+
+                  <span>
                     Translation
-                  </p>
+                  </span>
 
-                  <p className="text-white font-semibold mt-3">
+                  <strong>
                     Available
-                  </p>
+                  </strong>
 
-                  <p className="text-slate-500 text-xs mt-1.5 leading-5">
+                  <p>
                     Sign to text translation
                   </p>
+
                 </div>
 
 
-                <div
-                  className="
-                    bg-slate-800/50
-                    border
-                    border-slate-700/70
-                    rounded-2xl
-                    p-5
-                    min-h-[125px]
-                  "
-                >
-                  <p className="text-slate-500 text-xs uppercase tracking-wider">
-                    AI Engine
-                  </p>
+                <div className="overview-item">
 
-                  <p className="text-cyan-400 font-semibold mt-3">
+                  <span>
+                    Recognition Engine
+                  </span>
+
+                  <strong className="overview-active">
                     Active
-                  </p>
+                  </strong>
 
-                  <p className="text-slate-500 text-xs mt-1.5 leading-5">
+                  <p>
                     Recognition services ready
                   </p>
+
                 </div>
 
               </div>
 
-            </div>
-
-          </section>
+            </section>
 
 
-          {/* Bottom spacing */}
-          <div className="h-10" />
+            {/* =================================================
+                BACKEND INTEGRATION NOTE
+
+                Future:
+                GET /api/dashboard/stats
+                GET /api/history/recent
+                GET /api/system/status
+
+                Exact endpoints friend ke backend ke according
+                baad mein replace karenge.
+            ================================================== */}
+
+            <div className="dashboard-bottom-space" />
+
+          </div>
 
         </div>
 
       </div>
 
-    </div>
+    </main>
   );
 };
 
