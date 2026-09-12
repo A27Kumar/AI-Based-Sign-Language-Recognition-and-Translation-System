@@ -242,3 +242,45 @@
   }
 
 }
+
+/* =========================================================
+   BACK TO DASHBOARD BUTTON
+========================================================= */
+
+.recognition-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 24px;
+
+  padding: 9px 15px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recognition-back-button:hover {
+  background: #f0f9ff;
+  color: #0284c7;
+  border-color: #7dd3fc;
+  transform: translateX(-2px);
+}
+
+.recognition-back-button svg {
+  flex-shrink: 0;
+}

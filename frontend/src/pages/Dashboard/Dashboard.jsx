@@ -324,8 +324,11 @@ const Dashboard = () => {
 
           {/* User */}
 
-          <div className="dashboard-top-user">
-
+          <button
+            type="button"
+            onClick={() => navigate("/profile")}
+            className="dashboard-top-user"
+          >
             <div className="dashboard-top-user-icon">
               <UserRound size={17} />
             </div>
@@ -341,8 +344,7 @@ const Dashboard = () => {
               </span>
 
             </div>
-
-          </div>
+          </button>
 
         </header>
 
