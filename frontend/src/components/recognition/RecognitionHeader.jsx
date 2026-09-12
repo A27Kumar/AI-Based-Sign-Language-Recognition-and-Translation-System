@@ -1,10 +1,28 @@
-import { ScanSearch, Sparkles } from "lucide-react";
+import { ScanSearch, Sparkles, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import "./RecognitionHeader.css";
 
 const RecognitionHeader = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="recognition-header">
+
+      {/* ================= BACK TO DASHBOARD ================= */}
+
+      <button
+        type="button"
+        className="recognition-back-button"
+        onClick={() => navigate("/dashboard")}
+      >
+        <ArrowLeft size={17} />
+
+        <span>
+          Back to Dashboard
+        </span>
+      </button>
+
 
       <div className="recognition-header-content">
 
