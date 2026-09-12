@@ -15,8 +15,8 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(
                         new Info()
-                                .title("AI Sign Language Recognition API")
-                                .description("REST APIs for AI-Based Sign Language Recognition and Translation System")
+                                .title("Indian Sign Language Recognition API")
+                                .description("REST APIs for Indian-Based Sign Language Recognition and Translation System")
                                 .version("1.0.0")
                                 .contact(
                                         new Contact()
