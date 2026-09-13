@@ -10,6 +10,8 @@ import {
 
 import { useLocation, useNavigate } from "react-router-dom";
 
+import "./Sidebar.css";
+
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,73 +40,45 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside
-      className="
-        hidden
-        lg:flex
-        w-[260px]
-        shrink-0
-        h-screen
-        sticky
-        top-0
-        flex-col
-        bg-slate-900
-        border-r
-        border-slate-800
-      "
-    >
+    <aside className="app-sidebar">
 
-      {/* ================= LOGO ================= */}
-      <div className="h-[88px] px-6 flex items-center border-b border-slate-800 shrink-0">
+      {/* =====================================================
+          LOGO
+      ====================================================== */}
 
-        <div className="
-          w-11
-          h-11
-          rounded-xl
-          bg-cyan-500/10
-          border
-          border-cyan-400/20
-          flex
-          items-center
-          justify-center
-        ">
-          <Activity
-            size={22}
-            className="text-cyan-400"
-          />
+      <div className="sidebar-logo">
+
+        <div className="sidebar-logo-icon">
+          <Activity size={22} />
         </div>
 
-        <div className="ml-3">
-          <h2 className="text-white font-bold text-base">
-            AI Translator
+        <div className="sidebar-logo-text">
+          <h2>
+            ISL Translator
           </h2>
 
-          <p className="text-slate-500 text-[11px] mt-1">
-            Sign Language System
+          <p>
+            Indian Sign Language System
           </p>
         </div>
 
       </div>
 
 
-      {/* ================= NAVIGATION ================= */}
-      <nav className="flex-1 px-4 py-8 overflow-y-auto">
+      {/* =====================================================
+          NAVIGATION
+      ====================================================== */}
 
-        <p className="
-          text-[10px]
-          uppercase
-          tracking-[2px]
-          text-slate-600
-          font-semibold
-          px-3
-          mb-4
-        ">
+      <nav className="sidebar-navigation">
+
+        <p className="sidebar-menu-label">
           Main Menu
         </p>
 
-        <div className="space-y-2">
+        <div className="sidebar-menu">
 
           {menuItems.map((item) => {
+
             const Icon = item.icon;
 
             const isActive =
@@ -114,34 +88,24 @@ const Sidebar = () => {
             return (
               <button
                 key={item.title}
+                type="button"
                 onClick={() => navigate(item.path)}
-                className={`
-                  w-full
-                  flex
-                  items-center
-                  gap-3
-                  px-4
-                  py-3.5
-                  rounded-xl
-                  text-sm
-                  font-medium
-                  border
-                  transition-all
-                  duration-200
-                  ${
-                    isActive
-                      ? "bg-cyan-500/10 text-cyan-400 border-cyan-400/10"
-                      : "text-slate-400 border-transparent hover:bg-slate-800 hover:text-white"
-                  }
-                `}
+                className={`sidebar-nav-item ${
+                  isActive
+                    ? "sidebar-nav-item-active"
+                    : ""
+                }`}
               >
+
                 <Icon size={18} />
 
                 <span>
                   {item.title}
                 </span>
+
               </button>
             );
+
           })}
 
         </div>
@@ -149,72 +113,55 @@ const Sidebar = () => {
       </nav>
 
 
-      {/* ================= USER ACCOUNT ================= */}
-      <div className="p-4 border-t border-slate-800 shrink-0">
+      {/* =====================================================
+          USER ACCOUNT
+      ====================================================== */}
 
-        <div className="
-          rounded-2xl
-          bg-slate-800/40
-          border
-          border-slate-700/60
-          p-4
-        ">
+      <div className="sidebar-user-wrapper">
 
-          <div className="flex items-center gap-3">
+        <div className="sidebar-user">
 
-            <div className="
-              w-10
-              h-10
-              rounded-xl
-              bg-cyan-500/10
-              border
-              border-cyan-400/10
-              flex
-              items-center
-              justify-center
-            ">
-              <UserRound
-                size={18}
-                className="text-cyan-400"
-              />
+          {/* User Profile */}
+
+          <button
+            type="button"
+            onClick={() => navigate("/profile")}
+            className="sidebar-user-profile"
+          >
+
+            <div className="sidebar-user-icon">
+              <UserRound size={18} />
             </div>
 
-            <div className="min-w-0">
+            <div className="sidebar-user-info">
 
-              <p className="text-white text-sm font-semibold truncate">
+              <p>
                 User Account
               </p>
 
-              <p className="text-slate-500 text-xs mt-1">
-                AI Translator
-              </p>
+              <span>
+                ISL Translator
+              </span>
 
             </div>
 
-          </div>
+          </button>
 
 
           {/* Sign Out */}
+
           <button
+            type="button"
             onClick={() => navigate("/login")}
-            className="
-              mt-4
-              w-full
-              flex
-              items-center
-              justify-center
-              gap-2
-              py-2.5
-              rounded-xl
-              text-xs
-              text-slate-400
-              hover:text-red-400
-              hover:bg-red-500/5
-              transition
-            "
+            className="sidebar-signout"
           >
+
             <LogOut size={14} />
-            Sign Out
+
+            <span>
+              Sign Out
+            </span>
+
           </button>
 
         </div>

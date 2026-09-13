@@ -5,11 +5,9 @@ import {
   Trash2,
   Target,
   History as HistoryIcon,
-  ArrowLeft,
 } from "lucide-react";
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import "./History.css";
 
@@ -46,7 +44,6 @@ const historyData = [
 ];
 
 const History = () => {
-  const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
   const [history, setHistory] = useState(historyData);
@@ -130,24 +127,10 @@ const History = () => {
 
           <div className="history-header-actions">
 
-            {/* Back to Dashboard */}
-
-            <button
-              type="button"
-              onClick={() => navigate("/dashboard")}
-              className="history-back-button"
-            >
-              <ArrowLeft size={17} />
-
-              <span>
-                Back to Dashboard
-              </span>
-            </button>
-
-
             {/* Clear History */}
 
             <button
+              type="button"
               onClick={clearHistory}
               disabled={history.length === 0}
               className="clear-history-btn"

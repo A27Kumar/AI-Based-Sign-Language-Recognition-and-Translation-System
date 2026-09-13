@@ -4,64 +4,27 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
+
+import "./Topbar.css";
+
 const Topbar = () => {
+  const navigate = useNavigate();
+
   return (
-    <header
-      className="
-        h-[88px]
-        w-full
-        shrink-0
-        px-5
-        sm:px-7
-        lg:px-9
-        xl:px-10
-        flex
-        items-center
-        justify-between
-        bg-slate-950
-        border-b
-        border-slate-800
-        sticky
-        top-0
-        z-20
-      "
-    >
+    <header className="app-topbar">
 
       {/* ================= SEARCH ================= */}
-      <div className="hidden md:block w-full max-w-[420px]">
 
-        <div className="relative">
+      <div className="topbar-search-wrapper">
 
-          <Search
-            size={17}
-            className="
-              absolute
-              left-4
-              top-1/2
-              -translate-y-1/2
-              text-slate-600
-            "
-          />
+        <div className="topbar-search">
+
+          <Search size={17} />
 
           <input
             type="text"
             placeholder="Search dashboard..."
-            className="
-              w-full
-              h-11
-              pl-11
-              pr-4
-              rounded-xl
-              bg-slate-900
-              border
-              border-slate-800
-              text-sm
-              text-white
-              placeholder:text-slate-600
-              outline-none
-              transition
-              focus:border-cyan-400/40
-            "
           />
 
         </div>
@@ -70,90 +33,46 @@ const Topbar = () => {
 
 
       {/* ================= RIGHT SIDE ================= */}
-      <div className="flex items-center gap-4 ml-auto">
+
+      <div className="topbar-right">
 
         {/* Notification */}
+
         <button
           type="button"
-          className="
-            relative
-            w-10
-            h-10
-            rounded-xl
-            bg-slate-900
-            border
-            border-slate-800
-            flex
-            items-center
-            justify-center
-            hover:border-cyan-400/30
-            transition
-          "
+          className="topbar-notification"
         >
+          <Bell size={17} />
 
-          <Bell
-            size={17}
-            className="text-slate-400"
-          />
-
-          <span
-            className="
-              absolute
-              top-2
-              right-2
-              w-1.5
-              h-1.5
-              rounded-full
-              bg-cyan-400
-            "
-          />
-
+          <span className="topbar-notification-dot" />
         </button>
 
 
         {/* User */}
-        <div className="
-          hidden
-          sm:flex
-          items-center
-          gap-3
-          pl-4
-          border-l
-          border-slate-800
-        ">
 
-          <div className="
-            w-9
-            h-9
-            rounded-xl
-            bg-cyan-500/10
-            border
-            border-cyan-400/20
-            flex
-            items-center
-            justify-center
-          ">
+        <button
+          type="button"
+          onClick={() => navigate("/profile")}
+          className="topbar-user"
+        >
 
-            <UserRound
-              size={17}
-              className="text-cyan-400"
-            />
-
+          <div className="topbar-user-icon">
+            <UserRound size={17} />
           </div>
 
-          <div>
+          <div className="topbar-user-info">
 
-            <p className="text-sm text-white font-medium">
+            <p>
               User
             </p>
 
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <span>
               Account
-            </p>
+            </span>
 
           </div>
 
-        </div>
+        </button>
 
       </div>
 

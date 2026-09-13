@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   UserRound,
   Mail,
   ShieldCheck,
@@ -80,15 +79,6 @@ const Profile = () => {
 
       <header className="profile-header">
 
-        <button
-          type="button"
-          onClick={() => navigate("/dashboard")}
-          className="profile-back-button"
-        >
-          <ArrowLeft size={17} />
-          <span>Back to Dashboard</span>
-        </button>
-
         <div className="profile-header-content">
 
           <div>
@@ -135,6 +125,7 @@ const Profile = () => {
 
             <div className="profile-email">
               <Mail size={16} />
+
               <span>
                 {user.email}
               </span>
@@ -261,6 +252,7 @@ const Profile = () => {
                   </div>
 
                   <div>
+
                     <span>
                       {stat.title}
                     </span>
@@ -268,6 +260,7 @@ const Profile = () => {
                     <strong>
                       {stat.value}
                     </strong>
+
                   </div>
 
                 </div>
@@ -338,9 +331,11 @@ const Profile = () => {
             className="profile-logout-button"
           >
             <LogOut size={18} />
+
             <span>
               Sign Out
             </span>
+
           </button>
 
         </section>
