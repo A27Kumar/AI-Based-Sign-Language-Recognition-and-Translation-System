@@ -7,6 +7,8 @@ import CameraSection from "../../components/recognition/CameraSection";
 import ResultPanel from "../../components/recognition/ResultPanel";
 import ControlPanel from "../../components/recognition/ControlPanel";
 
+import { predictSign } from "../../services/predictionService";
+
 import "./Recognition.css";
 
 const Recognition = () => {
@@ -102,16 +104,119 @@ const Recognition = () => {
   ========================================================== */
 
   const handlePredict = async () => {
+  if (!uploadedImage && !isCameraOn) {
+    alert("Please start camera or upload an image.");
+    return;
+  }
 
-    if (!uploadedImage && !isCameraOn) {
-      alert("Please start camera or upload an image.");
+  setPrediction((prev) => ({
+    ...prev,
+    loading: true,
+  }));
+
+  try {
+    let imageFile;
+
+    // ===============================
+    // UPLOADED IMAGE
+    // ===============================
+    if (uploadedImage) {
+      imageFile = uploadedImage.file;
+    }
+
+    // ===============================
+    // CAMERA FRAME
+    // ===============================
+    else if (isCameraOn && videoRef.current) {
+      const video = videoRef.current;
+
+      if (video.readyState < 2) {
+        alert("Camera is not ready yet.");
+        setPrediction((prev) => ({
+          ...prev,
+          loading: false,
+        }));
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+
+      const context = canvas.getContext("2d");
+
+      context.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const blob = await new Promise((resolve) => {
+        canvas.toBlob(
+          resolve,
+          "image/jpeg",
+          0.9
+        );
+      });
+
+      if (!blob) {
+        throw new Error("Failed to capture camera frame.");
+      }
+
+      imageFile = new File(
+        [blob],
+        "camera-frame.jpg",
+        {
+          type: "image/jpeg",
+        }
+      );
+    }
+
+    // ===============================
+    // SEND TO AI SERVICE
+    // ===============================
+
+    const data = await predictSign(imageFile);
+
+    if (!data.success) {
+      setPrediction({
+        text: "",
+        confidence: "",
+        translation: "",
+        loading: false,
+      });
+
+      alert(data.message || "No hand detected.");
       return;
     }
 
-    setPrediction((prev) => ({
-      ...prev,
-      loading: true,
-    }));
+    setPrediction({
+      text: data.prediction,
+      confidence: `${(
+        data.confidence * 100
+      ).toFixed(2)}%`,
+      translation: "",
+      loading: false,
+    });
+
+  } catch (error) {
+    console.error("Prediction Error:", error);
+
+    setPrediction({
+      text: "",
+      confidence: "",
+      translation: "",
+      loading: false,
+    });
+
+    alert(
+      "Unable to connect to AI service. Please make sure the AI service is running."
+    );
+  }
+};
 
 
     // ========================================================
@@ -141,18 +246,7 @@ const Recognition = () => {
     // ========================================================
 
 
-    // Temporary prediction
-    setTimeout(() => {
 
-      setPrediction({
-        text: "Hello",
-        confidence: "98%",
-        translation: "",
-        loading: false,
-      });
-
-    }, 1500);
-  };
 
 
   /* =========================================================
@@ -213,6 +307,11 @@ const Recognition = () => {
       return;
     }
 
+      setPrediction((prev) => ({
+    ...prev,
+    translation: "नमस्ते",
+  }));
+
 
     // ========================================================
     // BACKEND API:
@@ -230,10 +329,7 @@ const Recognition = () => {
     // ========================================================
 
 
-    setPrediction((prev) => ({
-      ...prev,
-      translation: "नमस्ते",
-    }));
+    
   };
 
 
