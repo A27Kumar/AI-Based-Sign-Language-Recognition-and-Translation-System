@@ -8,6 +8,7 @@ import ResultPanel from "../../components/recognition/ResultPanel";
 import ControlPanel from "../../components/recognition/ControlPanel";
 
 import { predictSign } from "../../services/predictionService";
+import { saveTranslation } from "../../services/historyService";
 
 import "./Recognition.css";
 
@@ -193,14 +194,30 @@ const Recognition = () => {
       return;
     }
 
-    setPrediction({
-      text: data.prediction,
-      confidence: `${(
-        data.confidence * 100
-      ).toFixed(2)}%`,
-      translation: "",
-      loading: false,
-    });
+  const confidencePercentage = data.confidence * 100;
+
+setPrediction({
+  text: data.prediction,
+  confidence: `${confidencePercentage.toFixed(2)}%`,
+  translation: "",
+  loading: false,
+});
+
+try {
+  await saveTranslation({
+    recognizedText: data.prediction,
+    translatedText: data.prediction,
+    language: "ISL",
+    confidence: confidencePercentage,
+  });
+
+  console.log("Translation history saved successfully.");
+} catch (historyError) {
+  console.error(
+    "History Save Error:",
+    historyError
+  );
+}
 
   } catch (error) {
     console.error("Prediction Error:", error);

@@ -7,76 +7,97 @@ import {
   History as HistoryIcon,
 } from "lucide-react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import {
+  getTranslationHistory,
+  clearTranslationHistory,
+} from "../../services/historyService";
 
 import "./History.css";
 
-/* =========================================================
-   TEMPORARY DATA
-
-   BACKEND API:
-   Friend ke history API connect hone ke baad ye dummy data
-   remove karke API se history data fetch karenge.
-========================================================= */
-
-const historyData = [
-  {
-    id: 1,
-    text: "Hello",
-    translation: "नमस्ते",
-    confidence: "98%",
-    time: "Just now",
-  },
-  {
-    id: 2,
-    text: "Thank You",
-    translation: "धन्यवाद",
-    confidence: "95%",
-    time: "2 hours ago",
-  },
-  {
-    id: 3,
-    text: "Good Morning",
-    translation: "सुप्रभात",
-    confidence: "97%",
-    time: "Yesterday",
-  },
-];
-
 const History = () => {
-
   const [search, setSearch] = useState("");
-  const [history, setHistory] = useState(historyData);
+  const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  /* =========================================================
-     SEARCH
-  ========================================================== */
+  // =========================================================
+  // FETCH HISTORY
+  // =========================================================
+
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        setLoading(true);
+
+        const response = await getTranslationHistory();
+
+        console.log("History API Response:", response);
+
+        if (response.success) {
+          setHistory(response.data || []);
+        } else {
+          console.error(
+            "Failed to fetch history:",
+            response.message
+          );
+        }
+      } catch (error) {
+        console.error("History Fetch Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  // =========================================================
+  // SEARCH
+  // =========================================================
 
   const filteredHistory = history.filter((item) =>
-    item.text.toLowerCase().includes(search.toLowerCase())
+    item.recognizedText
+      ?.toLowerCase()
+      .includes(search.toLowerCase())
   );
 
-  /* =========================================================
-     CLEAR HISTORY
+  // =========================================================
+  // CLEAR HISTORY
+  // =========================================================
 
-     BACKEND API:
-     Yaha baad mein DELETE /history API connect karenge.
-  ========================================================== */
+  const clearHistory = async () => {
+    if (history.length === 0) return;
 
-  const clearHistory = () => {
-    setHistory([]);
+    const confirmed = window.confirm(
+      "Are you sure you want to clear your entire recognition history?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await clearTranslationHistory();
+
+      setHistory([]);
+    } catch (error) {
+      console.error("Clear History Error:", error);
+
+      alert(
+        "Unable to clear history. Please try again."
+      );
+    }
   };
 
-  /* =========================================================
-     AVERAGE CONFIDENCE
-  ========================================================== */
+  // =========================================================
+  // AVERAGE CONFIDENCE
+  // =========================================================
 
   const averageConfidence =
     history.length > 0
       ? (
           history.reduce(
             (total, item) =>
-              total + parseFloat(item.confidence),
+              total + Number(item.confidence || 0),
             0
           ) / history.length
         ).toFixed(1) + "%"
@@ -84,16 +105,11 @@ const History = () => {
 
   return (
     <main className="history-page">
-
-      {/* =====================================================
-          MAIN CONTAINER
-      ====================================================== */}
-
       <div className="history-container">
 
-        {/* ===================================================
+        {/* =====================================================
             HEADER
-        ==================================================== */}
+        ====================================================== */}
 
         <section className="history-header">
 
@@ -104,7 +120,6 @@ const History = () => {
             </div>
 
             <div>
-
               <p className="history-eyebrow">
                 Recognition Records
               </p>
@@ -117,22 +132,16 @@ const History = () => {
                 View and manage your previous sign language
                 recognition results.
               </p>
-
             </div>
 
           </div>
 
-
-          {/* ================= HEADER ACTIONS ================= */}
-
           <div className="history-header-actions">
-
-            {/* Clear History */}
 
             <button
               type="button"
               onClick={clearHistory}
-              disabled={history.length === 0}
+              disabled={history.length === 0 || loading}
               className="clear-history-btn"
             >
               <Trash2 size={18} />
@@ -147,13 +156,13 @@ const History = () => {
         </section>
 
 
-        {/* ===================================================
+        {/* =====================================================
             STAT CARDS
-        ==================================================== */}
+        ====================================================== */}
 
         <section className="history-stats">
 
-          {/* Total */}
+          {/* Total Recognitions */}
 
           <div className="history-stat-card">
 
@@ -180,7 +189,7 @@ const History = () => {
           </div>
 
 
-          {/* Confidence */}
+          {/* Average Confidence */}
 
           <div className="history-stat-card">
 
@@ -209,9 +218,9 @@ const History = () => {
         </section>
 
 
-        {/* ===================================================
+        {/* =====================================================
             SEARCH
-        ==================================================== */}
+        ====================================================== */}
 
         <section className="history-search-section">
 
@@ -235,13 +244,11 @@ const History = () => {
         </section>
 
 
-        {/* ===================================================
+        {/* =====================================================
             HISTORY LIST
-        ==================================================== */}
+        ====================================================== */}
 
         <section className="history-list-card">
-
-          {/* List Header */}
 
           <div className="history-list-header">
 
@@ -265,10 +272,32 @@ const History = () => {
 
 
           {/* =================================================
-              HISTORY ITEMS
+              LOADING
           ================================================== */}
 
-          {filteredHistory.length > 0 ? (
+          {loading ? (
+
+            <div className="history-empty">
+
+              <div className="history-empty-icon">
+                <Clock size={42} />
+              </div>
+
+              <h2>
+                Loading History...
+              </h2>
+
+              <p>
+                Fetching your recognition records.
+              </p>
+
+            </div>
+
+          ) : filteredHistory.length > 0 ? (
+
+            /* =================================================
+               HISTORY ITEMS
+            ================================================== */
 
             <div className="history-items">
 
@@ -279,7 +308,7 @@ const History = () => {
                   className="history-item"
                 >
 
-                  {/* Left */}
+                  {/* LEFT */}
 
                   <div className="history-item-left">
 
@@ -290,14 +319,14 @@ const History = () => {
                     <div className="history-item-info">
 
                       <h3>
-                        {item.text}
+                        {item.recognizedText}
                       </h3>
 
                       <p>
                         Translation:
 
                         <span>
-                          {item.translation}
+                          {item.translatedText}
                         </span>
                       </p>
 
@@ -306,14 +335,14 @@ const History = () => {
                   </div>
 
 
-                  {/* Right */}
+                  {/* RIGHT */}
 
                   <div className="history-item-right">
 
                     <div className="history-confidence">
 
                       <strong>
-                        {item.confidence}
+                        {Number(item.confidence || 0).toFixed(2)}%
                       </strong>
 
                       <span>
@@ -326,7 +355,11 @@ const History = () => {
                     <div className="history-time">
 
                       <strong>
-                        {item.time}
+                        {item.translatedAt
+                          ? new Date(
+                              item.translatedAt
+                            ).toLocaleString()
+                          : "Unknown"}
                       </strong>
 
                       <span>
@@ -378,7 +411,6 @@ const History = () => {
         <div className="history-bottom-space" />
 
       </div>
-
     </main>
   );
 };

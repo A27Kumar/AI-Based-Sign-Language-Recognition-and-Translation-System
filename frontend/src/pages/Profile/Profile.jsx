@@ -9,63 +9,205 @@ import {
   LogOut,
 } from "lucide-react";
 
+import axios from "axios";
+import { useEffect, useState } from "react";
+
 import { useNavigate } from "react-router-dom";
+import { getTranslationHistory } from "../../services/historyService";
 
 import "./Profile.css";
 
 const Profile = () => {
-  const navigate = useNavigate();
+const navigate = useNavigate();
 
-  /* =========================================================
-     TEMPORARY USER DATA
+const [user, setUser] = useState(null);
+const [history, setHistory] = useState([]);
+const [loading, setLoading] = useState(true);
 
-     BACKEND:
-     Later JWT / Spring Boot API se actual user information
-     fetch karenge.
+const [showPasswordForm, setShowPasswordForm] = useState(false);
 
-     Example future API:
-     GET /api/user/profile
-  ========================================================== */
+const [currentPassword, setCurrentPassword] = useState("");
+const [newPassword, setNewPassword] = useState("");
+const [confirmPassword, setConfirmPassword] = useState("");
 
-  const user = {
-    name: "User",
-    email: "user@example.com",
-    role: "User",
-  };
+const [passwordLoading, setPasswordLoading] = useState(false);
 
-  /* =========================================================
-     TEMPORARY STATISTICS
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        setLoading(true);
 
-     BACKEND:
-     Later dashboard/history API se real statistics aayengi.
-  ========================================================== */
+        const token = localStorage.getItem("token");
+
+        const response = await axios.get(
+          "http://localhost:8080/api/user/profile",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        console.log(
+          "Profile API Response:",
+          response.data
+        );
+
+        if (response.data.success) {
+          setUser(response.data.data);
+        }
+      } catch (error) {
+        console.error(
+          "Profile Fetch Error:",
+          error
+        );
+
+        if (error.response?.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+
+          navigate("/login");
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [navigate]);
+
+
+  useEffect(() => {
+    const fetchStatistics = async () => {
+      try {
+        const response =
+          await getTranslationHistory();
+
+        if (response.success) {
+          setHistory(response.data || []);
+        }
+      } catch (error) {
+        console.error(
+          "Profile Statistics Error:",
+          error
+        );
+      }
+    };
+
+    fetchStatistics();
+  }, []);
+
+
+  const totalPredictions = history.length;
+
+  const successfulPredictions = history.length;
+
+  const averageConfidence =
+    history.length > 0
+      ? (
+          history.reduce(
+            (total, item) =>
+              total + Number(item.confidence || 0),
+            0
+          ) / history.length
+        ).toFixed(1)
+      : "0.0";
+
 
   const statistics = [
     {
       title: "Total Predictions",
-      value: "0",
+      value: totalPredictions,
       icon: Activity,
     },
     {
       title: "Successful",
-      value: "0",
+      value: successfulPredictions,
       icon: CheckCircle2,
     },
     {
       title: "Accuracy",
-      value: "98%",
+      value: `${averageConfidence}%`,
       icon: Target,
     },
   ];
 
-  const handleLogout = () => {
-    /*
-      BACKEND:
-      JWT/token remove karna hoga.
+  const handleChangePassword = async (e) => {
+  e.preventDefault();
 
-      Example future API:
-      POST /api/auth/logout
-    */
+  if (!currentPassword || !newPassword || !confirmPassword) {
+    alert("Please fill all password fields.");
+    return;
+  }
+
+  if (newPassword.length < 6) {
+    alert("New password must be at least 6 characters.");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    alert("New password and confirm password do not match.");
+    return;
+  }
+
+  try {
+    setPasswordLoading(true);
+
+    const token = localStorage.getItem("token");
+
+    const response = await axios.put(
+      "http://localhost:8080/api/user/change-password",
+      {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log(
+      "Change Password Response:",
+      response.data
+    );
+
+    if (response.data.success) {
+      alert("Password changed successfully.");
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+
+      setShowPasswordForm(false);
+    } else {
+      alert(
+        response.data.message ||
+        "Unable to change password."
+      );
+    }
+
+  } catch (error) {
+    console.error(
+      "Change Password Error:",
+      error
+    );
+
+    alert(
+      error.response?.data?.message ||
+      "Unable to change password."
+    );
+  } finally {
+    setPasswordLoading(false);
+  }
+};
+
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
     navigate("/login");
   };
@@ -120,19 +262,19 @@ const Profile = () => {
           <div className="profile-user-info">
 
             <h2>
-              {user.name}
+              {user?.fullName || "Loading..."}
             </h2>
 
             <div className="profile-email">
               <Mail size={16} />
 
               <span>
-                {user.email}
+                {user?.email || "Loading..."}
               </span>
             </div>
 
             <span className="profile-role">
-              {user.role}
+              {user?.role || "Loading..."}
             </span>
 
           </div>
@@ -169,41 +311,41 @@ const Profile = () => {
 
             <div className="profile-information-item">
 
-              <span>
-                Full Name
-              </span>
+   <span>
+     Full Name
+   </span>
 
-              <strong>
-                {user.name}
-              </strong>
+  <strong>
+    {user?.fullName || "Loading..."}
+  </strong>
 
-            </div>
-
-
-            <div className="profile-information-item">
-
-              <span>
-                Email Address
-              </span>
-
-              <strong>
-                {user.email}
-              </strong>
-
-            </div>
+</div>
 
 
-            <div className="profile-information-item">
+<div className="profile-information-item">
 
-              <span>
-                Account Type
-              </span>
+  <span>
+    Email Address
+  </span>
 
-              <strong>
-                {user.role}
-              </strong>
+  <strong>
+    {user?.email || "Loading..."}
+  </strong>
 
-            </div>
+</div>
+
+
+<div className="profile-information-item">
+
+  <span>
+    Account Type
+  </span>
+
+  <strong>
+    {user?.role || "Loading..."}
+  </strong>
+
+</div>
 
           </div>
 
@@ -299,8 +441,11 @@ const Profile = () => {
 
 
           <button
-            type="button"
-            className="profile-action-button"
+               type="button"
+               className="profile-action-button"
+                onClick={() =>
+                setShowPasswordForm(!showPasswordForm)
+               }
           >
             <LockKeyhole size={18} />
 
@@ -315,6 +460,89 @@ const Profile = () => {
             </div>
 
           </button>
+
+          {showPasswordForm && (
+  <form
+    className="change-password-form"
+    onSubmit={handleChangePassword}
+  >
+
+    <div className="password-field">
+      <label>
+        Current Password
+      </label>
+
+      <input
+        type="password"
+        value={currentPassword}
+        onChange={(e) =>
+          setCurrentPassword(e.target.value)
+        }
+        placeholder="Enter current password"
+      />
+    </div>
+
+
+    <div className="password-field">
+      <label>
+        New Password
+      </label>
+
+      <input
+        type="password"
+        value={newPassword}
+        onChange={(e) =>
+          setNewPassword(e.target.value)
+        }
+        placeholder="Enter new password"
+      />
+    </div>
+
+
+    <div className="password-field">
+      <label>
+        Confirm New Password
+      </label>
+
+      <input
+        type="password"
+        value={confirmPassword}
+        onChange={(e) =>
+          setConfirmPassword(e.target.value)
+        }
+        placeholder="Confirm new password"
+      />
+    </div>
+
+
+    <div className="password-form-actions">
+
+      <button
+        type="button"
+        onClick={() => {
+          setShowPasswordForm(false);
+
+          setCurrentPassword("");
+          setNewPassword("");
+          setConfirmPassword("");
+        }}
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        disabled={passwordLoading}
+      >
+        {passwordLoading
+          ? "Updating..."
+          : "Update Password"}
+      </button>
+
+    </div>
+
+  </form>
+  )}
 
         </section>
 

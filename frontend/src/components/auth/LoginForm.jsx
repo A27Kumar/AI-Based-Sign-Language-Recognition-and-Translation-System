@@ -6,6 +6,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { useState } from "react";
+import axios from "axios";
 
 import Button from "../ui/Button";
 import Input from "../ui/Input";
@@ -21,75 +22,75 @@ const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+const handleLogin = async (e) => {
+  e.preventDefault();
 
-    setError("");
+  setError("");
 
-    /* =====================================================
-       FRONTEND VALIDATION
-    ====================================================== */
+  if (!email || !password) {
+    setError("Please enter email and password.");
+    return;
+  }
 
-    if (!email || !password) {
-      setError("Please enter email and password.");
+  if (!email.includes("@")) {
+    setError("Please enter a valid email.");
+    return;
+  }
+
+  if (password.length < 6) {
+    setError("Password must be at least 6 characters.");
+    return;
+  }
+
+  try {
+    const response = await axios.post(
+      "http://localhost:8080/api/auth/login",
+      {
+        email,
+        password,
+      }
+    );
+
+    const data = response.data;
+
+    if (!data.success || !data.data?.token) {
+      setError(data.message || "Login failed.");
       return;
     }
 
-    if (!email.includes("@")) {
-      setError("Please enter a valid email.");
-      return;
-    }
+    const authData = data.data;
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return;
-    }
+    // JWT token
+    localStorage.setItem(
+      "token",
+      authData.token
+    );
 
-
-    /* =====================================================
-       BACKEND LOGIN API
-    ======================================================
-
-       TODO:
-       Friend ke backend ka login endpoint milne ke baad
-       yaha API request add karni hai.
-
-       Example:
-
-       const response = await fetch(
-         "BACKEND_API_URL/api/auth/login",
-         {
-           method: "POST",
-           headers: {
-             "Content-Type": "application/json",
-           },
-           body: JSON.stringify({
-             email,
-             password,
-           }),
-         }
-       );
-
-       const data = await response.json();
-
-       if (!response.ok) {
-         setError(data.message || "Login failed.");
-         return;
-       }
-
-       // Token / user data yaha store karna hai.
-       // Backend ke actual response ke according implement karenge.
-
-    ====================================================== */
-
-
-    /* =====================================================
-       TEMPORARY LOGIN
-       Remove this after backend integration.
-    ====================================================== */
+    // User information
+    localStorage.setItem(
+      "user",
+      JSON.stringify({
+        userId: authData.userId,
+        fullName: authData.fullName,
+        email: authData.email,
+        role: authData.role,
+      })
+    );
 
     navigate("/dashboard");
-  };
+
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    if (error.response?.data?.message) {
+      setError(error.response.data.message);
+    } else {
+      setError(
+        "Unable to connect to backend. Please make sure the backend is running."
+      );
+    }
+  }
+};
 
 
   return (

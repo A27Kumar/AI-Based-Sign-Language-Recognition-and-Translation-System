@@ -9,7 +9,10 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import { getTranslationHistory } from "../../services/historyService";
 
 import "./Dashboard.css";
 
@@ -25,63 +28,91 @@ import "./Dashboard.css";
    GET /api/history/recent
 ========================================================= */
 
-const stats = [
-  {
-    title: "Total Predictions",
-    value: "0",
-    description: "Total sign recognitions",
-    icon: Activity,
-    type: "cyan",
-  },
-  {
-    title: "Successful",
-    value: "0",
-    description: "Successfully recognized",
-    icon: CheckCircle2,
-    type: "green",
-  },
-  {
-    title: "Accuracy",
-    value: "98%",
-    description: "Recognition accuracy",
-    icon: Target,
-    type: "purple",
-  },
-  {
-    title: "Active Sessions",
-    value: "0",
-    description: "Current recognition sessions",
-    icon: Activity,
-    type: "orange",
-  },
-];
 
-const activities = [
-  {
-    id: 1,
-    text: "Hello",
-    translation: "नमस्ते",
-    confidence: "98%",
-    time: "Just now",
-  },
-  {
-    id: 2,
-    text: "Thank You",
-    translation: "धन्यवाद",
-    confidence: "95%",
-    time: "2 hours ago",
-  },
-  {
-    id: 3,
-    text: "Good Morning",
-    translation: "सुप्रभात",
-    confidence: "97%",
-    time: "Yesterday",
-  },
-];
 
 const Dashboard = () => {
   const navigate = useNavigate();
+
+  const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        setLoading(true);
+
+        const response = await getTranslationHistory();
+
+        console.log("Dashboard History API Response:", response);
+
+        if (response.success) {
+          setHistory(response.data || []);
+        } else {
+          console.error(
+            "Failed to fetch dashboard history:",
+            response.message
+          );
+        }
+      } catch (error) {
+        console.error(
+          "Dashboard History Fetch Error:",
+          error
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDashboardData();
+  }, []);
+
+    const totalPredictions = history.length;
+
+  const successfulPredictions = history.length;
+
+  const averageConfidence =
+    history.length > 0
+      ? (
+          history.reduce(
+            (total, item) =>
+              total + Number(item.confidence || 0),
+            0
+          ) / history.length
+        ).toFixed(1)
+      : "0.0";
+
+  const recentActivities = history.slice(0, 3);
+
+  const stats = [
+    {
+      title: "Total Predictions",
+      value: loading ? "..." : totalPredictions,
+      description: "Total sign recognitions",
+      icon: Activity,
+      type: "cyan",
+    },
+    {
+      title: "Successful",
+      value: loading ? "..." : successfulPredictions,
+      description: "Successfully recognized",
+      icon: CheckCircle2,
+      type: "green",
+    },
+    {
+      title: "Accuracy",
+      value: loading ? "..." : `${averageConfidence}%`,
+      description: "Average recognition confidence",
+      icon: Target,
+      type: "purple",
+    },
+    {
+      title: "Active Sessions",
+      value: "1",
+      description: "Current recognition session",
+      icon: Activity,
+      type: "orange",
+    },
+  ];
 
   /* =========================================================
      QUICK ACTIONS
@@ -282,59 +313,68 @@ const Dashboard = () => {
 
               {/* Recent Items */}
 
-              <div className="recent-items">
+               <div className="recent-items">
 
-                {activities.map((activity) => (
+  {recentActivities.length > 0 ? (
+    recentActivities.map((activity) => (
 
-                  <div
-                    key={activity.id}
-                    className="recent-item"
-                  >
+      <div
+        key={activity.id}
+        className="recent-item"
+      >
 
-                    <div className="recent-item-left">
+        <div className="recent-item-left">
 
-                      <div className="recent-success-icon">
-                        <CheckCircle2 size={19} />
-                      </div>
+          <div className="recent-success-icon">
+            <CheckCircle2 size={19} />
+          </div>
 
-                      <div className="recent-item-content">
+          <div className="recent-item-content">
 
-                        <strong>
-                          {activity.text}
-                        </strong>
+            <strong>
+              {activity.recognizedText}
+            </strong>
 
-                        <p>
-                          Translation:
+            <p>
+              Translation:
 
-                          <span>
-                            {activity.translation}
-                          </span>
+              <span>
+                {activity.translatedText}
+              </span>
+            </p>
 
-                        </p>
+          </div>
 
-                      </div>
+        </div>
 
-                    </div>
+        <div className="recent-item-right">
 
+          <strong>
+            {Number(activity.confidence || 0).toFixed(2)}%
+          </strong>
 
-                    <div className="recent-item-right">
+          <span>
+            {activity.translatedAt
+              ? new Date(
+                  activity.translatedAt
+                ).toLocaleString()
+              : "Unknown"}
+          </span>
 
-                      <strong>
-                        {activity.confidence}
-                      </strong>
+        </div>
 
-                      <span>
-                        {activity.time}
-                      </span>
+      </div>
 
-                    </div>
-
-                  </div>
-
-                ))}
+          ))
+         ) : (
+           <div className="recent-empty">
+            <p>
+              No recognition activity yet.
+            </p>
+            </div>
+            )}
 
               </div>
-
 
               <button
                 type="button"
