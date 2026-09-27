@@ -2,7 +2,6 @@ import {
   Camera,
   CameraOff,
   Upload,
-  ScanSearch,
   Languages,
   Volume2,
   Copy,
@@ -16,7 +15,6 @@ const ControlPanel = ({
   stopCamera,
   isCameraOn,
   openImagePicker,
-  onPredict,
   onClear,
   onCopy,
   onTranslate,
@@ -36,7 +34,7 @@ const ControlPanel = ({
         </h2>
 
         <p>
-          Manage camera, image recognition and translation
+          Camera recognition and translation controls
         </p>
 
       </div>
@@ -48,10 +46,7 @@ const ControlPanel = ({
 
       <div className="control-grid">
 
-
-        {/* =================================================
-            START CAMERA
-        ================================================== */}
+        {/* START CAMERA */}
 
         <button
           type="button"
@@ -71,9 +66,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            STOP CAMERA
-        ================================================== */}
+        {/* STOP CAMERA */}
 
         <button
           type="button"
@@ -93,9 +86,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            UPLOAD IMAGE
-        ================================================== */}
+        {/* UPLOAD IMAGE */}
 
         <button
           type="button"
@@ -110,26 +101,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            PREDICT
-        ================================================== */}
-
-        <button
-          type="button"
-          onClick={onPredict}
-          className="control-button control-button-predict"
-        >
-          <ScanSearch size={20} />
-
-          <span>
-            Predict
-          </span>
-        </button>
-
-
-        {/* =================================================
-            TRANSLATE
-        ================================================== */}
+        {/* TRANSLATE */}
 
         <button
           type="button"
@@ -144,9 +116,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            SPEAK
-        ================================================== */}
+        {/* SPEAK */}
 
         <button
           type="button"
@@ -161,9 +131,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            COPY
-        ================================================== */}
+        {/* COPY */}
 
         <button
           type="button"
@@ -178,9 +146,7 @@ const ControlPanel = ({
         </button>
 
 
-        {/* =================================================
-            CLEAR
-        ================================================== */}
+        {/* CLEAR */}
 
         <button
           type="button"

@@ -4,11 +4,15 @@ import {
   Loader2,
   ScanSearch,
   Target,
+  MessageSquareText,
 } from "lucide-react";
 
 import "./ResultPanel.css";
 
-const ResultPanel = ({ prediction }) => {
+const ResultPanel = ({
+  prediction,
+  onFeedback,
+}) => {
   return (
     <div className="result-card">
 
@@ -25,7 +29,9 @@ const ResultPanel = ({ prediction }) => {
           </div>
 
           <div>
-            <h2>Prediction Result</h2>
+            <h2>
+              Prediction Result
+            </h2>
 
             <p>
               Indian Sign Language recognition output
@@ -119,7 +125,7 @@ const ResultPanel = ({ prediction }) => {
                 />
 
                 <span>
-                  Predicting sign...
+                  Recognizing sign...
                 </span>
 
               </div>
@@ -137,7 +143,7 @@ const ResultPanel = ({ prediction }) => {
                 <ScanSearch size={19} />
 
                 <p>
-                  Waiting for prediction...
+                  Waiting for recognition...
                 </p>
 
               </div>
@@ -199,7 +205,7 @@ const ResultPanel = ({ prediction }) => {
             </div>
 
 
-            {/* Progress */}
+            {/* ================= PROGRESS ================= */}
 
             <div className="confidence-progress">
 
@@ -269,6 +275,50 @@ const ResultPanel = ({ prediction }) => {
           </div>
 
         </div>
+
+
+        {/* =================================================
+            FEEDBACK
+            Only visible after successful recognition
+        ================================================== */}
+
+        {prediction.text &&
+          !prediction.loading && (
+
+            <div className="result-feedback">
+
+              <div className="result-feedback-content">
+
+                <div className="result-feedback-icon">
+                  <MessageSquareText size={17} />
+                </div>
+
+                <div className="result-feedback-text">
+
+                  <p>
+                    Was this recognition correct?
+                  </p>
+
+                  <span>
+                    Help us improve the recognition experience.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                onClick={onFeedback}
+                className="result-feedback-button"
+              >
+                Give Feedback
+              </button>
+
+            </div>
+
+          )}
 
 
         {/* =================================================

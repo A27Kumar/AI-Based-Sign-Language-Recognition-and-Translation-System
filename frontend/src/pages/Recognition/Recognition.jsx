@@ -20,7 +20,39 @@ const Recognition = () => {
   const streamRef = useRef(null);
   const imageUploadRef = useRef(null);
 
+  /*
+    Prevent multiple API requests at the same time.
+  */
+  const predictionRunningRef = useRef(false);
+
+  /*
+    Last prediction shown on screen.
+
+    Same gesture:
+    Hello → Hello → Hello
+
+    Result will remain stable.
+
+    New gesture:
+    Hello → Thank You
+
+    Result will update.
+  */
+  const lastDisplayedPredictionRef = useRef("");
+
+  /*
+    Used to avoid saving the same gesture
+    repeatedly in history.
+  */
+  const lastSavedPredictionRef = useRef("");
+
+  /*
+    Timer for automatic camera prediction.
+  */
+  const predictionTimerRef = useRef(null);
+
   const [isCameraOn, setIsCameraOn] = useState(false);
+
   const [uploadedImage, setUploadedImage] = useState(null);
 
   const [prediction, setPrediction] = useState({
@@ -29,6 +61,7 @@ const Recognition = () => {
     translation: "",
     loading: false,
   });
+
 
   /* =========================================================
      OPEN IMAGE UPLOAD FROM DASHBOARD
@@ -56,9 +89,10 @@ const Recognition = () => {
 
   const startCamera = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: true,
-      });
+      const stream =
+        await navigator.mediaDevices.getUserMedia({
+          video: true,
+        });
 
       streamRef.current = stream;
 
@@ -83,8 +117,23 @@ const Recognition = () => {
   ========================================================== */
 
   const stopCamera = () => {
-    if (streamRef.current) {
 
+    /*
+      Stop automatic prediction timer.
+    */
+    if (predictionTimerRef.current) {
+      clearTimeout(
+        predictionTimerRef.current
+      );
+
+      predictionTimerRef.current = null;
+    }
+
+
+    /*
+      Stop camera tracks.
+    */
+    if (streamRef.current) {
       streamRef.current
         .getTracks()
         .forEach((track) => track.stop());
@@ -92,178 +141,489 @@ const Recognition = () => {
       streamRef.current = null;
     }
 
+
+    /*
+      Remove camera stream from video.
+    */
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
 
+
+    predictionRunningRef.current = false;
+
     setIsCameraOn(false);
+
+
+    /*
+      Don't clear the existing prediction.
+    */
+    setPrediction((prev) => ({
+      ...prev,
+      loading: false,
+    }));
   };
 
 
   /* =========================================================
-     PREDICT
+     CAPTURE CAMERA FRAME
   ========================================================== */
 
-  const handlePredict = async () => {
-  if (!uploadedImage && !isCameraOn) {
-    alert("Please start camera or upload an image.");
-    return;
-  }
+  const captureCameraFrame = async () => {
 
-  setPrediction((prev) => ({
-    ...prev,
-    loading: true,
-  }));
-
-  try {
-    let imageFile;
-
-    // ===============================
-    // UPLOADED IMAGE
-    // ===============================
-    if (uploadedImage) {
-      imageFile = uploadedImage.file;
+    if (!videoRef.current) {
+      return null;
     }
 
-    // ===============================
-    // CAMERA FRAME
-    // ===============================
-    else if (isCameraOn && videoRef.current) {
-      const video = videoRef.current;
+    const video = videoRef.current;
 
-      if (video.readyState < 2) {
-        alert("Camera is not ready yet.");
-        setPrediction((prev) => ({
-          ...prev,
-          loading: false,
-        }));
-        return;
-      }
 
-      const canvas = document.createElement("canvas");
+    /*
+      Check whether camera frame is ready.
+    */
+    if (
+      video.readyState < 2 ||
+      !video.videoWidth ||
+      !video.videoHeight
+    ) {
+      return null;
+    }
 
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
 
-      const context = canvas.getContext("2d");
+    /*
+      Create canvas.
+    */
+    const canvas =
+      document.createElement("canvas");
 
-      context.drawImage(
-        video,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
 
-      const blob = await new Promise((resolve) => {
+    const context =
+      canvas.getContext("2d");
+
+    if (!context) {
+      return null;
+    }
+
+
+    /*
+      Draw current camera frame.
+    */
+    context.drawImage(
+      video,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+
+    /*
+      Convert canvas to JPEG.
+    */
+    const blob =
+      await new Promise((resolve) => {
         canvas.toBlob(
           resolve,
           "image/jpeg",
-          0.9
+          0.85
         );
       });
 
-      if (!blob) {
-        throw new Error("Failed to capture camera frame.");
-      }
 
-      imageFile = new File(
-        [blob],
-        "camera-frame.jpg",
-        {
-          type: "image/jpeg",
-        }
-      );
+    if (!blob) {
+      return null;
     }
 
-    // ===============================
-    // SEND TO AI SERVICE
-    // ===============================
 
-    const data = await predictSign(imageFile);
+    /*
+      Convert Blob to File.
+    */
+    return new File(
+      [blob],
+      "camera-frame.jpg",
+      {
+        type: "image/jpeg",
+      }
+    );
+  };
 
-    if (!data.success) {
+
+  /* =========================================================
+     SAVE RECOGNITION HISTORY
+
+     Same gesture:
+     Hello → Hello → Hello
+
+     Only one history entry.
+
+     New gesture:
+     Hello → Thank You
+
+     New history entry.
+  ========================================================== */
+
+  const savePredictionToHistory = async (
+    recognizedText,
+    confidencePercentage
+  ) => {
+
+    if (!recognizedText) {
+      return;
+    }
+
+
+    /*
+      Same prediction already saved.
+    */
+    if (
+      lastSavedPredictionRef.current ===
+      recognizedText
+    ) {
+      return;
+    }
+
+
+    /*
+      Mark current prediction as saved.
+    */
+    lastSavedPredictionRef.current =
+      recognizedText;
+
+
+    try {
+
+      await saveTranslation({
+        recognizedText,
+        translatedText: recognizedText,
+        language: "ISL",
+        confidence: confidencePercentage,
+      });
+
+      console.log(
+        "Translation history saved successfully."
+      );
+
+    } catch (historyError) {
+
+      console.error(
+        "History Save Error:",
+        historyError
+      );
+    }
+  };
+
+
+  /* =========================================================
+     PROCESS ONE PREDICTION
+  ========================================================== */
+
+  const processPrediction = async (
+    imageFile
+  ) => {
+
+    if (!imageFile) {
+      return;
+    }
+
+
+    /*
+      Prevent multiple simultaneous requests.
+    */
+    if (
+      predictionRunningRef.current
+    ) {
+      return;
+    }
+
+
+    predictionRunningRef.current = true;
+
+
+    /*
+      If there is already a valid result,
+      don't show Processing again.
+
+      This prevents:
+
+      Hello
+      ↓
+      Processing
+      ↓
+      Hello
+
+      blinking.
+    */
+    const hasExistingResult =
+      Boolean(
+        lastDisplayedPredictionRef.current
+      );
+
+
+    if (!hasExistingResult) {
+
+      setPrediction((prev) => ({
+        ...prev,
+        loading: true,
+      }));
+    }
+
+
+    try {
+
+      /*
+        Send image/frame to AI service.
+      */
+      const data =
+        await predictSign(imageFile);
+
+
+      /*
+        If backend didn't detect a valid sign,
+        keep the previous result.
+      */
+      if (
+        !data.success ||
+        !data.prediction
+      ) {
+
+        predictionRunningRef.current =
+          false;
+
+        return;
+      }
+
+
+      const newPrediction =
+        data.prediction;
+
+
+      const confidencePercentage =
+        data.confidence * 100;
+
+
+      /*
+        =====================================================
+        SAME GESTURE CHECK
+        =====================================================
+
+        Hello → Hello → Hello
+
+        No UI update.
+      */
+      if (
+        lastDisplayedPredictionRef.current ===
+        newPrediction
+      ) {
+
+        predictionRunningRef.current =
+          false;
+
+        return;
+      }
+
+
+      /*
+        =====================================================
+        NEW GESTURE DETECTED
+        =====================================================
+      */
+
+      lastDisplayedPredictionRef.current =
+        newPrediction;
+
+
+      /*
+        Update result only when prediction changes.
+      */
       setPrediction({
-        text: "",
-        confidence: "",
+        text: newPrediction,
+        confidence:
+          `${confidencePercentage.toFixed(2)}%`,
         translation: "",
         loading: false,
       });
 
-      alert(data.message || "No hand detected.");
+
+      /*
+        Save only new gesture.
+      */
+      await savePredictionToHistory(
+        newPrediction,
+        confidencePercentage
+      );
+
+    } catch (error) {
+
+      console.error(
+        "Prediction Error:",
+        error
+      );
+
+
+      /*
+        Keep existing valid result.
+      */
+      setPrediction((prev) => ({
+        ...prev,
+        loading: false,
+      }));
+
+    } finally {
+
+      predictionRunningRef.current =
+        false;
+    }
+  };
+
+
+  /* =========================================================
+     AUTOMATIC REAL-TIME CAMERA RECOGNITION
+
+     Camera ON
+        ↓
+     Capture frame
+        ↓
+     FastAPI /predict
+        ↓
+     Prediction
+        ↓
+     Same gesture?
+        ↓
+     Yes → Keep result
+     No  → Update result
+        ↓
+     Next frame
+  ========================================================== */
+
+  useEffect(() => {
+
+    if (!isCameraOn) {
       return;
     }
 
-  const confidencePercentage = data.confidence * 100;
 
-setPrediction({
-  text: data.prediction,
-  confidence: `${confidencePercentage.toFixed(2)}%`,
-  translation: "",
-  loading: false,
-});
-
-try {
-  await saveTranslation({
-    recognizedText: data.prediction,
-    translatedText: data.prediction,
-    language: "ISL",
-    confidence: confidencePercentage,
-  });
-
-  console.log("Translation history saved successfully.");
-} catch (historyError) {
-  console.error(
-    "History Save Error:",
-    historyError
-  );
-}
-
-  } catch (error) {
-    console.error("Prediction Error:", error);
-
-    setPrediction({
-      text: "",
-      confidence: "",
-      translation: "",
-      loading: false,
-    });
-
-    alert(
-      "Unable to connect to AI service. Please make sure the AI service is running."
-    );
-  }
-};
+    let cancelled = false;
 
 
-    // ========================================================
-    // BACKEND API:
-    //
-    // Replace this temporary prediction with the actual
-    // backend API call when the ML/FastAPI endpoint is ready.
-    //
-    // Example:
-    //
-    // const response = await fetch(
-    //   "YOUR_BACKEND_RECOGNITION_API_URL",
-    //   {
-    //     method: "POST",
-    //     body: formData,
-    //   }
-    // );
-    //
-    // Expected response:
-    //
-    // {
-    //   text: "Hello",
-    //   confidence: "98%",
-    //   translation: "नमस्ते"
-    // }
-    //
-    // ========================================================
+    const runAutomaticPrediction =
+      async () => {
+
+        if (
+          cancelled ||
+          !isCameraOn
+        ) {
+          return;
+        }
 
 
+        /*
+          Wait until previous request is finished.
+        */
+        if (
+          !predictionRunningRef.current
+        ) {
 
+          const imageFile =
+            await captureCameraFrame();
+
+
+          if (
+            imageFile &&
+            !cancelled &&
+            isCameraOn
+          ) {
+
+            await processPrediction(
+              imageFile
+            );
+          }
+        }
+
+
+        /*
+          Schedule next frame.
+        */
+        if (
+          !cancelled &&
+          isCameraOn
+        ) {
+
+          predictionTimerRef.current =
+            setTimeout(
+              runAutomaticPrediction,
+              700
+            );
+        }
+      };
+
+
+    /*
+      Give camera time to initialize.
+    */
+    predictionTimerRef.current =
+      setTimeout(
+        runAutomaticPrediction,
+        1000
+      );
+
+
+    /*
+      Cleanup.
+    */
+    return () => {
+
+      cancelled = true;
+
+
+      if (
+        predictionTimerRef.current
+      ) {
+
+        clearTimeout(
+          predictionTimerRef.current
+        );
+
+        predictionTimerRef.current =
+          null;
+      }
+    };
+
+  }, [isCameraOn]);
+
+
+  /* =========================================================
+     IMAGE UPLOAD
+
+     Uploaded image automatically goes
+     to prediction API.
+  ========================================================== */
+
+  const handleImageSelect =
+    async (image) => {
+
+      setUploadedImage(image);
+
+
+      if (image?.file) {
+
+        /*
+          Reset prediction tracking
+          for new uploaded image.
+        */
+        lastDisplayedPredictionRef.current =
+          "";
+
+        lastSavedPredictionRef.current =
+          "";
+
+
+        await processPrediction(
+          image.file
+        );
+      }
+    };
 
 
   /* =========================================================
@@ -275,6 +635,17 @@ try {
     stopCamera();
 
     setUploadedImage(null);
+
+
+    /*
+      Reset prediction tracking.
+    */
+    lastDisplayedPredictionRef.current =
+      "";
+
+    lastSavedPredictionRef.current =
+      "";
+
 
     setPrediction({
       text: "",
@@ -292,9 +663,14 @@ try {
   const handleCopy = async () => {
 
     if (!prediction.text) {
-      alert("Nothing to copy!");
+
+      alert(
+        "Nothing to copy!"
+      );
+
       return;
     }
+
 
     try {
 
@@ -302,13 +678,20 @@ try {
         prediction.text
       );
 
-      alert("Copied successfully!");
+      alert(
+        "Copied successfully!"
+      );
 
     } catch (error) {
 
-      console.error("Copy Error:", error);
+      console.error(
+        "Copy Error:",
+        error
+      );
 
-      alert("Copy failed!");
+      alert(
+        "Copy failed!"
+      );
     }
   };
 
@@ -320,33 +703,33 @@ try {
   const handleTranslate = () => {
 
     if (!prediction.text) {
-      alert("Please predict something first.");
+
+      alert(
+        "Please wait for a prediction first."
+      );
+
       return;
     }
 
-      setPrediction((prev) => ({
-    ...prev,
-    translation: "नमस्ते",
-  }));
+
+    setPrediction((prev) => ({
+      ...prev,
+      translation: "नमस्ते",
+    }));
 
 
-    // ========================================================
-    // BACKEND API:
-    //
-    // Later this can call the translation API.
-    //
-    // Example:
-    // POST /api/translate
-    //
-    // Send:
-    // {
-    //   text: prediction.text
-    // }
-    //
-    // ========================================================
+    /*
+      BACKEND:
+      Later actual translation API can be connected.
 
+      Example:
 
-    
+      POST /api/translate
+
+      {
+        text: prediction.text
+      }
+    */
   };
 
 
@@ -357,23 +740,68 @@ try {
   const handleSpeak = () => {
 
     if (!prediction.text) {
-      alert("Please predict something first.");
+
+      alert(
+        "Please wait for a prediction first."
+      );
+
       return;
     }
+
 
     const speech =
       new SpeechSynthesisUtterance(
         prediction.text
       );
 
+
     speech.lang = "en-US";
     speech.rate = 1;
     speech.pitch = 1;
     speech.volume = 1;
 
+
     window.speechSynthesis.cancel();
 
-    window.speechSynthesis.speak(speech);
+    window.speechSynthesis.speak(
+      speech
+    );
+  };
+
+
+  /* =========================================================
+     FEEDBACK
+
+     Give Feedback click:
+     1. Stop camera
+     2. Stop automatic recognition
+     3. Open Feedback page
+     4. Pass current prediction + confidence
+  ========================================================== */
+
+  const handleFeedback = () => {
+
+    if (!prediction.text) {
+      return;
+    }
+
+
+    /*
+      Stop camera and automatic
+      prediction before navigation.
+    */
+    stopCamera();
+
+
+    /*
+      Open Feedback page.
+    */
+    navigate("/feedback", {
+      state: {
+        recognizedText: prediction.text,
+        confidence: prediction.confidence,
+      },
+    });
   };
 
 
@@ -387,18 +815,20 @@ try {
       <div className="recognition-container">
 
 
-        {/* =====================================================
+        {/* =================================================
             HEADER
-        ====================================================== */}
+        ================================================== */}
 
         <section className="recognition-header-wrapper">
+
           <RecognitionHeader />
+
         </section>
 
 
-        {/* =====================================================
+        {/* =================================================
             CAMERA + RESULT
-        ====================================================== */}
+        ================================================== */}
 
         <section className="recognition-workspace">
 
@@ -423,6 +853,7 @@ try {
 
             <ResultPanel
               prediction={prediction}
+              onFeedback={handleFeedback}
             />
 
           </div>
@@ -430,19 +861,21 @@ try {
         </section>
 
 
-        {/* =====================================================
+        {/* =================================================
             IMAGE UPLOAD
-        ====================================================== */}
+        ================================================== */}
 
         <ImageUpload
           ref={imageUploadRef}
-          onImageSelect={setUploadedImage}
+          onImageSelect={
+            handleImageSelect
+          }
         />
 
 
-        {/* =====================================================
+        {/* =================================================
             CONTROLS
-        ====================================================== */}
+        ================================================== */}
 
         <section className="recognition-controls-wrapper">
 
@@ -455,11 +888,6 @@ try {
               imageUploadRef.current?.openPicker()
             }
 
-            clearImage={() =>
-              setUploadedImage(null)
-            }
-
-            onPredict={handlePredict}
             onClear={handleClear}
             onCopy={handleCopy}
             onTranslate={handleTranslate}
@@ -469,9 +897,9 @@ try {
         </section>
 
 
-        {/* =====================================================
+        {/* =================================================
             BOTTOM SPACE
-        ====================================================== */}
+        ================================================== */}
 
         <div className="recognition-bottom-space" />
 
