@@ -10,8 +10,10 @@ import {
 import "./ResultPanel.css";
 
 const ResultPanel = ({
-  prediction,
+    prediction,
   onFeedback,
+  targetLanguage,
+  onLanguageChange,
 }) => {
   return (
     <div className="result-card">
@@ -230,15 +232,36 @@ const ResultPanel = ({
 
         <div className="result-section">
 
-          <div className="translation-title">
+         <div className="translation-header">
 
-            <Languages size={17} />
+  <div className="translation-title">
 
-            <p>
-              Translation
-            </p>
+    <Languages size={17} />
 
-          </div>
+    <p>
+      Translation
+    </p>
+
+  </div>
+
+  <select
+    value={targetLanguage}
+    onChange={(e) =>
+      onLanguageChange(e.target.value)
+    }
+    className="translation-language-select"
+    disabled={prediction.loading}
+  >
+    <option value="Hindi">Hindi</option>
+    <option value="English">English</option>
+    <option value="Marathi">Marathi</option>
+    <option value="Bengali">Bengali</option>
+    <option value="Tamil">Tamil</option>
+    <option value="Telugu">Telugu</option>
+    <option value="Gujarati">Gujarati</option>
+  </select>
+
+</div>
 
 
           <div className="translation-box">

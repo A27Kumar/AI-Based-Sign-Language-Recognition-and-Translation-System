@@ -44,6 +44,26 @@ export const getTranslationHistory = async () => {
   return response.data;
 };
 
+export const updateTranslation = async ({
+  id,
+  translatedText,
+  language,
+}) => {
+  const response = await axios.put(
+    `${API_URL}/translations/${id}`,
+    null,
+    {
+      params: {
+        translatedText,
+        language,
+      },
+      headers: getAuthHeaders(),
+    }
+  );
+
+  return response.data;
+};
+
 export const deleteTranslation = async (id) => {
   const response = await axios.delete(
     `${API_URL}/translations/${id}`,
@@ -65,3 +85,4 @@ export const clearTranslationHistory = async () => {
 
   return response.data;
 };
+

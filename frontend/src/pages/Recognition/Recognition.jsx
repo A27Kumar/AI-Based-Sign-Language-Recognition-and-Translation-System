@@ -8,7 +8,11 @@ import ResultPanel from "../../components/recognition/ResultPanel";
 import ControlPanel from "../../components/recognition/ControlPanel";
 
 import { predictSign } from "../../services/predictionService";
-import { saveTranslation } from "../../services/historyService";
+import {
+  saveTranslation,
+  updateTranslation,
+} from "../../services/historyService";
+import { translateSign } from "../../services/translationService";
 
 import "./Recognition.css";
 
@@ -45,6 +49,7 @@ const Recognition = () => {
     repeatedly in history.
   */
   const lastSavedPredictionRef = useRef("");
+  const lastSavedTranslationIdRef = useRef(null);
 
   /*
     Timer for automatic camera prediction.
@@ -61,6 +66,9 @@ const Recognition = () => {
     translation: "",
     loading: false,
   });
+
+  const [targetLanguage, setTargetLanguage] =
+  useState("Hindi");
 
 
   /* =========================================================
@@ -265,55 +273,57 @@ const Recognition = () => {
   ========================================================== */
 
   const savePredictionToHistory = async (
-    recognizedText,
-    confidencePercentage
-  ) => {
+  recognizedText,
+  confidencePercentage
+) => {
+  if (!recognizedText) {
+    return;
+  }
 
-    if (!recognizedText) {
-      return;
-    }
+  /*
+    Same prediction already saved.
+  */
+  if (
+    lastSavedPredictionRef.current ===
+    recognizedText
+  ) {
+    return;
+  }
 
+  try {
+    const response = await saveTranslation({
+      recognizedText,
+      translatedText: recognizedText,
+      language: "Original",
+      confidence: confidencePercentage,
+    });
 
     /*
-      Same prediction already saved.
+      Store database ID so that
+      Translate can update the same record.
     */
-    if (
-      lastSavedPredictionRef.current ===
-      recognizedText
-    ) {
-      return;
+    const savedTranslation =
+      response?.data;
+
+    if (savedTranslation?.id) {
+      lastSavedTranslationIdRef.current =
+        savedTranslation.id;
     }
 
-
-    /*
-      Mark current prediction as saved.
-    */
     lastSavedPredictionRef.current =
       recognizedText;
 
+    console.log(
+      "Translation history saved successfully."
+    );
 
-    try {
-
-      await saveTranslation({
-        recognizedText,
-        translatedText: recognizedText,
-        language: "ISL",
-        confidence: confidencePercentage,
-      });
-
-      console.log(
-        "Translation history saved successfully."
-      );
-
-    } catch (historyError) {
-
-      console.error(
-        "History Save Error:",
-        historyError
-      );
-    }
-  };
-
+  } catch (historyError) {
+    console.error(
+      "History Save Error:",
+      historyError
+    );
+  }
+};
 
   /* =========================================================
      PROCESS ONE PREDICTION
@@ -618,6 +628,9 @@ const Recognition = () => {
         lastSavedPredictionRef.current =
           "";
 
+        lastSavedTranslationIdRef.current =
+          null;
+
 
         await processPrediction(
           image.file
@@ -645,6 +658,8 @@ const Recognition = () => {
 
     lastSavedPredictionRef.current =
       "";
+
+      lastSavedTranslationIdRef.current = null;
 
 
     setPrediction({
@@ -697,76 +712,108 @@ const Recognition = () => {
 
 
   /* =========================================================
-     TRANSLATE
-  ========================================================== */
+   TRANSLATE
+========================================================== */
 
-  const handleTranslate = () => {
-
-    if (!prediction.text) {
-
-      alert(
-        "Please wait for a prediction first."
-      );
-
-      return;
-    }
-
-
-    setPrediction((prev) => ({
-      ...prev,
-      translation: "नमस्ते",
-    }));
-
-
-    /*
-      BACKEND:
-      Later actual translation API can be connected.
-
-      Example:
-
-      POST /api/translate
-
-      {
-        text: prediction.text
-      }
-    */
-  };
-
-
-  /* =========================================================
-     SPEAK
-  ========================================================== */
-
-  const handleSpeak = () => {
-
-    if (!prediction.text) {
-
-      alert(
-        "Please wait for a prediction first."
-      );
-
-      return;
-    }
-
-
-    const speech =
-      new SpeechSynthesisUtterance(
-        prediction.text
-      );
-
-
-    speech.lang = "en-US";
-    speech.rate = 1;
-    speech.pitch = 1;
-    speech.volume = 1;
-
-
-    window.speechSynthesis.cancel();
-
-    window.speechSynthesis.speak(
-      speech
+const handleTranslate = async () => {
+  if (!prediction.text) {
+    alert(
+      "Please wait for a prediction first."
     );
-  };
+    return;
+  }
+
+  let translatedText = prediction.text;
+
+  /*
+    Current translation service supports
+    the existing Hindi dictionary.
+  */
+  if (targetLanguage === "Hindi") {
+    translatedText =
+      translateSign(prediction.text);
+  }
+
+  /*
+    English → original recognized text.
+  */
+  if (targetLanguage === "English") {
+    translatedText = prediction.text;
+  }
+
+  /*
+    Update translation on screen.
+  */
+  setPrediction((prev) => ({
+    ...prev,
+    translation: translatedText,
+  }));
+
+  /*
+    Get existing history record ID.
+  */
+  const translationId =
+    lastSavedTranslationIdRef.current;
+
+  if (!translationId) {
+    console.warn(
+      "Translation history ID not available."
+    );
+    return;
+  }
+
+  try {
+    /*
+      Update the SAME history record.
+      No duplicate record is created.
+    */
+    await updateTranslation({
+      id: translationId,
+      translatedText,
+      language: targetLanguage,
+    });
+
+    console.log(
+      `Translation updated successfully: ${targetLanguage}`
+    );
+
+  } catch (error) {
+    console.error(
+      "Translation History Update Error:",
+      error
+    );
+  }
+};
+
+
+/* =========================================================
+   SPEAK
+========================================================== */
+
+const handleSpeak = () => {
+  if (!prediction.text) {
+    alert(
+      "Please wait for a prediction first."
+    );
+    return;
+  }
+
+  const speech =
+    new SpeechSynthesisUtterance(
+      prediction.text
+    );
+
+  speech.lang = "en-US";
+  speech.rate = 1;
+  speech.pitch = 1;
+  speech.volume = 1;
+
+  window.speechSynthesis.cancel();
+
+  window.speechSynthesis.speak(
+    speech
+  );
+ };
 
 
   /* =========================================================
@@ -852,9 +899,11 @@ const Recognition = () => {
           <div className="recognition-result">
 
             <ResultPanel
-              prediction={prediction}
-              onFeedback={handleFeedback}
-            />
+                prediction={prediction}
+                onFeedback={handleFeedback}
+                targetLanguage={targetLanguage}
+                onLanguageChange={setTargetLanguage}
+                />
 
           </div>
 

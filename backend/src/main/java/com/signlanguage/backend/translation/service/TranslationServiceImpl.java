@@ -70,6 +70,31 @@ public class TranslationServiceImpl implements TranslationService {
     }
 
     @Override
+    public TranslationResponse updateTranslation(
+        Long id,
+        String translatedText,
+        String language,
+        String userEmail) {
+
+    User user = getUserByEmail(userEmail);
+
+    Translation translation =
+            translationRepository
+                    .findByIdAndUser(id, user)
+                    .orElseThrow(() ->
+                            new RuntimeException(
+                                    AppConstants.TRANSLATION_NOT_FOUND));
+
+    translation.setTranslatedText(translatedText);
+    translation.setLanguage(language);
+
+    Translation updated =
+            translationRepository.save(translation);
+
+    return mapToResponse(updated);
+    }
+
+    @Override
     public void deleteTranslation(
             Long id,
             String userEmail) {

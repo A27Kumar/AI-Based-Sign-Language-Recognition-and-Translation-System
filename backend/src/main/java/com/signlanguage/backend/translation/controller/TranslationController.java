@@ -74,6 +74,30 @@ public class TranslationController {
         );
     }
 
+    @PutMapping("/{id}")
+     public ResponseEntity<ApiResponse<TranslationResponse>> updateTranslation(
+        @PathVariable Long id,
+        @RequestParam String translatedText,
+        @RequestParam String language,
+        Authentication authentication) {
+
+    TranslationResponse response =
+            translationService.updateTranslation(
+                    id,
+                    translatedText,
+                    language,
+                    authentication.getName()
+            );
+
+    return ResponseEntity.ok(
+            ApiResponse.<TranslationResponse>builder()
+                    .success(true)
+                    .message("Translation updated successfully.")
+                    .data(response)
+                    .build()
+        );
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteTranslation(
             @PathVariable Long id,

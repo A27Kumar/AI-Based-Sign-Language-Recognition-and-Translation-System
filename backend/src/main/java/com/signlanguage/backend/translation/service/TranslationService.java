@@ -31,6 +31,16 @@ public interface TranslationService {
     );
 
     /**
+     * Update translated text of an existing translation.
+     */
+    TranslationResponse updateTranslation(
+            Long id,
+            String translatedText,
+            String language,
+            String userEmail
+    );
+
+    /**
      * Delete one translation.
      */
     void deleteTranslation(

@@ -22,7 +22,7 @@ const navigate = useNavigate();
 
 const [user, setUser] = useState(null);
 const [history, setHistory] = useState([]);
-const [loading, setLoading] = useState(true);
+const [, setLoading] = useState(true);
 
 const [showPasswordForm, setShowPasswordForm] = useState(false);
 

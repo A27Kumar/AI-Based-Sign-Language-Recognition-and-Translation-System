@@ -506,6 +506,82 @@
   line-height: 1.5;
 }
 
+/* =========================================================
+   TRANSLATION HEADER
+========================================================= */
+
+.translation-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   TRANSLATION TITLE
+========================================================= */
+
+.translation-header .translation-title {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   LANGUAGE SELECTOR
+========================================================= */
+
+.translation-language-select {
+  min-width: 105px;
+
+  padding: 7px 10px;
+
+  border-radius: 8px;
+
+  border: 1px solid #cbd5e1;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.translation-language-select:hover {
+  border-color: #94a3b8;
+}
+
+
+.translation-language-select:focus {
+  border-color: #06b6d4;
+
+  box-shadow:
+    0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+
+.translation-language-select:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
 
 /* =========================================================
    BOTTOM STATUS
@@ -620,84 +696,78 @@
     border-radius: 20px;
   }
 
-
   .result-card-header {
     padding: 16px;
-
     gap: 10px;
   }
 
-
   .result-header-icon {
     width: 36px;
-
     height: 36px;
   }
-
 
   .result-card-header h2 {
     font-size: 17px;
   }
 
-
   .result-card-header p {
     font-size: 11px;
   }
 
-
   .result-status {
     padding: 7px 9px;
-
     font-size: 10px;
   }
 
-
   .result-content {
     gap: 17px;
-
     padding: 16px;
   }
 
-
   .result-output-box {
     min-height: 78px;
-
     padding: 14px 16px;
   }
-
 
   .recognized-text {
     font-size: 21px;
   }
 
-
   .confidence-box {
     padding: 14px 16px;
   }
-
 
   .confidence-value {
     font-size: 22px;
   }
 
+  /* Translation */
+
+  .translation-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .translation-language-select {
+    min-width: 95px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
 
   .translation-box {
     min-height: 90px;
-
     padding: 14px 16px;
   }
-
 
   .translation-text {
     font-size: 23px;
   }
 
-
   .result-engine {
     display: none;
   }
-
 }
+
 /* =========================================================
    FEEDBACK
 ========================================================= */

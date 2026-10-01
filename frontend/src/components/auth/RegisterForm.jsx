@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
+import axios from "axios";
 
 import "./RegisterForm.css";
 
@@ -20,20 +21,16 @@ const RegisterForm = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] =
+    useState(false);
 
   const [error, setError] = useState("");
-
-  /* =====================================================
-     REGISTER HANDLER
-  ====================================================== */
+  const [loading, setLoading] = useState(false);
 
   const handleRegister = async (e) => {
     e.preventDefault();
 
     setError("");
-
-    /* ================= FRONTEND VALIDATION ================= */
 
     if (!name || !email || !password || !confirmPassword) {
       setError("Please fill in all fields.");
@@ -45,8 +42,8 @@ const RegisterForm = () => {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.");
       return;
     }
 
@@ -55,39 +52,56 @@ const RegisterForm = () => {
       return;
     }
 
-    /* =====================================================
-       BACKEND API INTEGRATION
+    try {
+      setLoading(true);
 
-       IMPORTANT:
-       Friend ke backend se Register API milne ke baad
-       niche API URL aur response handling add karna.
+      const response = await axios.post(
+        "http://localhost:8080/api/auth/register",
+        {
+          fullName: name,
+          email,
+          password,
+        }
+      );
 
-       Example:
+      console.log(
+        "Register API Response:",
+        response.data
+      );
 
-       const response = await fetch("BACKEND_REGISTER_API_URL", {
-         method: "POST",
-         headers: {
-           "Content-Type": "application/json",
-         },
-         body: JSON.stringify({
-           name,
-           email,
-           password,
-         }),
-       });
+      const data = response.data;
 
-       const data = await response.json();
+      if (!data.success) {
+        setError(
+          data.message || "Registration failed."
+        );
+        return;
+      }
 
-       if (!response.ok) {
-         setError(data.message || "Registration failed.");
-         return;
-       }
+      alert("Account created successfully. Please login.");
 
-       ===================================================== */
+      setName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
 
-    // TEMPORARY FLOW
-    // Backend connect hone ke baad isko remove karna.
-    navigate("/dashboard");
+      navigate("/login");
+    } catch (error) {
+      console.error(
+        "Register Error:",
+        error
+      );
+
+      if (error.response?.data?.message) {
+        setError(error.response.data.message);
+      } else {
+        setError(
+          "Unable to connect to backend. Please make sure the backend is running."
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -109,7 +123,6 @@ const RegisterForm = () => {
 
       </div>
 
-
       {/* ================= FORM ================= */}
 
       <form
@@ -127,20 +140,24 @@ const RegisterForm = () => {
 
           <div className="register-input-wrapper">
 
-            <User className="register-input-icon" size={18} />
+            <User
+              className="register-input-icon"
+              size={18}
+            />
 
             <input
               type="text"
               placeholder="Enter your full name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) =>
+                setName(e.target.value)
+              }
               className="register-input"
             />
 
           </div>
 
         </div>
-
 
         {/* ================= EMAIL ================= */}
 
@@ -152,20 +169,24 @@ const RegisterForm = () => {
 
           <div className="register-input-wrapper">
 
-            <Mail className="register-input-icon" size={18} />
+            <Mail
+              className="register-input-icon"
+              size={18}
+            />
 
             <input
               type="email"
               placeholder="Enter your email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) =>
+                setEmail(e.target.value)
+              }
               className="register-input"
             />
 
           </div>
 
         </div>
-
 
         {/* ================= PASSWORD ================= */}
 
@@ -177,19 +198,30 @@ const RegisterForm = () => {
 
           <div className="register-input-wrapper">
 
-            <Lock className="register-input-icon" size={18} />
+            <Lock
+              className="register-input-icon"
+              size={18}
+            />
 
             <input
-              type={showPassword ? "text" : "password"}
+              type={
+                showPassword
+                  ? "text"
+                  : "password"
+              }
               placeholder="Create a password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
               className="register-input register-password-input"
             />
 
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={() =>
+                setShowPassword(!showPassword)
+              }
               className="register-password-toggle"
             >
               {showPassword ? (
@@ -203,7 +235,6 @@ const RegisterForm = () => {
 
         </div>
 
-
         {/* ================= CONFIRM PASSWORD ================= */}
 
         <div className="register-field">
@@ -214,10 +245,17 @@ const RegisterForm = () => {
 
           <div className="register-input-wrapper">
 
-            <Lock className="register-input-icon" size={18} />
+            <Lock
+              className="register-input-icon"
+              size={18}
+            />
 
             <input
-              type={showConfirmPassword ? "text" : "password"}
+              type={
+                showConfirmPassword
+                  ? "text"
+                  : "password"
+              }
               placeholder="Confirm your password"
               value={confirmPassword}
               onChange={(e) =>
@@ -229,7 +267,9 @@ const RegisterForm = () => {
             <button
               type="button"
               onClick={() =>
-                setShowConfirmPassword(!showConfirmPassword)
+                setShowConfirmPassword(
+                  !showConfirmPassword
+                )
               }
               className="register-password-toggle"
             >
@@ -244,7 +284,6 @@ const RegisterForm = () => {
 
         </div>
 
-
         {/* ================= ERROR ================= */}
 
         {error && (
@@ -253,18 +292,19 @@ const RegisterForm = () => {
           </div>
         )}
 
-
         {/* ================= CREATE ACCOUNT ================= */}
 
         <button
           type="submit"
           className="register-submit-button"
+          disabled={loading}
         >
-          Create Account
+          {loading
+            ? "Creating Account..."
+            : "Create Account"}
         </button>
 
       </form>
-
 
       {/* ================= LOGIN LINK ================= */}
 
@@ -277,7 +317,6 @@ const RegisterForm = () => {
         </Link>
 
       </p>
-
 
       {/* ================= SECURITY ================= */}
 
