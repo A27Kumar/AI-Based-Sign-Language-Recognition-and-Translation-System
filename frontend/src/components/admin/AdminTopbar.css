@@ -1,0 +1,226 @@
+/* ================================
+   ADMIN TOPBAR
+================================ */
+
+.admin-topbar {
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 90;
+}
+
+
+/* ================================
+   HEADING
+================================ */
+
+.admin-topbar-heading {
+  min-width: 0;
+}
+
+.admin-topbar-heading h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-topbar-heading p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* ================================
+   RIGHT SIDE
+================================ */
+
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+/* ================================
+   NOTIFICATION
+================================ */
+
+.admin-notification-button {
+  position: relative;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.admin-notification-button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0284c7;
+}
+
+
+/* Notification dot */
+
+.admin-notification-dot {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #0ea5e9;
+
+  border: 1.5px solid #ffffff;
+}
+
+
+/* ================================
+   DIVIDER
+================================ */
+
+.admin-topbar-divider {
+  width: 1px;
+  height: 30px;
+
+  background: #e2e8f0;
+}
+
+
+/* ================================
+   PROFILE
+================================ */
+
+.admin-topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 5px 4px;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  font-family: inherit;
+}
+
+.admin-topbar-avatar {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.admin-topbar-user-info {
+  text-align: left;
+}
+
+.admin-topbar-user-info p {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-topbar-user-info span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+.admin-profile-chevron {
+  margin-left: 2px;
+
+  color: #94a3b8;
+
+  transition: transform 0.2s ease;
+}
+
+.admin-topbar-profile:hover .admin-profile-chevron {
+  transform: translateY(1px);
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+
+  .admin-topbar {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+
+  .admin-topbar-heading p {
+    display: none;
+  }
+
+  .admin-topbar-user-info,
+  .admin-profile-chevron {
+    display: none;
+  }
+
+  .admin-topbar-right {
+    gap: 9px;
+  }
+
+  .admin-topbar-divider {
+    display: none;
+  }
+
+}

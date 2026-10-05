@@ -1,0 +1,142 @@
+/* ================================
+   ADMIN STAT CARD
+================================ */
+
+.admin-stat-card {
+  min-width: 0;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #bae6fd;
+
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+
+/* ================================
+   TOP
+================================ */
+
+.admin-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.admin-stat-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+
+/* ================================
+   TREND
+================================ */
+
+.admin-stat-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 7px;
+
+  border-radius: 6px;
+
+  background: #f0fdf4;
+  color: #16a34a;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* ================================
+   CONTENT
+================================ */
+
+.admin-stat-content {
+  margin-top: 18px;
+}
+
+
+.admin-stat-title {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+
+.admin-stat-value {
+  margin: 6px 0 0;
+
+  color: #0f172a;
+
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+
+.admin-stat-subtitle {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .admin-stat-card {
+    padding: 17px;
+  }
+
+  .admin-stat-value {
+    font-size: 23px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .admin-stat-card {
+    padding: 16px;
+  }
+}

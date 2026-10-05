@@ -1,0 +1,432 @@
+.admin-history-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  margin: -24px;
+  padding: 24px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.admin-history-header {
+  margin-bottom: 24px;
+}
+
+.admin-history-eyebrow {
+  margin: 0 0 8px;
+
+  color: #0284c7;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+}
+
+.admin-history-header h1 {
+  margin: 0 0 7px;
+
+  color: #0f172a;
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.admin-history-header p:last-child {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-history-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.admin-history-summary-card {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 72px;
+
+  padding: 15px 17px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.admin-history-summary-icon {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  color: #0284c7;
+
+  background: #e0f2fe;
+}
+
+.admin-history-summary-icon.success {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.admin-history-summary-icon.activity {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.admin-history-summary-card span {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  margin-bottom: 3px;
+}
+
+.admin-history-summary-card strong {
+  color: #0f172a;
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.admin-history-panel {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.admin-history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-history-search {
+  width: 360px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  color: #64748b;
+}
+
+.admin-history-search input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #0f172a;
+
+  font-size: 13px;
+}
+
+.admin-history-search input::placeholder {
+  color: #94a3b8;
+}
+
+.admin-history-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.admin-history-table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.admin-history-table th {
+  padding: 13px 16px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  color: #475569;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+.admin-history-table td {
+  padding: 15px 16px;
+
+  border-bottom: 1px solid #f1f5f9;
+
+  color: #475569;
+
+  font-size: 13px;
+
+  vertical-align: middle;
+}
+
+.admin-history-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-history-user {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.admin-history-avatar {
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #e0f2fe;
+
+  color: #0284c7;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-history-user strong {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #0f172a;
+
+  font-size: 13px;
+}
+
+.admin-history-user span {
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.admin-history-sign {
+  display: inline-flex;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  background: #f1f5f9;
+
+  color: #334155;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-history-confidence {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 130px;
+}
+
+.admin-history-confidence-track {
+  width: 75px;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #e2e8f0;
+}
+
+.admin-history-confidence-fill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: #22c55e;
+}
+
+.admin-history-confidence span {
+  color: #334155;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-history-date {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #475569;
+
+  white-space: nowrap;
+}
+
+.admin-history-time {
+  color: #64748b;
+
+  white-space: nowrap;
+}
+
+.admin-history-view {
+  width: 31px;
+  height: 31px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-history-view:hover {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.admin-history-empty {
+  padding: 35px !important;
+
+  color: #94a3b8 !important;
+
+  text-align: center;
+}
+
+.admin-history-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 16px;
+
+  background: #ffffff;
+}
+
+.admin-history-footer > span {
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+.admin-history-pagination {
+  display: flex;
+
+  gap: 6px;
+}
+
+.admin-history-pagination button {
+  min-width: 32px;
+
+  padding: 7px 10px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.admin-history-pagination button:hover,
+.admin-history-pagination button.active {
+  background: #0284c7;
+
+  border-color: #0284c7;
+
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .admin-history-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-history-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-history-page {
+    margin: -18px;
+    padding: 18px;
+  }
+
+  .admin-history-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-history-footer {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 12px;
+  }
+}

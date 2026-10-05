@@ -1,11 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../ui/Button";
 import "./Navbar.css";
 
 const Navbar = () => {
+  const navigate = useNavigate();
+
+  const handleProtectedNavigation = () => {
+    navigate("/login");
+  };
+
   return (
     <header className="navbar">
-
       <div className="navbar-container">
 
         {/* ================= LOGO ================= */}
@@ -26,17 +31,29 @@ const Navbar = () => {
             Home
           </Link>
 
-          <Link to="/recognition" className="navbar-link">
+          <button
+            type="button"
+            onClick={handleProtectedNavigation}
+            className="navbar-link navbar-nav-button"
+          >
             Recognition
-          </Link>
+          </button>
 
-          <Link to="/dashboard" className="navbar-link">
+          <button
+            type="button"
+            onClick={handleProtectedNavigation}
+            className="navbar-link navbar-nav-button"
+          >
             Dashboard
-          </Link>
+          </button>
 
-          <Link to="/history" className="navbar-link">
+          <button
+            type="button"
+            onClick={handleProtectedNavigation}
+            className="navbar-link navbar-nav-button"
+          >
             History
-          </Link>
+          </button>
 
         </nav>
 
@@ -60,7 +77,6 @@ const Navbar = () => {
         </div>
 
       </div>
-
     </header>
   );
 };

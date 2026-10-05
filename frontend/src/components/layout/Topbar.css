@@ -8,7 +8,7 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 
   padding: 0 40px;
 
@@ -16,74 +16,13 @@
 
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 100;
 
   background: #ffffff;
 
   border-bottom: 1px solid #e2e8f0;
-}
 
-
-/* =========================================================
-   SEARCH
-========================================================= */
-
-.topbar-search-wrapper {
-  width: 100%;
-  max-width: 420px;
-}
-
-.topbar-search {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-}
-
-.topbar-search svg {
-  position: absolute;
-  left: 15px;
-
-  color: #94a3b8;
-
-  pointer-events: none;
-}
-
-.topbar-search input {
-  width: 100%;
-  height: 44px;
-
-  padding: 0 16px 0 44px;
-
-  border: 1px solid #e2e8f0;
-  border-radius: 11px;
-
-  outline: none;
-
-  background: #f8fafc;
-
-  color: #0f172a;
-
-  font-family: inherit;
-  font-size: 14px;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.topbar-search input::placeholder {
-  color: #94a3b8;
-}
-
-.topbar-search input:focus {
-  background: #ffffff;
-
-  border-color: #7dd3fc;
-
-  box-shadow:
-    0 0 0 3px rgba(14, 165, 233, 0.08);
+  box-sizing: border-box;
 }
 
 
@@ -156,7 +95,16 @@
 
 
 /* =========================================================
-   USER
+   USER MENU WRAPPER
+========================================================= */
+
+.topbar-user-menu {
+  position: relative;
+}
+
+
+/* =========================================================
+   USER BUTTON
 ========================================================= */
 
 .topbar-user {
@@ -164,6 +112,8 @@
   align-items: center;
 
   gap: 11px;
+
+  min-height: 48px;
 
   padding: 0 0 0 14px;
 
@@ -196,6 +146,10 @@
   border: 1px solid #bae6fd;
 
   color: #0284c7;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .topbar-user-info p {
@@ -205,6 +159,8 @@
 
   font-size: 13px;
   font-weight: 650;
+
+  transition: color 0.2s ease;
 }
 
 .topbar-user-info span {
@@ -219,17 +175,210 @@
 
 
 /* =========================================================
-   USER HOVER
+   CHEVRON
 ========================================================= */
 
-.topbar-user:hover .topbar-user-icon {
+.topbar-user-chevron {
+  color: #94a3b8;
+
+  transition: transform 0.2s ease;
+}
+
+.topbar-user-chevron.rotate {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   USER HOVER / ACTIVE
+========================================================= */
+
+.topbar-user:hover .topbar-user-icon,
+.topbar-user-active .topbar-user-icon {
   background: #bae6fd;
 
   border-color: #7dd3fc;
 }
 
-.topbar-user:hover .topbar-user-info p {
+.topbar-user:hover .topbar-user-info p,
+.topbar-user-active .topbar-user-info p {
   color: #0284c7;
+}
+
+
+/* =========================================================
+   USER DROPDOWN
+========================================================= */
+
+.topbar-user-dropdown {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  width: 235px;
+
+  padding: 8px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.10),
+    0 3px 8px rgba(15, 23, 42, 0.05);
+
+  z-index: 1000;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   DROPDOWN USER HEADER
+========================================================= */
+
+.topbar-dropdown-user {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 9px 8px 11px;
+}
+
+.topbar-dropdown-avatar {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  color: #0284c7;
+
+  background: #e0f2fe;
+
+  border: 1px solid #bae6fd;
+}
+
+.topbar-dropdown-user strong {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #0f172a;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.topbar-dropdown-user span {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   DROPDOWN DIVIDER
+========================================================= */
+
+.topbar-dropdown-divider {
+  height: 1px;
+
+  margin: 4px 0;
+
+  background: #f1f5f9;
+}
+
+
+/* =========================================================
+   DROPDOWN ITEM
+========================================================= */
+
+.topbar-dropdown-item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 9px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #475569;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.topbar-dropdown-item:hover {
+  background: #f8fafc;
+
+  color: #0284c7;
+}
+
+.topbar-dropdown-item svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ADMIN PANEL
+========================================================= */
+
+.topbar-dropdown-item.admin-item {
+  color: #0369a1;
+
+  background: #f0f9ff;
+}
+
+.topbar-dropdown-item.admin-item:hover {
+  color: #0284c7;
+
+  background: #e0f2fe;
+}
+
+
+/* =========================================================
+   SIGN OUT
+========================================================= */
+
+.topbar-dropdown-item.logout-item {
+  color: #64748b;
+}
+
+.topbar-dropdown-item.logout-item:hover {
+  color: #dc2626;
+
+  background: #fef2f2;
 }
 
 
@@ -238,31 +387,22 @@
 ========================================================= */
 
 @media (max-width: 1024px) {
-
   .app-topbar {
     padding: 0 28px;
   }
-
 }
 
 
 @media (max-width: 768px) {
-
   .app-topbar {
     height: 72px;
 
     padding: 0 20px;
   }
-
-  .topbar-search-wrapper {
-    display: none;
-  }
-
 }
 
 
 @media (max-width: 480px) {
-
   .app-topbar {
     padding: 0 16px;
   }
@@ -277,4 +417,9 @@
     display: none;
   }
 
+  .topbar-user-dropdown {
+    right: -4px;
+
+    width: 220px;
+  }
 }

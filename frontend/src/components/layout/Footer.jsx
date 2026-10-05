@@ -41,15 +41,15 @@ const Footer = () => {
                 Home
               </Link>
 
-              <Link to="/recognition">
+              <Link to="/login">
                 Recognition
               </Link>
 
-              <Link to="/dashboard">
+              <Link to="/login">
                 Dashboard
               </Link>
 
-              <Link to="/history">
+              <Link to="/login">
                 History
               </Link>
 

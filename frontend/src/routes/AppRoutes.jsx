@@ -1,11 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Layouts
+// ================================
+// LAYOUTS
+// ================================
+
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import AppLayout from "../layouts/AppLayout";
+import AdminLayout from "../layouts/AdminLayout";
 
-// Pages
+// ================================
+// MAIN PAGES
+// ================================
+
 import LandingPage from "../pages/Landing/LandingPage";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
@@ -17,12 +24,25 @@ import Profile from "../pages/Profile/Profile";
 import Feedback from "../pages/Feedback/Feedback";
 import NotFound from "../pages/NotFound/NotFound";
 
+// ================================
+// ADMIN PAGES
+// ================================
+
+import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
+import AdminUsers from "../pages/Admin/AdminUsers/AdminUsers";
+import AdminFeedback from "../pages/Admin/AdminFeedback/AdminFeedback";
+import AdminHistory from "../pages/Admin/AdminHistory/AdminHistory";
+import AdminLogs from "../pages/Admin/AdminLogs/AdminLogs";
+import AdminRecognition from "../pages/Admin/AdminDashboard/AdminRecognition";
+
 const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* ================= LANDING ================= */}
+        {/* ================================
+            LANDING
+        ================================ */}
 
         <Route element={<MainLayout />}>
           <Route
@@ -32,9 +52,12 @@ const AppRoutes = () => {
         </Route>
 
 
-        {/* ================= AUTH ================= */}
+        {/* ================================
+            AUTH
+        ================================ */}
 
         <Route element={<AuthLayout />}>
+
           <Route
             path="/login"
             element={<Login />}
@@ -44,16 +67,17 @@ const AppRoutes = () => {
             path="/register"
             element={<Register />}
           />
+
         </Route>
 
 
-        {/* ================= APP PAGES ================= */}
+        {/* ================================
+            APP PAGES
+        ================================ */}
 
         {/*
           Common AppLayout:
           Sidebar + Topbar + Page Content
-
-          Ab Dashboard bhi isi common layout ke andar hai.
         */}
 
         <Route element={<AppLayout />}>
@@ -65,14 +89,12 @@ const AppRoutes = () => {
             element={<Dashboard />}
           />
 
-
           {/* Recognition */}
 
           <Route
             path="/recognition"
             element={<Recognition />}
           />
-
 
           {/* Result */}
 
@@ -81,7 +103,6 @@ const AppRoutes = () => {
             element={<Result />}
           />
 
-
           {/* History */}
 
           <Route
@@ -89,14 +110,12 @@ const AppRoutes = () => {
             element={<History />}
           />
 
-
           {/* Profile */}
 
           <Route
             path="/profile"
             element={<Profile />}
           />
-
 
           {/* Feedback */}
 
@@ -108,7 +127,64 @@ const AppRoutes = () => {
         </Route>
 
 
-        {/* ================= 404 ================= */}
+        {/* ================================
+            ADMIN PAGES
+        ================================ */}
+
+        {/*
+          AdminLayout:
+          Admin Sidebar + Admin Topbar + Admin Page Content
+
+          Backend/JWT role protection
+          baad me add karenge.
+        */}
+
+        <Route element={<AdminLayout />}>
+
+          {/* Admin Dashboard */}
+
+          <Route
+            path="/admin/dashboard"
+            element={<AdminDashboard />}
+          />
+
+          {/* Admin Users */}
+
+          <Route
+            path="/admin/users"
+            element={<AdminUsers />}
+          />
+
+          {/* Admin Feedback */}
+
+          <Route
+            path="/admin/feedback"
+            element={<AdminFeedback />}
+          />
+
+          {/* Admin History */}
+
+          <Route
+            path="/admin/history"
+            element={<AdminHistory />}
+          />
+
+          <Route
+            path="/admin/logs"
+            element={<AdminLogs />}
+          />
+
+          <Route
+            path="/admin/recognition"
+            element={<AdminRecognition />}
+          />
+
+        </Route>
+
+
+        {/* ================================
+            404
+        ================================ */}
 
         <Route
           path="*"
