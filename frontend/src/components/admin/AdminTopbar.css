@@ -224,3 +224,44 @@
   }
 
 }
+.admin-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-back-button:hover {
+  background: #f0f9ff;
+  color: #0284c7;
+  border-color: #bae6fd;
+}
+
+.admin-back-button svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .admin-back-button {
+    padding: 9px;
+  }
+
+  .admin-back-button span {
+    display: none;
+  }
+
+  .admin-topbar-right {
+    gap: 8px;
+  }
+}

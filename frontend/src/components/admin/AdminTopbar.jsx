@@ -2,25 +2,41 @@ import {
   Bell,
   ChevronDown,
   ShieldCheck,
+  ArrowLeft,
 } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 import "./AdminTopbar.css";
 
 const AdminTopbar = () => {
+  const navigate = useNavigate();
+
   return (
     <header className="admin-topbar">
-
-      {/* ================= LEFT SIDE ================= */}
+      {/* LEFT SIDE */}
 
       <div className="admin-topbar-heading">
         <h1>Admin Panel</h1>
-        <p>Manage and monitor the Indian Sign Language Translator system.</p>
+        <p>
+          Manage and monitor the Indian Sign Language Translator system.
+        </p>
       </div>
 
-
-      {/* ================= RIGHT SIDE ================= */}
+      {/* RIGHT SIDE */}
 
       <div className="admin-topbar-right">
+        {/* Back to User Dashboard */}
+
+        <button
+          type="button"
+          className="admin-back-button"
+          onClick={() => navigate("/dashboard")}
+          title="Back to User Dashboard"
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Dashboard</span>
+        </button>
 
         {/* Notification */}
 
@@ -30,15 +46,12 @@ const AdminTopbar = () => {
           aria-label="Notifications"
         >
           <Bell size={18} />
-
           <span className="admin-notification-dot" />
         </button>
-
 
         {/* Divider */}
 
         <div className="admin-topbar-divider" />
-
 
         {/* Admin Profile */}
 
@@ -46,7 +59,6 @@ const AdminTopbar = () => {
           type="button"
           className="admin-topbar-profile"
         >
-
           <div className="admin-topbar-avatar">
             <ShieldCheck size={17} />
           </div>
@@ -60,11 +72,8 @@ const AdminTopbar = () => {
             size={15}
             className="admin-profile-chevron"
           />
-
         </button>
-
       </div>
-
     </header>
   );
 };
