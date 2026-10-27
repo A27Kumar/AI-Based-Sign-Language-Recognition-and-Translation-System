@@ -1,5 +1,6 @@
 package com.signlanguage.backend.feedback.repository;
 
+import com.signlanguage.backend.feedback.dto.FeedbackResponse;
 import com.signlanguage.backend.feedback.entity.Feedback;
 import com.signlanguage.backend.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -28,4 +29,6 @@ public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
      * Delete all feedback of a user.
      */
     void deleteByUser(User user);
+
+
 }

@@ -8,22 +8,84 @@ import {
   Users,
 } from "lucide-react";
 
+import { useEffect, useState } from "react";
+
+import { getAdminDashboard, getAllUsers, getAllTranslations } from "../../../services/adminService";
+
 import AdminStatCard from "../../../components/admin/AdminStatCard";
 
-import {
-  adminStats,
-  recognitionActivity,
-  recentUsers,
-  recentRecognitions,
-  systemStatus,
-} from "../../../data/adminDummyData";
+
 
 import "./AdminDashboard.css";
 
 const AdminDashboard = () => {
-  const maxRecognitionCount = Math.max(
-    ...recognitionActivity.map((item) => item.count)
-  );
+
+const [dashboardData, setDashboardData] = useState(null);
+const [users, setUsers] = useState([]);
+const [translations, setTranslations] = useState([]);
+
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+
+useEffect(() => {
+  const loadDashboard = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const [dashboard, usersData, translationsData] =
+        await Promise.all([
+          getAdminDashboard(),
+          getAllUsers(),
+          getAllTranslations(),
+        ]);
+
+      setDashboardData(dashboard);
+      setUsers(usersData);
+      setTranslations(translationsData);
+    } catch (err) {
+      console.error("Admin dashboard loading error:", err);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to load admin dashboard."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  loadDashboard();
+}, []);
+
+  const recognitionActivity = Array.from({ length: 7 }, (_, index) => {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() - (6 - index));
+
+  const count = translations.filter((translation) => {
+    if (!translation.translatedAt) return false;
+
+    const translatedDate = new Date(translation.translatedAt);
+
+    return (
+      !Number.isNaN(translatedDate.getTime()) &&
+      translatedDate.getFullYear() === date.getFullYear() &&
+      translatedDate.getMonth() === date.getMonth() &&
+      translatedDate.getDate() === date.getDate()
+    );
+  }).length;
+
+  return {
+    day: date.toLocaleDateString("en-US", { weekday: "short" }),
+    count,
+  };
+});
+
+const maxRecognitionCount = Math.max(
+  1,
+  ...recognitionActivity.map((item) => item.count)
+);
 
   return (
     <div className="admin-dashboard">
@@ -54,42 +116,44 @@ const AdminDashboard = () => {
 
       </div>
 
+      {error && (
+  <div className="admin-error-message" role="alert">
+    {error}
+  </div>
+      )}
+
 
       {/* ================= STAT CARDS ================= */}
 
       <div className="admin-stats-grid">
 
-        <AdminStatCard
-          title="Total Users"
-          value={adminStats.totalUsers}
-          type="users"
-          subtitle="Registered users"
-          trend="+12.5%"
-        />
+       <AdminStatCard
+  title="Total Users"
+  value={dashboardData?.totalUsers ?? 0}
+  type="users"
+  subtitle="Registered users"
+/>
 
-        <AdminStatCard
-          title="Total Recognitions"
-          value={adminStats.totalRecognitions.toLocaleString()}
-          type="recognition"
-          subtitle="Sign recognitions"
-          trend="+8.2%"
-        />
+<AdminStatCard
+  title="Total Translations"
+  value={dashboardData?.totalTranslations ?? 0}
+  type="recognition"
+  subtitle="Saved translations"
+/>
 
-        <AdminStatCard
-          title="Total Feedback"
-          value={adminStats.totalFeedback}
-          type="feedback"
-          subtitle="User feedback received"
-          trend="+5.7%"
-        />
+<AdminStatCard
+  title="Total Feedback"
+  value={dashboardData?.totalFeedback ?? 0}
+  type="feedback"
+  subtitle="User feedback received"
+/>
 
-        <AdminStatCard
-          title="Recognition Accuracy"
-          value={`${adminStats.accuracy}%`}
-          type="accuracy"
-          subtitle="Test dataset accuracy"
-          trend="+2.1%"
-        />
+<AdminStatCard
+  title="Active Users"
+  value={dashboardData?.totalActiveUsers ?? 0}
+  type="users"
+  subtitle="Enabled user accounts"
+/>
 
       </div>
 
@@ -194,48 +258,68 @@ const AdminDashboard = () => {
           </div>
 
 
-          <div className="admin-status-list">
+          
 
-            {systemStatus.map((service) => {
+        <div className="admin-status-list">
+  <div className="admin-status-item">
+    <div className="admin-status-left">
+      <div className="admin-status-service-icon">
+        <Server size={16} />
+      </div>
 
-              let Icon = Server;
+      <div>
+        <p>Spring Boot Backend</p>
+        <span>Health check not configured</span>
+      </div>
+    </div>
 
-              if (service.name.includes("AI")) {
-                Icon = Activity;
-              }
+    <div className="admin-status-badge">
+      <span />
+      Unverified
+    </div>
+  </div>
 
-              if (service.name.includes("Database")) {
-                Icon = Database;
-              }
+  <div className="admin-status-item">
+    <div className="admin-status-left">
+      <div className="admin-status-service-icon">
+        <Activity size={16} />
+      </div>
 
-              return (
-                <div
-                  className="admin-status-item"
-                  key={service.id}
-                >
+      <div>
+        <p>AI Recognition Service</p>
+        <span>Health check not configured</span>
+      </div>
+    </div>
 
-                  <div className="admin-status-left">
+    <div className="admin-status-badge">
+      <span />
+      Unverified
+    </div>
+  </div>
 
-                    <div className="admin-status-service-icon">
-                      <Icon size={16} />
-                    </div>
+  <div className="admin-status-item">
+    <div className="admin-status-left">
+      <div className="admin-status-service-icon">
+        <Database size={16} />
+      </div>
 
-                    <div>
-                      <p>{service.name}</p>
-                      <span>Service operational</span>
-                    </div>
+      <div>
+        <p>MySQL Database</p>
+        <span>Health check not configured</span>
+      </div>
+    </div>
 
-                  </div>
+    <div className="admin-status-badge">
+      <span />
+      Unverified
+    </div>
+  </div>
 
-                  <div className="admin-status-badge">
-                    <span />
-                    {service.status}
-                  </div>
 
-                </div>
-              );
-
-            })}
+<div className="admin-status-footer">
+  <ShieldCheck size={15} />
+  <span>Service health checks are not configured.</span>
+</div>
 
           </div>
 
@@ -290,50 +374,55 @@ const AdminDashboard = () => {
               </tr>
             </thead>
 
-            <tbody>
+         <tbody>
+  {loading ? (
+    <tr>
+      <td colSpan={4} style={{ textAlign: "center", padding: "24px" }}>
+        Loading users...
+      </td>
+    </tr>
+  ) : users.length > 0 ? (
+    users.map((user) => (
+      <tr key={user.id}>
+        <td>
+          <div className="admin-user-cell">
+            <div className="admin-user-avatar">
+              {(user.fullName || user.email || "U")
+                .charAt(0)
+                .toUpperCase()}
+            </div>
+            <span>{user.fullName || "Unnamed User"}</span>
+          </div>
+        </td>
 
-              {recentUsers.map((user) => (
-                <tr key={user.id}>
+        <td>
+          <span className="admin-email">{user.email}</span>
+        </td>
 
-                  <td>
-                    <div className="admin-user-cell">
+        <td>
+          <span className="admin-role-badge">{user.role}</span>
+        </td>
 
-                      <div className="admin-user-avatar">
-                        {user.name.charAt(0)}
-                      </div>
-
-                      <span>{user.name}</span>
-
-                    </div>
-                  </td>
-
-                  <td>
-                    <span className="admin-email">
-                      {user.email}
-                    </span>
-                  </td>
-
-                  <td>
-                    <span className="admin-role-badge">
-                      {user.role}
-                    </span>
-                  </td>
-
-                  <td>
-                    <span
-                      className={`admin-user-status ${
-                        user.status.toLowerCase()
-                      }`}
-                    >
-                      <span />
-                      {user.status}
-                    </span>
-                  </td>
-
-                </tr>
-              ))}
-
-            </tbody>
+        <td>
+          <span
+            className={`admin-user-status ${
+              user.enabled ? "active" : "inactive"
+            }`}
+          >
+            <span />
+            {user.enabled ? "Active" : "Inactive"}
+          </span>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan={4} style={{ textAlign: "center", padding: "24px" }}>
+        No users found.
+      </td>
+    </tr>
+  )}
+</tbody>
 
           </table>
 
@@ -382,60 +471,66 @@ const AdminDashboard = () => {
               </tr>
             </thead>
 
-            <tbody>
+       <tbody>
+  {translations.length > 0 ? (
+    translations.map((translation) => (
+      <tr key={translation.id}>
+        <td>
+          <div className="admin-user-cell">
+            <div className="admin-user-avatar recognition-avatar">
+              {(translation.userName || translation.userEmail || "U")
+                .charAt(0)
+                .toUpperCase()}
+            </div>
+            <span>{translation.userName || "Unknown User"}</span>
+          </div>
+        </td>
 
-              {recentRecognitions.map((recognition) => (
-                <tr key={recognition.id}>
+        <td>
+          <span className="admin-sign-name">
+            {translation.recognizedText || "—"}
+          </span>
+        </td>
 
-                  <td>
-                    <div className="admin-user-cell">
+        <td>
+          <div className="admin-confidence">
+            <div className="admin-confidence-track">
+              <div
+                className="admin-confidence-fill"
+                style={{
+                  width: `${Math.min(
+                    100,
+                    Math.max(0, translation.confidence ?? 0)
+                  )}%`,
+                }}
+              />
+            </div>
 
-                      <div className="admin-user-avatar recognition-avatar">
-                        {recognition.user.charAt(0)}
-                      </div>
+            <span>
+              {translation.confidence != null
+                ? `${translation.confidence}%`
+                : "—"}
+            </span>
+          </div>
+        </td>
 
-                      <span>{recognition.user}</span>
-
-                    </div>
-                  </td>
-
-                  <td>
-                    <span className="admin-sign-name">
-                      {recognition.sign}
-                    </span>
-                  </td>
-
-                  <td>
-
-                    <div className="admin-confidence">
-
-                      <div className="admin-confidence-track">
-                        <div
-                          className="admin-confidence-fill"
-                          style={{
-                            width: `${recognition.confidence}%`,
-                          }}
-                        />
-                      </div>
-
-                      <span>
-                        {recognition.confidence}%
-                      </span>
-
-                    </div>
-
-                  </td>
-
-                  <td>
-                    <span className="admin-time">
-                      {recognition.time}
-                    </span>
-                  </td>
-
-                </tr>
-              ))}
-
-            </tbody>
+        <td>
+          <span className="admin-time">
+            {translation.translatedAt
+              ? new Date(translation.translatedAt).toLocaleString()
+              : "—"}
+          </span>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan={4} style={{ textAlign: "center", padding: "24px" }}>
+        {loading ? "Loading translations..." : "No translations found"}
+      </td>
+    </tr>
+  )}
+</tbody>
 
           </table>
 

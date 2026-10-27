@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -25,39 +26,58 @@ const Feedback = () => {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  
+const [submitting, setSubmitting] = useState(false);
 
-    if (isCorrect === null) {
-      alert("Please tell us whether the recognition was correct.");
+const handleSubmit = async (event) => {
+  event.preventDefault();
+
+  if (isCorrect === null) {
+    alert("Please tell us whether the recognition was correct.");
+    return;
+  }
+
+  try {
+    setSubmitting(true);
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please log in before submitting feedback.");
       return;
     }
 
-    /*
-      BACKEND:
-      Later actual feedback API can be connected here.
+    // Backend currently accepts rating and comment.
+    const rating = isCorrect ? 5 : 1;
 
-      Example:
-
-      POST /api/feedback
-
+    await axios.post(
+      "http://localhost:8080/api/feedback",
       {
-        recognizedText,
-        confidence,
-        isCorrect,
-        message
+        rating,
+        comment: message.trim()
+          ? `${isCorrect ? "Correct" : "Incorrect"} recognition. ${message.trim()}`
+          : `${isCorrect ? "Correct" : "Incorrect"} recognition.`,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       }
-    */
-
-    console.log("Feedback:", {
-      recognizedText,
-      confidence,
-      isCorrect,
-      message,
-    });
+    );
 
     setSubmitted(true);
-  };
+  } catch (err) {
+    console.error("Feedback submission error:", err);
+    alert(
+      err.response?.data?.message ||
+      "Failed to submit feedback. Please try again."
+    );
+  } finally {
+    setSubmitting(false);
+  }
+};
+
 
   if (submitted) {
     return (
@@ -302,12 +322,15 @@ const Feedback = () => {
             </p>
 
             <button
-              type="submit"
-              className="feedback-submit-button"
-            >
-              <Send size={17} />
-              <span>Submit Feedback</span>
-            </button>
+  type="submit"
+  className="feedback-submit-button"
+  disabled={submitting}
+>
+  <Send size={17} />
+  <span>
+    {submitting ? "Submitting..." : "Submit Feedback"}
+  </span>
+</button>
 
           </div>
 

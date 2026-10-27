@@ -31,16 +31,6 @@ const Recognition = () => {
 
   /*
     Last prediction shown on screen.
-
-    Same gesture:
-    Hello → Hello → Hello
-
-    Result will remain stable.
-
-    New gesture:
-    Hello → Thank You
-
-    Result will update.
   */
   const lastDisplayedPredictionRef = useRef("");
 
@@ -260,16 +250,6 @@ const Recognition = () => {
 
   /* =========================================================
      SAVE RECOGNITION HISTORY
-
-     Same gesture:
-     Hello → Hello → Hello
-
-     Only one history entry.
-
-     New gesture:
-     Hello → Thank You
-
-     New history entry.
   ========================================================== */
 
   const savePredictionToHistory = async (
@@ -351,20 +331,6 @@ const Recognition = () => {
     predictionRunningRef.current = true;
 
 
-    /*
-      If there is already a valid result,
-      don't show Processing again.
-
-      This prevents:
-
-      Hello
-      ↓
-      Processing
-      ↓
-      Hello
-
-      blinking.
-    */
     const hasExistingResult =
       Boolean(
         lastDisplayedPredictionRef.current
@@ -488,24 +454,7 @@ const Recognition = () => {
   };
 
 
-  /* =========================================================
-     AUTOMATIC REAL-TIME CAMERA RECOGNITION
 
-     Camera ON
-        ↓
-     Capture frame
-        ↓
-     FastAPI /predict
-        ↓
-     Prediction
-        ↓
-     Same gesture?
-        ↓
-     Yes → Keep result
-     No  → Update result
-        ↓
-     Next frame
-  ========================================================== */
 
   useEffect(() => {
 

@@ -559,3 +559,151 @@
   }
 
 }
+
+.admin-user-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-user-modal {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  color: #1f2937;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.admin-user-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-user-modal-header h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.admin-user-modal-header button {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.admin-user-modal-details {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-user-modal-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-user-modal-details span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.admin-user-modal-details strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-user-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-user-edit-form label {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-user-edit-form input,
+.admin-user-edit-form select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.admin-user-edit-form input:focus,
+.admin-user-edit-form select:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.admin-user-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.admin-user-edit-actions button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-user-edit-cancel {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+}
+
+.admin-user-edit-save {
+  border: none;
+  background: #0284c7;
+  color: #fff;
+}
+
+.admin-user-edit-save:hover {
+  background: #0369a1;
+}
+
+.admin-user-edit-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-user-edit-error {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+
+.admin-users-actions .admin-user-delete-button {
+  color: #dc2626;
+}
+
+.admin-users-actions .admin-user-delete-button:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
