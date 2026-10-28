@@ -1,0 +1,28 @@
+{
+  "dataset_file": "dataset\\processed\\landmarks.csv",
+  "dataset_rows_after_cleaning": 1506,
+  "number_of_classes": 32,
+  "training_samples": 1204,
+  "test_samples": 302,
+  "n_estimators": 300,
+  "test_size": 0.2,
+  "random_state": 42,
+  "accuracy": 0.9834437086092715,
+  "training_accuracy": 0.9975083056478405,
+  "training_time_seconds": 0.46193070000026637,
+  "test_prediction_time_seconds": 0.057061099999828,
+  "average_prediction_time_ms_per_sample": 0.18894403973452983,
+  "macro_avg": {
+    "precision": 0.9825148809523809,
+    "recall": 0.9838541666666667,
+    "f1-score": 0.9821939574985072,
+    "support": 302.0
+  },
+  "weighted_avg": {
+    "precision": 0.985296436455377,
+    "recall": 0.9834437086092715,
+    "f1-score": 0.9834833617417352,
+    "support": 302.0
+  },
+  "note": "Evaluation uses a stratified random split. If multiple images are near-duplicates or come from the same recording/person, accuracy may overestimate performance on genuinely new signers or sessions."
+}
