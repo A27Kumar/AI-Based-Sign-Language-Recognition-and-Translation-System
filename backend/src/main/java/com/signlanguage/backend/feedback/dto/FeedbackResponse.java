@@ -22,4 +22,11 @@ public class FeedbackResponse {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    private Long userId;
+
+    private String userName;
+
+    private String userEmail;
+    
 }

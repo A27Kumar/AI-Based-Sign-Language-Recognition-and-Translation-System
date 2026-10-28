@@ -7,40 +7,69 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { adminLogs } from "../../../data/adminDummyData";
+import { getAllLogs } from "../../../services/adminService";
+
 
 import "./AdminLogs.css";
 
 const AdminLogs = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [logs, setLogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+  const loadLogs = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getAllLogs();
+      setLogs(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("System logs loading error:", err);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to load system logs."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  loadLogs();
+  }, []);
 
   const filteredLogs = useMemo(() => {
-    const search = searchTerm.toLowerCase();
+  const search = searchTerm.toLowerCase();
 
-    return adminLogs.filter((log) => {
-      const matchesSearch =
-        log.user.toLowerCase().includes(search) ||
-        log.action.toLowerCase().includes(search) ||
-        log.module.toLowerCase().includes(search);
+  return logs.filter((log) => {
+    const matchesSearch =
+      (log.user || "").toLowerCase().includes(search) ||
+      (log.action || "").toLowerCase().includes(search) ||
+      (log.module || "").toLowerCase().includes(search);
 
-      const matchesStatus =
-        statusFilter === "All" ||
-        log.status === statusFilter;
+    const matchesStatus =
+      statusFilter === "All" ||
+      log.status === statusFilter;
 
-      return matchesSearch && matchesStatus;
-    });
-  }, [searchTerm, statusFilter]);
+    return matchesSearch && matchesStatus;
+  });
+}, [logs, searchTerm, statusFilter]);
 
-  const successfulLogs = adminLogs.filter(
-    (log) => log.status === "Success"
-  ).length;
+const successfulLogs = logs.filter(
+  (log) => log.status?.toLowerCase() === "success"
+).length;
 
-  const failedLogs = adminLogs.filter(
-    (log) => log.status === "Failed"
-  ).length;
+const failedLogs = logs.filter(
+  (log) => log.status?.toLowerCase() === "failed"
+).length;
+
+  
 
   return (
     <div className="admin-logs-page">
@@ -73,7 +102,7 @@ const AdminLogs = () => {
 
           <div>
             <span>Total Logs</span>
-            <strong>{adminLogs.length}</strong>
+            <strong>{logs.length}</strong>
           </div>
         </div>
 
@@ -171,111 +200,94 @@ const AdminLogs = () => {
             </thead>
 
 
-            <tbody>
+            
+<tbody>
+  {loading ? (
+    <tr>
+      <td colSpan="6" className="admin-logs-empty">
+        Loading system logs...
+      </td>
+    </tr>
+  ) : error ? (
+    <tr>
+      <td colSpan="6" className="admin-logs-empty">
+        {error}
+      </td>
+    </tr>
+  ) : filteredLogs.length > 0 ? (
+    filteredLogs.map((log) => (
+      <tr key={log.id}>
+        <td>
+          <div className="admin-logs-user">
+            <div className="admin-logs-avatar">
+              {(log.user || "S").charAt(0).toUpperCase()}
+            </div>
 
-              {filteredLogs.length > 0 ? (
+            <div>
+              <strong>{log.user || "System"}</strong>
+              <span>
+                {log.userId != null
+                  ? `User ID #${log.userId}`
+                  : "System"}
+              </span>
+            </div>
+          </div>
+        </td>
 
-                filteredLogs.map((log) => (
+        <td>
+          <span className="admin-logs-action">
+            {log.action}
+          </span>
+        </td>
 
-                  <tr key={log.id}>
+        <td>
+          <span className="admin-logs-module">
+            {log.module}
+          </span>
+        </td>
 
-                    {/* USER */}
+        <td>
+          <span
+            className={`admin-logs-status ${
+              (log.status || "").toLowerCase()
+            }`}
+          >
+            {log.status?.toLowerCase() === "success" ? (
+              <CheckCircle2 size={13} />
+            ) : (
+              <XCircle size={13} />
+            )}
+            {log.status || "Unknown"}
+          </span>
+        </td>
 
-                    <td>
-                      <div className="admin-logs-user">
+        <td>
+          <span className="admin-logs-date">
+            {log.createdAt
+              ? new Date(log.createdAt).toLocaleDateString()
+              : "N/A"}
+          </span>
+        </td>
 
-                        <div className="admin-logs-avatar">
-                          {log.user.charAt(0)}
-                        </div>
+        <td>
+          <div className="admin-logs-time">
+            <Clock3 size={14} />
+            {log.createdAt
+              ? new Date(log.createdAt).toLocaleTimeString()
+              : "N/A"}
+          </div>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="6" className="admin-logs-empty">
+        No system logs found.
+      </td>
+    </tr>
+  )}
+</tbody>
 
-                        <div>
-                          <strong>{log.user}</strong>
-                          <span>User ID #{log.id}</span>
-                        </div>
-
-                      </div>
-                    </td>
-
-
-                    {/* ACTION */}
-
-                    <td>
-                      <span className="admin-logs-action">
-                        {log.action}
-                      </span>
-                    </td>
-
-
-                    {/* MODULE */}
-
-                    <td>
-                      <span className="admin-logs-module">
-                        {log.module}
-                      </span>
-                    </td>
-
-
-                    {/* STATUS */}
-
-                    <td>
-
-                      <span
-                        className={`admin-logs-status ${
-                          log.status.toLowerCase()
-                        }`}
-                      >
-
-                        {log.status === "Success" ? (
-                          <CheckCircle2 size={13} />
-                        ) : (
-                          <XCircle size={13} />
-                        )}
-
-                        {log.status}
-
-                      </span>
-
-                    </td>
-
-
-                    {/* DATE */}
-
-                    <td>
-                      <span className="admin-logs-date">
-                        {log.date}
-                      </span>
-                    </td>
-
-
-                    {/* TIME */}
-
-                    <td>
-
-                      <div className="admin-logs-time">
-                        <Clock3 size={14} />
-                        {log.time}
-                      </div>
-
-                    </td>
-
-                  </tr>
-
-                ))
-
-              ) : (
-
-                <tr>
-                  <td
-                    colSpan="6"
-                    className="admin-logs-empty"
-                  >
-                    No system logs found.
-                  </td>
-                </tr>
-
-              )}
-
-            </tbody>
 
           </table>
 
@@ -287,7 +299,7 @@ const AdminLogs = () => {
         <div className="admin-logs-footer">
 
           <span>
-            Showing {filteredLogs.length} of {adminLogs.length} logs
+            Showing {filteredLogs.length} of {logs.length} logs
           </span>
 
         </div>
@@ -296,6 +308,8 @@ const AdminLogs = () => {
 
     </div>
   );
+
+  
 };
 
 export default AdminLogs;

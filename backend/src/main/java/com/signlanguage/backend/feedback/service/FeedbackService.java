@@ -23,6 +23,11 @@ public interface FeedbackService {
     );
 
     /**
+    * Get all feedback records for admin.
+    */
+    List<FeedbackResponse> getAllFeedbackForAdmin();
+
+    /**
      * Get one feedback by ID.
      */
     FeedbackResponse getFeedbackById(

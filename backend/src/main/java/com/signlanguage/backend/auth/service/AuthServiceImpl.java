@@ -8,12 +8,15 @@ import com.signlanguage.backend.common.constants.AppConstants;
 import com.signlanguage.backend.user.entity.Role;
 import com.signlanguage.backend.user.entity.User;
 import com.signlanguage.backend.user.repository.UserRepository;
+import com.signlanguage.backend.admin.service.SystemLogService;
+
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.core.AuthenticationException;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +26,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final SystemLogService systemLogService;
 
     @Override
     public AuthenticationResponse register(RegisterRequest request) {
@@ -39,7 +43,15 @@ public class AuthServiceImpl implements AuthService {
                 .enabled(true)
                 .build();
 
-        userRepository.save(user);
+        User savedUser = userRepository.save(user);
+
+        systemLogService.createLog(
+               savedUser,
+              "User registered",
+              "Authentication",
+              "Success",
+              "New user registered successfully."
+            );
 
         String jwtToken = jwtService.generateToken(user.getEmail());
 
@@ -53,29 +65,52 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
-    @Override
-    public AuthenticationResponse login(LoginRequest request) {
+    
+@Override
+public AuthenticationResponse login(LoginRequest request) {
 
+    try {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),
                         request.getPassword()
                 )
         );
+    } catch (AuthenticationException ex) {
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() ->
-                        new RuntimeException("User not found."));
+        systemLogService.createLog(
+                userRepository.findByEmail(request.getEmail())
+                        .orElse(null),
+                "User login failed",
+                "Authentication",
+                "Failed",
+                "Login failed due to invalid credentials."
+        );
 
-        String jwtToken = jwtService.generateToken(user.getEmail());
-
-        return AuthenticationResponse.builder()
-                .token(jwtToken)
-                .tokenType("Bearer")
-                .userId(user.getId())
-                .fullName(user.getFullName())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .build();
+        throw ex;
     }
+
+    User user = userRepository.findByEmail(request.getEmail())
+            .orElseThrow(() -> new RuntimeException("User not found."));
+
+    String jwtToken = jwtService.generateToken(user.getEmail());
+
+    systemLogService.createLog(
+            user,
+            "User login",
+            "Authentication",
+            "Success",
+            "User logged in successfully."
+    );
+
+    return AuthenticationResponse.builder()
+        .token(jwtToken)
+        .tokenType("Bearer")
+        .userId(user.getId())
+        .fullName(user.getFullName())
+        .email(user.getEmail())
+        .role(user.getRole())
+        .build();
+}
+
 }

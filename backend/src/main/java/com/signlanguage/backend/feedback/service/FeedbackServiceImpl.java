@@ -51,6 +51,16 @@ public class FeedbackServiceImpl implements FeedbackService {
     }
 
     @Override
+    public List<FeedbackResponse> getAllFeedbackForAdmin() {
+    return feedbackRepository.findAll()
+            .stream()
+            .sorted((a, b) ->
+                    b.getCreatedAt().compareTo(a.getCreatedAt()))
+            .map(this::mapToResponse)
+            .toList();
+     }
+
+    @Override
     public FeedbackResponse getFeedbackById(
             Long id,
             String userEmail) {
@@ -123,15 +133,18 @@ public class FeedbackServiceImpl implements FeedbackService {
     /**
      * Convert Entity -> DTO.
      */
-    private FeedbackResponse mapToResponse(
-            Feedback feedback) {
+    private FeedbackResponse mapToResponse(Feedback feedback) {
+    User user = feedback.getUser();
 
-        return FeedbackResponse.builder()
-                .id(feedback.getId())
-                .rating(feedback.getRating())
-                .comment(feedback.getComment())
-                .createdAt(feedback.getCreatedAt())
-                .updatedAt(feedback.getUpdatedAt())
-                .build();
-    }
+    return FeedbackResponse.builder()
+            .id(feedback.getId())
+            .rating(feedback.getRating())
+            .comment(feedback.getComment())
+            .createdAt(feedback.getCreatedAt())
+            .updatedAt(feedback.getUpdatedAt())
+            .userId(user.getId())
+            .userName(user.getFullName())
+            .userEmail(user.getEmail())
+            .build();
+        }
 }

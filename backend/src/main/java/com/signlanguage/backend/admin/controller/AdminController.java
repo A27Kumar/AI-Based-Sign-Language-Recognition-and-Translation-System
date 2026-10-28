@@ -6,7 +6,11 @@ import com.signlanguage.backend.admin.dto.TranslationSummaryResponse;
 import com.signlanguage.backend.admin.dto.UserSummaryResponse;
 import com.signlanguage.backend.admin.service.AdminService;
 import com.signlanguage.backend.common.response.ApiResponse;
+import com.signlanguage.backend.admin.dto.UpdateUserRequest;
+import com.signlanguage.backend.admin.dto.CreateUserRequest;
+import com.signlanguage.backend.admin.dto.SystemLogResponse;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -48,6 +52,69 @@ public class AdminController {
                         .data(response)
                         .build()
         );
+    }
+
+    @PostMapping("/users")
+    public ResponseEntity<ApiResponse<UserSummaryResponse>> createUser(
+        @Valid @RequestBody CreateUserRequest request) {
+
+    UserSummaryResponse response = adminService.createUser(request);
+
+    return ResponseEntity.status(201).body(
+            ApiResponse.<UserSummaryResponse>builder()
+                    .success(true)
+                    .message("User created successfully.")
+                    .data(response)
+                    .build()
+    );
+    }
+
+    @GetMapping("/users/{id}")
+    public ResponseEntity<ApiResponse<UserSummaryResponse>> getUserById(
+        @PathVariable Long id) {
+
+    UserSummaryResponse response = adminService.getUserById(id);
+
+    return ResponseEntity.ok(
+            ApiResponse.<UserSummaryResponse>builder()
+                    .success(true)
+                    .message("User fetched successfully.")
+                    .data(response)
+                    .build()
+    );
+    }
+
+    @PatchMapping("/users/{id}/status")
+    public ResponseEntity<ApiResponse<UserSummaryResponse>> updateUserStatus(
+        @PathVariable Long id,
+        @RequestParam boolean enabled) {
+
+    UserSummaryResponse response =
+            adminService.updateUserStatus(id, enabled);
+
+    return ResponseEntity.ok(
+            ApiResponse.<UserSummaryResponse>builder()
+                    .success(true)
+                    .message("User status updated successfully.")
+                    .data(response)
+                    .build()
+    );
+    }
+
+    @PutMapping("/users/{id}")
+    public ResponseEntity<ApiResponse<UserSummaryResponse>> updateUser(
+        @PathVariable Long id,
+        @Valid @RequestBody UpdateUserRequest request) {
+
+    UserSummaryResponse response = adminService.updateUser(id, request);
+
+    return ResponseEntity.ok(
+            ApiResponse.<UserSummaryResponse>builder()
+                    .success(true)
+                    .message("User updated successfully.")
+                    .data(response)
+                    .build()
+    );
     }
 
     @DeleteMapping("/users/{id}")
@@ -121,4 +188,18 @@ public class AdminController {
                         .build()
         );
     }
+
+    @GetMapping("/logs")
+    public ResponseEntity<ApiResponse<List<SystemLogResponse>>> getAllLogs() {
+
+    List<SystemLogResponse> response = adminService.getAllLogs();
+
+    return ResponseEntity.ok(
+            ApiResponse.<List<SystemLogResponse>>builder()
+                    .success(true)
+                    .message("System logs fetched successfully.")
+                    .data(response)
+                    .build()
+    );
+   }
 }

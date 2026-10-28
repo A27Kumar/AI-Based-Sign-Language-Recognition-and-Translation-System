@@ -4,34 +4,97 @@ import {
   CheckCircle2,
   XCircle,
   Eye,
+  Trash2,
 } from "lucide-react";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { recentFeedback } from "../../../data/adminDummyData";
+import {
+  getAllFeedback,
+  deleteAdminFeedback,
+} from "../../../services/adminService";
 
 import "./AdminFeedback.css";
 
 const AdminFeedback = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
+  const [feedbackList, setFeedbackList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedFeedback, setSelectedFeedback] = useState(null);
 
-  const filteredFeedback = useMemo(() => {
-    return recentFeedback.filter((feedback) => {
-      const search = searchTerm.toLowerCase();
+useEffect(() => {
+  const loadFeedback = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-      const matchesSearch =
-        feedback.user.toLowerCase().includes(search) ||
-        feedback.sign.toLowerCase().includes(search) ||
-        feedback.message.toLowerCase().includes(search);
+      const data = await getAllFeedback();
+      setFeedbackList(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("Feedback loading error:", err);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to load feedback."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-      const matchesType =
-        typeFilter === "All" ||
-        feedback.type === typeFilter;
+  loadFeedback();
+}, []);
 
-      return matchesSearch && matchesType;
-    });
-  }, [searchTerm, typeFilter]);
+
+const handleDeleteFeedback = async (feedback) => {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete feedback from ${
+      feedback.userName || feedback.userEmail || "this user"
+    }?`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await deleteAdminFeedback(feedback.id);
+
+    setFeedbackList((previous) =>
+      previous.filter((item) => item.id !== feedback.id)
+    );
+
+    if (selectedFeedback?.id === feedback.id) {
+      setSelectedFeedback(null);
+    }
+  } catch (err) {
+    console.error("Feedback deletion error:", err);
+
+    window.alert(
+      err.response?.data?.message ||
+        err.message ||
+        "Failed to delete feedback."
+    );
+  }
+};
+
+
+ const filteredFeedback = useMemo(() => {
+  const search = searchTerm.toLowerCase();
+
+  return feedbackList.filter((feedback) => {
+    const matchesSearch =
+      (feedback.userName || "").toLowerCase().includes(search) ||
+      (feedback.userEmail || "").toLowerCase().includes(search) ||
+      (feedback.comment || "").toLowerCase().includes(search);
+
+    const matchesType =
+      typeFilter === "All" ||
+      String(feedback.rating) === typeFilter;
+
+    return matchesSearch && matchesType;
+  });
+}, [feedbackList, searchTerm, typeFilter]);
 
   return (
     <div className="admin-feedback-page">
@@ -75,59 +138,48 @@ const AdminFeedback = () => {
             <span>
               Total Feedback
             </span>
-
-            <strong>
-              {recentFeedback.length}
-            </strong>
+            
+            <strong>{feedbackList.length}</strong>
+            
           </div>
 
         </div>
 
 
         <div className="admin-feedback-summary-card">
-
           <div className="admin-feedback-summary-icon success">
-            <CheckCircle2 size={18} />
-          </div>
+        <CheckCircle2 size={18} />
+           </div>
 
-          <div>
-            <span>
-              Correct
-            </span>
-
-            <strong>
-              {
-                recentFeedback.filter(
-                  (feedback) => feedback.type === "Correct"
-                ).length
-              }
-            </strong>
-          </div>
-
-        </div>
+     <div>
+          <span>4–5 Star Ratings</span>
+        <strong>
+          {
+           feedbackList.filter(
+              (feedback) => Number(feedback.rating) >= 4
+             ).length
+         }
+        </strong>
+      </div>
+     </div>
 
 
         <div className="admin-feedback-summary-card">
+  <div className="admin-feedback-summary-icon error">
+    <XCircle size={18} />
+  </div>
 
-          <div className="admin-feedback-summary-icon error">
-            <XCircle size={18} />
-          </div>
-
-          <div>
-            <span>
-              Incorrect
-            </span>
-
-            <strong>
-              {
-                recentFeedback.filter(
-                  (feedback) => feedback.type === "Incorrect"
-                ).length
-              }
-            </strong>
-          </div>
-
-        </div>
+  <div>
+    <span>1–2 Star Ratings</span>
+    <strong>
+      {
+        feedbackList.filter(
+          (feedback) => Number(feedback.rating) <= 2
+        ).length
+      }
+    </strong>
+  </div>
+</div>
 
       </div>
 
@@ -150,7 +202,7 @@ const AdminFeedback = () => {
 
             <input
               type="text"
-              placeholder="Search user, sign or feedback..."
+              placeholder="Search user, email or comment..."
               value={searchTerm}
               onChange={(event) =>
                 setSearchTerm(event.target.value)
@@ -169,17 +221,12 @@ const AdminFeedback = () => {
             }
             className="admin-feedback-filter"
           >
-            <option value="All">
-              All Feedback
-            </option>
-
-            <option value="Correct">
-              Correct
-            </option>
-
-            <option value="Incorrect">
-              Incorrect
-            </option>
+            <option value="All">All Feedback</option>
+            <option value="5">5 Star</option>
+            <option value="4">4 Star</option>
+            <option value="3">3 Star</option>
+            <option value="2">2 Star</option>
+            <option value="1">1 Star</option>
 
           </select>
 
@@ -197,168 +244,99 @@ const AdminFeedback = () => {
             <thead>
 
               <tr>
-                <th>User</th>
-                <th>Recognized Sign</th>
-                <th>Confidence</th>
-                <th>Feedback</th>
-                <th>Message</th>
-                <th>Time</th>
-                <th>Action</th>
-              </tr>
+                  <th>User</th>
+                  <th>Rating</th>
+                  <th>Comment</th>
+                  <th>Submitted At</th>
+                  <th>Action</th>
+             </tr>
 
             </thead>
 
             <tbody>
+  {loading ? (
+    <tr>
+      <td colSpan="5" className="admin-feedback-empty">
+        Loading feedback...
+      </td>
+    </tr>
+  ) : error ? (
+    <tr>
+      <td colSpan="5" className="admin-feedback-empty">
+        {error}
+      </td>
+    </tr>
+  ) : filteredFeedback.length > 0 ? (
+    filteredFeedback.map((feedback) => (
+      <tr key={feedback.id}>
+        <td>
+          <div className="admin-feedback-user">
+            <div className="admin-feedback-avatar">
+              {(feedback.userName || feedback.userEmail || "U")
+                .charAt(0)
+                .toUpperCase()}
+            </div>
 
-              {filteredFeedback.length > 0 ? (
+            <div>
+              <strong>{feedback.userName || "Unknown User"}</strong>
+              <span>{feedback.userEmail || "No email"}</span>
+            </div>
+          </div>
+        </td>
 
-                filteredFeedback.map((feedback) => (
+        <td>
+          <span className="admin-feedback-sign">
+            {feedback.rating ?? "N/A"} / 5
+          </span>
+        </td>
 
-                  <tr key={feedback.id}>
+        <td>
+          <span className="admin-feedback-message">
+            {feedback.comment || "No comment"}
+          </span>
+        </td>
 
-                    {/* USER */}
+        <td>
+          <span className="admin-feedback-time">
+            {feedback.createdAt
+              ? new Date(feedback.createdAt).toLocaleString()
+              : "N/A"}
+          </span>
+        </td>
 
-                    <td>
+        
+<td>
+  <div className="admin-feedback-actions">
+    <button
+      type="button"
+      className="admin-feedback-view"
+      title="View Feedback"
+      onClick={() => setSelectedFeedback(feedback)}
+    >
+      <Eye size={15} />
+    </button>
 
-                      <div className="admin-feedback-user">
+    <button
+      type="button"
+      className="admin-feedback-delete"
+      title="Delete Feedback"
+      onClick={() => handleDeleteFeedback(feedback)}
+    >
+      <Trash2 size={15} />
+    </button>
+  </div>
+</td>
 
-                        <div className="admin-feedback-avatar">
-                          {feedback.user.charAt(0)}
-                        </div>
-
-                        <div>
-
-                          <strong>
-                            {feedback.user}
-                          </strong>
-
-                          <span>
-                            User ID #{feedback.userId}
-                          </span>
-
-                        </div>
-
-                      </div>
-
-                    </td>
-
-
-                    {/* SIGN */}
-
-                    <td>
-
-                      <span className="admin-feedback-sign">
-                        {feedback.sign}
-                      </span>
-
-                    </td>
-
-
-                    {/* CONFIDENCE */}
-
-                    <td>
-
-                      <div className="admin-feedback-confidence">
-
-                        <div className="admin-feedback-confidence-track">
-
-                          <div
-                            className="admin-feedback-confidence-fill"
-                            style={{
-                              width: `${feedback.confidence}%`,
-                            }}
-                          />
-
-                        </div>
-
-                        <span>
-                          {feedback.confidence}%
-                        </span>
-
-                      </div>
-
-                    </td>
-
-
-                    {/* FEEDBACK TYPE */}
-
-                    <td>
-
-                      <span
-                        className={`admin-feedback-type ${
-                          feedback.type.toLowerCase()
-                        }`}
-                      >
-
-                        {feedback.type === "Correct" ? (
-                          <CheckCircle2 size={13} />
-                        ) : (
-                          <XCircle size={13} />
-                        )}
-
-                        {feedback.type}
-
-                      </span>
-
-                    </td>
-
-
-                    {/* MESSAGE */}
-
-                    <td>
-
-                      <span className="admin-feedback-message">
-                        {feedback.message}
-                      </span>
-
-                    </td>
-
-
-                    {/* TIME */}
-
-                    <td>
-
-                      <span className="admin-feedback-time">
-                        {feedback.time}
-                      </span>
-
-                    </td>
-
-
-                    {/* ACTION */}
-
-                    <td>
-
-                      <button
-                        type="button"
-                        className="admin-feedback-view"
-                        title="View Feedback"
-                      >
-                        <Eye size={15} />
-                      </button>
-
-                    </td>
-
-                  </tr>
-
-                ))
-
-              ) : (
-
-                <tr>
-
-                  <td
-                    colSpan="7"
-                    className="admin-feedback-empty"
-                  >
-                    No feedback found.
-                  </td>
-
-                </tr>
-
-              )}
-
-            </tbody>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="5" className="admin-feedback-empty">
+        No feedback found.
+      </td>
+    </tr>
+  )}
+</tbody>
 
           </table>
 
@@ -372,11 +350,52 @@ const AdminFeedback = () => {
         <div className="admin-feedback-footer">
 
           <span>
-            Showing {filteredFeedback.length} of{" "}
-            {recentFeedback.length} feedback entries
+               Showing {filteredFeedback.length} of {feedbackList.length} feedback entries
           </span>
 
         </div>
+
+        {selectedFeedback && (
+  <div className="admin-feedback-modal-overlay">
+    <div className="admin-feedback-modal">
+      <h2>Feedback Details</h2>
+
+      <p>
+        <strong>User:</strong>{" "}
+        {selectedFeedback.userName || "Unknown User"}
+      </p>
+
+      <p>
+        <strong>Email:</strong>{" "}
+        {selectedFeedback.userEmail || "N/A"}
+      </p>
+
+      <p>
+        <strong>Rating:</strong>{" "}
+        {selectedFeedback.rating ?? "N/A"} / 5
+      </p>
+
+      <p>
+        <strong>Comment:</strong>{" "}
+        {selectedFeedback.comment || "No comment"}
+      </p>
+
+      <p>
+        <strong>Submitted:</strong>{" "}
+        {selectedFeedback.createdAt
+          ? new Date(selectedFeedback.createdAt).toLocaleString()
+          : "N/A"}
+      </p>
+
+      <button
+        type="button"
+        onClick={() => setSelectedFeedback(null)}
+      >
+        Close
+      </button>
+    </div>
+  </div>
+)}
 
       </section>
 

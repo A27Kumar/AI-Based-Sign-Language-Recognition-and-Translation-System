@@ -10,25 +10,73 @@ import {
   Sparkles,
   TrendingUp,
   Users,
-  XCircle,
+  
 } from "lucide-react";
 
-import {
-  adminRecognitionStats,
-  recentAdminRecognitions,
-} from "../../../data/adminDummyData";
+import { useEffect, useState } from "react";
+import { getAllTranslations } from "../../../services/adminService";
 
 import "./AdminRecognition.css";
 
 const AdminRecognition = () => {
-  const {
-    totalRecognitions,
-    todayRecognitions,
-    averageConfidence,
-    supportedSigns,
-    modelAccuracy,
-    averageResponseTime,
-  } = adminRecognitionStats;
+
+  const [translations, setTranslations] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+
+useEffect(() => {
+  const loadTranslations = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getAllTranslations();
+      setTranslations(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("Recognition data loading error:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to load recognition data."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  loadTranslations();
+}, []);
+
+const modelAccuracy = null;
+
+const averageResponseTime = null;
+
+  const totalRecognitions = translations.length;
+
+const today = new Date().toDateString();
+
+const todayRecognitions = translations.filter(
+  (item) =>
+    item.translatedAt &&
+    new Date(item.translatedAt).toDateString() === today
+).length;
+
+const averageConfidence =
+  translations.length > 0
+    ? Math.round(
+        translations.reduce(
+          (sum, item) => sum + (Number(item.confidence) || 0),
+          0
+        ) / translations.length
+      )
+    : 0;
+
+const supportedSigns = new Set(
+  translations
+    .map((item) => item.recognizedText)
+    .filter(Boolean)
+).size;
 
   return (
     <div className="admin-recognition-page">
@@ -111,12 +159,12 @@ const AdminRecognition = () => {
           </div>
 
           <div>
-            <span>Supported Signs</span>
+            <span>Unique Recognized Signs</span>
             <strong>{supportedSigns}</strong>
 
             <small>
               <Sparkles size={12} />
-              Current classes
+              Unique signs in recorded history
             </small>
           </div>
         </div>
@@ -221,13 +269,17 @@ const AdminRecognition = () => {
             <div className="admin-recognition-performance-item">
               <div>
                 <span>Model Accuracy</span>
-                <strong>{modelAccuracy}%</strong>
+                <strong>
+                {modelAccuracy === null ? "N/A" : `${modelAccuracy}%`}
+                 </strong>
               </div>
 
               <div className="admin-recognition-progress">
                 <div
-                  style={{ width: `${modelAccuracy}%` }}
-                ></div>
+                    style={{
+                     width: `${modelAccuracy ?? 0}%`,
+                     }}
+                    ></div>
               </div>
             </div>
 
@@ -251,7 +303,9 @@ const AdminRecognition = () => {
 
               <div>
                 <span>Average Response Time</span>
-                <strong>{averageResponseTime}</strong>
+                <strong>
+                     {averageResponseTime ?? "N/A"}
+                </strong>
               </div>
             </div>
 
@@ -289,24 +343,44 @@ const AdminRecognition = () => {
 
             <tbody>
 
-              {recentAdminRecognitions.map((item) => (
+               {loading ? (
+  <tr>
+    <td colSpan="5">Loading recognitions...</td>
+  </tr>
+) : error ? (
+  <tr>
+    <td colSpan="5">{error}</td>
+  </tr>
+) : translations.length === 0 ? (
+  <tr>
+    <td colSpan="5">No recognition records found.</td>
+  </tr>
+) : (
+  [...translations]
+    .sort(
+      (a, b) =>
+        new Date(b.translatedAt) - new Date(a.translatedAt)
+    )
+    .slice(0, 10)
+    .map((item) => (
+               
                 <tr key={item.id}>
 
                   <td>
                     <div className="admin-recognition-user">
 
                       <div className="admin-recognition-avatar">
-                        {item.user.charAt(0)}
+                        {(item.userName || item.userEmail || "U").charAt(0).toUpperCase()}
                       </div>
 
-                      <strong>{item.user}</strong>
+                      <strong>{item.userName || item.userEmail || "Unknown"}</strong>
 
                     </div>
                   </td>
 
                   <td>
                     <span className="admin-recognition-sign">
-                      {item.sign}
+                      {item.recognizedText || "N/A"}
                     </span>
                   </td>
 
@@ -329,26 +403,19 @@ const AdminRecognition = () => {
                   <td>
                     <span className="admin-recognition-time">
                       <Clock3 size={13} />
-                      {item.time}
+                      {item.translatedAt ? new Date(item.translatedAt).toLocaleString() : "N/A"}
                     </span>
                   </td>
 
                   <td>
-                    {item.status === "Success" ? (
-                      <span className="admin-recognition-result success">
-                        <CheckCircle2 size={13} />
-                        Success
-                      </span>
-                    ) : (
-                      <span className="admin-recognition-result failed">
-                        <XCircle size={13} />
-                        Failed
-                      </span>
-                    )}
-                  </td>
+                  <span className="admin-recognition-result success">
+                      <CheckCircle2 size={13} />
+                       Recorded
+                    </span>
+                   </td>
 
                 </tr>
-              ))}
+              )))}
 
             </tbody>
 
