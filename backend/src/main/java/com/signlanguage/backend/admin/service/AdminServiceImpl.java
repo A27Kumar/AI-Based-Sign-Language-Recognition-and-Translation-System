@@ -205,8 +205,8 @@ public class AdminServiceImpl implements AdminService {
     }
 
     
-@Override
-public void deleteTranslation(Long translationId) {
+    @Override
+    public void deleteTranslation(Long translationId) {
 
     System.out.println("DEBUG: deleteTranslation called for ID: " + translationId);
 
@@ -223,12 +223,12 @@ public void deleteTranslation(Long translationId) {
             "Translation Management",
             "Success",
             "Deleted translation ID: " + translationId
-                    + ", Recognized text: " + recognizedText
+            + ", Recognized text: " + recognizedText
     );
 
     translationRepository.delete(translation);
 
-}
+    }
 
 
     @Override
@@ -336,7 +336,7 @@ public void deleteTranslation(Long translationId) {
             .details(log.getDetails())
             .createdAt(log.getCreatedAt())
             .build();
- }
+    }
 
  
     private User getCurrentAdmin() {

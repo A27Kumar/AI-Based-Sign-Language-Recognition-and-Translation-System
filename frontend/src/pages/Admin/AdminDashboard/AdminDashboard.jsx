@@ -26,6 +26,28 @@ const [translations, setTranslations] = useState([]);
 
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState("");
+const [serviceStatus, setServiceStatus] = useState({
+  backend: "checking",
+  database: "checking",
+  ai: "checking",
+  modelLoaded: null,
+  classes: null,
+});
+const StatusBadge = ({ status }) => {
+  const labels = {
+    checking: "Checking",
+    up: "UP",
+    down: "DOWN",
+    unverified: "Unverified",
+  };
+
+  return (
+    <div className={`admin-status-badge ${status}`}>
+      <span />
+      {labels[status] || "Unverified"}
+    </div>
+  );
+};
 
 useEffect(() => {
   const loadDashboard = async () => {
@@ -57,6 +79,76 @@ useEffect(() => {
 
   loadDashboard();
 }, []);
+
+useEffect(() => {
+  let isMounted = true;
+
+  const checkServices = async () => {
+    const nextStatus = {
+      backend: "down",
+      database: "unverified",
+      ai: "down",
+      modelLoaded: null,
+      classes: null,
+    };
+
+    try {
+      const response = await fetch(
+        "http://localhost:8080/actuator/health"
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+
+        nextStatus.backend =
+          data.status === "UP" ? "up" : "down";
+
+        // Database detail is available only if Actuator exposes it.
+        if (data.components?.db?.status) {
+          nextStatus.database =
+            data.components.db.status === "UP"
+              ? "up"
+              : "down";
+        }
+      }
+    } catch {
+      nextStatus.backend = "down";
+    }
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/health"
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+
+        nextStatus.ai =
+          data.status === "ok" ? "up" : "down";
+
+        nextStatus.modelLoaded = data.model_loaded;
+        nextStatus.classes = data.classes;
+      }
+    } catch {
+      nextStatus.ai = "down";
+    }
+
+    if (isMounted) {
+      setServiceStatus(nextStatus);
+    }
+  };
+
+  checkServices();
+
+  const intervalId = setInterval(checkServices, 10000);
+
+  return () => {
+    isMounted = false;
+    clearInterval(intervalId);
+  };
+}, []);
+
+
 
   const recognitionActivity = Array.from({ length: 7 }, (_, index) => {
   const date = new Date();
@@ -266,17 +358,12 @@ const maxRecognitionCount = Math.max(
       <div className="admin-status-service-icon">
         <Server size={16} />
       </div>
-
       <div>
         <p>Spring Boot Backend</p>
-        <span>Health check not configured</span>
+        <span>Actuator health endpoint</span>
       </div>
     </div>
-
-    <div className="admin-status-badge">
-      <span />
-      Unverified
-    </div>
+    <StatusBadge status={serviceStatus.backend} />
   </div>
 
   <div className="admin-status-item">
@@ -284,17 +371,24 @@ const maxRecognitionCount = Math.max(
       <div className="admin-status-service-icon">
         <Activity size={16} />
       </div>
-
       <div>
         <p>AI Recognition Service</p>
-        <span>Health check not configured</span>
+        <span>
+          {serviceStatus.modelLoaded === null
+            ? "Model status unavailable"
+            : serviceStatus.modelLoaded
+              ? `${serviceStatus.classes} classes loaded`
+              : "Model not loaded"}
+        </span>
       </div>
     </div>
-
-    <div className="admin-status-badge">
-      <span />
-      Unverified
-    </div>
+    <StatusBadge
+      status={
+        serviceStatus.ai === "up" && serviceStatus.modelLoaded === false
+          ? "down"
+          : serviceStatus.ai
+      }
+    />
   </div>
 
   <div className="admin-status-item">
@@ -302,26 +396,19 @@ const maxRecognitionCount = Math.max(
       <div className="admin-status-service-icon">
         <Database size={16} />
       </div>
-
       <div>
         <p>MySQL Database</p>
-        <span>Health check not configured</span>
+        <span>Database connectivity</span>
       </div>
     </div>
-
-    <div className="admin-status-badge">
-      <span />
-      Unverified
-    </div>
+    <StatusBadge status={serviceStatus.database} />
   </div>
 
-
-<div className="admin-status-footer">
-  <ShieldCheck size={15} />
-  <span>Service health checks are not configured.</span>
+  <div className="admin-status-footer">
+    <Activity size={15} />
+    <span>Health checks refresh every 10 seconds.</span>
+  </div>
 </div>
-
-          </div>
 
 
           <div className="admin-status-footer">
