@@ -7,6 +7,8 @@ import json
 import os
 import tempfile
 from fastapi.middleware.cors import CORSMiddleware
+import time
+from threading import Lock
 
 
 # ============================================================
@@ -69,6 +71,22 @@ except Exception as e:
 
     print("❌ Model loading failed")
     print(e)
+
+
+# ============================================================
+# RECOGNITION MONITORING METRICS
+# ============================================================
+
+metrics_lock = Lock()
+
+recognition_metrics = {
+    "total_requests": 0,
+    "successful_predictions": 0,
+    "no_hand_detected": 0,
+    "failed_requests": 0,
+    "total_response_time_ms": 0.0,
+    "average_response_time_ms": 0.0,
+}    
 
 
 # ============================================================
@@ -188,10 +206,22 @@ def root():
 @app.get("/health")
 def health():
 
+    with metrics_lock:
+        metrics = recognition_metrics.copy()
+
     return {
-        "status": "ok",
+        "status": "ok" if model is not None else "degraded",
         "model_loaded": model is not None,
-        "classes": len(labels)
+        "classes": len(labels),
+        "recognition": {
+            "total_requests": metrics["total_requests"],
+            "successful_predictions": metrics["successful_predictions"],
+            "no_hand_detected": metrics["no_hand_detected"],
+            "failed_requests": metrics["failed_requests"],
+            "average_response_time_ms": round(
+                metrics["average_response_time_ms"], 2
+            )
+        }
     }
 
 
@@ -199,17 +229,117 @@ def health():
 # PREDICT API
 # ============================================================
 
+# ============================================================
+# PREDICT API WITH MONITORING
+# ============================================================
+
 @app.post("/predict")
-async def predict(
-    file: UploadFile = File(...)
-):
+async def predict(file: UploadFile = File(...)):
 
-    if model is None:
+    start_time = time.perf_counter()
 
+    with metrics_lock:
+        recognition_metrics["total_requests"] += 1
+
+    request_result = "failed"
+
+    try:
+        if model is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Model is not loaded"
+            )
+
+        if not file.content_type or not file.content_type.startswith("image/"):
+            raise HTTPException(
+                status_code=400,
+                detail="Please upload an image file"
+            )
+
+        image_bytes = await file.read()
+
+        image_array = np.frombuffer(
+            image_bytes,
+            dtype=np.uint8
+        )
+
+        image = cv2.imdecode(
+            image_array,
+            cv2.IMREAD_COLOR
+        )
+
+        if image is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid image"
+            )
+
+        features = extract_landmarks(image)
+
+        if features is None:
+            request_result = "no_hand"
+
+            return {
+                "success": False,
+                "prediction": None,
+                "confidence": 0.0,
+                "message": "No hand detected"
+            }
+
+        prediction_index = model.predict(features)[0]
+
+        confidence = 0.0
+
+        if hasattr(model, "predict_proba"):
+            probabilities = model.predict_proba(features)[0]
+            confidence = float(np.max(probabilities))
+
+        if isinstance(prediction_index, (int, np.integer)):
+            prediction = labels[int(prediction_index)]
+        else:
+            prediction = str(prediction_index)
+
+        request_result = "success"
+
+        return {
+            "success": True,
+            "prediction": prediction,
+            "confidence": round(confidence, 4),
+            "message": "Prediction successful"
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail="Model is not loaded"
-        )
+            detail="Recognition processing failed"
+        ) from e
+
+    finally:
+        elapsed_ms = (
+            time.perf_counter() - start_time
+        ) * 1000
+
+        with metrics_lock:
+
+            if request_result == "success":
+                recognition_metrics["successful_predictions"] += 1
+
+            elif request_result == "no_hand":
+                recognition_metrics["no_hand_detected"] += 1
+
+            else:
+                recognition_metrics["failed_requests"] += 1
+
+            recognition_metrics["total_response_time_ms"] += elapsed_ms
+
+            total = recognition_metrics["total_requests"]
+
+            recognition_metrics["average_response_time_ms"] = (
+                recognition_metrics["total_response_time_ms"] / total
+            )
 
     # --------------------------------------------------------
     # Check image

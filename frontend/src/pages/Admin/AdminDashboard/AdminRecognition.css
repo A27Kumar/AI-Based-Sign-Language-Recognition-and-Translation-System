@@ -559,3 +559,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Offline service status */
+.admin-recognition-status.offline {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.admin-recognition-status.offline span {
+  background: #dc2626;
+}
+
+/* Recognition service error */
+.admin-recognition-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* API metrics section */
+.admin-recognition-api-panel {
+  margin-top: 24px;
+}
+
+.admin-recognition-api-panel .admin-recognition-stats {
+  margin-top: 20px;
+}
+
+.admin-recognition-api-note {
+  display: block;
+  margin-top: 14px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* Offline header indicator */
+.admin-recognition-live.offline {
+  color: #dc2626;
+}

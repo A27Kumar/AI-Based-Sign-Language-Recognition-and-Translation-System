@@ -1,6 +1,5 @@
 import {
   Activity,
-  CheckCircle2,
   Clock3,
   Database,
   Server,
@@ -18,21 +17,6 @@ import AdminStatCard from "../../../components/admin/AdminStatCard";
 
 import "./AdminDashboard.css";
 
-const AdminDashboard = () => {
-
-const [dashboardData, setDashboardData] = useState(null);
-const [users, setUsers] = useState([]);
-const [translations, setTranslations] = useState([]);
-
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState("");
-const [serviceStatus, setServiceStatus] = useState({
-  backend: "checking",
-  database: "checking",
-  ai: "checking",
-  modelLoaded: null,
-  classes: null,
-});
 const StatusBadge = ({ status }) => {
   const labels = {
     checking: "Checking",
@@ -48,6 +32,23 @@ const StatusBadge = ({ status }) => {
     </div>
   );
 };
+
+const AdminDashboard = () => {
+
+const [dashboardData, setDashboardData] = useState(null);
+const [users, setUsers] = useState([]);
+const [translations, setTranslations] = useState([]);
+
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+const [serviceStatus, setServiceStatus] = useState({
+  backend: "checking",
+  database: "checking",
+  ai: "checking",
+  modelLoaded: null,
+  classes: null,
+});
+
 
 useEffect(() => {
   const loadDashboard = async () => {
@@ -92,45 +93,60 @@ useEffect(() => {
       classes: null,
     };
 
+    // Spring Boot + MySQL Health Check
     try {
       const response = await fetch(
         "http://localhost:8080/actuator/health"
       );
 
+      console.log("Spring Boot health response:", response.status);
+
       if (response.ok) {
         const data = await response.json();
+
+        console.log("Spring Boot health data:", data);
 
         nextStatus.backend =
           data.status === "UP" ? "up" : "down";
 
-        // Database detail is available only if Actuator exposes it.
-        if (data.components?.db?.status) {
-          nextStatus.database =
-            data.components.db.status === "UP"
-              ? "up"
-              : "down";
-        }
+        const dbStatus = data.components?.db?.status;
+
+        nextStatus.database =
+          dbStatus === "UP"
+            ? "up"
+            : dbStatus === "DOWN"
+              ? "down"
+              : "unverified";
       }
-    } catch {
-      nextStatus.backend = "down";
+    } catch (error) {
+      console.error("Backend health check failed:", error);
     }
 
+    // Python AI Service Health Check
     try {
       const response = await fetch(
         "http://127.0.0.1:8000/health"
       );
 
+      console.log("AI Service response status:", response.status);
+
       if (response.ok) {
         const data = await response.json();
+
+        console.log("AI Service health data:", data);
 
         nextStatus.ai =
           data.status === "ok" ? "up" : "down";
 
         nextStatus.modelLoaded = data.model_loaded;
         nextStatus.classes = data.classes;
+
+        if (data.model_loaded !== true) {
+          nextStatus.ai = "down";
+        }
       }
-    } catch {
-      nextStatus.ai = "down";
+    } catch (error) {
+      console.error("AI Service health check failed:", error);
     }
 
     if (isMounted) {
@@ -409,12 +425,6 @@ const maxRecognitionCount = Math.max(
     <span>Health checks refresh every 10 seconds.</span>
   </div>
 </div>
-
-
-          <div className="admin-status-footer">
-            <CheckCircle2 size={15} />
-            <span>All monitored services are operational</span>
-          </div>
 
         </section>
 

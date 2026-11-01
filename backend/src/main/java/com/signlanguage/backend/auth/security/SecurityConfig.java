@@ -39,6 +39,9 @@ public class SecurityConfig {
                     // Public APIs
                     .requestMatchers("/api/auth/**").permitAll()
 
+                    // Public health endpoint
+                    .requestMatchers("/actuator/health").permitAll()
+
                     // Admin APIs
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
