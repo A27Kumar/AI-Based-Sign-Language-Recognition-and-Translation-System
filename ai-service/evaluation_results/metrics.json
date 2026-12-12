@@ -9,9 +9,9 @@
   "random_state": 42,
   "accuracy": 0.9828850855745721,
   "training_accuracy": 0.9969362745098039,
-  "training_time_seconds": 0.5397526000001562,
-  "test_prediction_time_seconds": 0.08170640000025742,
-  "average_prediction_time_ms_per_sample": 0.19977114914488364,
+  "training_time_seconds": 0.5390204999999924,
+  "test_prediction_time_seconds": 0.059316800000033254,
+  "average_prediction_time_ms_per_sample": 0.145028850855827,
   "macro_avg": {
     "precision": 0.9814814814814816,
     "recall": 0.9842592592592592,

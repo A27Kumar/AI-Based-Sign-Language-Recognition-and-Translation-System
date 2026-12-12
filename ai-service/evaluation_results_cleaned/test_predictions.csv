@@ -1,283 +1,389 @@
 actual,predicted
-good morning,good morning
-home,home
-please,please
-please,please
-yes,yes
-email,email
-food,food
-emergency,emergency
 where,where
-food,food
-fire,fire
-emergency,emergency
-mistake,mistake
-food,food
-yes,yes
+mother,mother
+surgery,surgery
+sick,sick
+doctor,doctor
+how are you,how are you
+no,no
+hospital,hospital
 good evening,good evening
+please wait,please wait
+medicine,medicine
+no,no
 pass,pass
-accident,accident
-emergency,emergency
-food,food
+pass,pass
+nice,nice
+surgery,surgery
 this,this
-accident,accident
-together,together
-how are you,how are you
-sun,sun
-thirsty,thirsty
-emergency,emergency
-seat,seat
-yes,yes
-food,food
-together,together
-shift,shift
-please,please
-please,please
-no,no
-email,email
-good afternoon,good afternoon
-home,home
 fire,fire
-good afternoon,good afternoon
-mistake,mistake
-sun,sun
-shift,shift
+pain,pain
+surgery,surgery
+good evening,good evening
+food,food
+pass,pass
+happy birthday,happy birthday
+food,food
+fever,fever
+family,family
+police,police
+how are you,mistake
+yes,yes
+please,please
+pass,pass
+yes,yes
+home,home
+yes,yes
+pain,pain
+good evening,good evening
+fire,fire
+yes,yes
+water,water
+fever,fever
+good evening,good evening
+pass,pass
+father,father
 no,no
+exercise,exercise
+pain,pain
+hospital,hospital
+please wait,please wait
+sun,sun
+food,food
+answer,answer
+team,team
+pain,pain
 answer,answer
 yes,yes
+mother,mother
+accident,accident
+home,home
+accident,accident
+doctor,doctor
+shift,shift
+home,home
+change,change
+where,where
+yes,yes
+family,family
+where,where
+together,together
+accident,accident
+fire,fire
+surgery,surgery
+team,team
+please wait,please wait
+water,water
+understand,understand
+nice,nice
+fever,fever
+father,father
+understand,understand
+father,father
+water,water
+good afternoon,good afternoon
+nice,nice
+police,police
+meet,meet
+yes,yes
+doctor,doctor
+mother,mother
+water,water
+accident,accident
+thirsty,thirsty
+doctor,doctor
+walk,walk
+please,please
+how are you,how are you
+together,change
+shift,shift
+father,father
+emergency,emergency
+fire,fire
+please,please
+this,this
+where,where
+home,home
+please,please
+no,no
+understand,understand
+fever,fever
+mistake,mistake
+water,water
+good evening,good evening
+email,email
+change,change
+home,home
+sick,sick
+please,please
+medicine,medicine
+good evening,good evening
+sick,sick
+home,home
+sun,sun
+thirsty,thirsty
+seat,seat
+please wait,please wait
+surgery,surgery
+father,father
+fever,fever
+accident,team
+medicine,medicine
+fire,fire
+walk,walk
+email,email
+police,police
+no,no
+hospital,hospital
+email,email
+please wait,please wait
+meet,meet
+police,police
+together,together
+please,please
+walk,walk
+hospital,hospital
+mistake,mistake
+where,where
+no,no
+please,please
+walk,walk
+meet,meet
+family,family
+pass,pass
 accident,accident
 pass,pass
-thirsty,thirsty
-seat,seat
+doctor,doctor
+accident,accident
+pain,pain
+understand,understand
+pain,pain
 food,food
-team,team
-together,together
+home,home
+police,police
+family,family
 yes,yes
+sun,sun
+good evening,good evening
+police,police
+nice,nice
+nice,nice
+shift,shift
+good evening,good evening
+please,please
+happy birthday,happy birthday
+email,email
+fire,fire
+doctor,doctor
+change,change
+fire,fire
+email,email
+medicine,medicine
 mistake,mistake
-sun,sun
-no,no
-police,police
-accident,accident
-home,home
 email,email
-water,water
-sun,sun
-good evening,good evening
-water,water
-emergency,emergency
-good evening,good evening
-shift,shift
-how are you,how are you
-shift,shift
-sun,sun
-emergency,emergency
-good evening,good evening
-please,please
-team,team
+this,this
 good morning,good morning
-police,police
-good afternoon,good afternoon
+fever,fever
+seat,seat
+fire,fire
 together,together
-please,please
-food,food
-water,water
-good evening,good evening
-home,home
-police,police
-email,email
-please,please
-good evening,good evening
-team,team
-email,email
 meet,meet
-happy birthday,happy birthday
-fire,fire
-nice,nice
-good evening,good evening
-sick,sick
-nice,nice
-no,no
-good morning,good morning
-home,home
-food,food
-team,team
-home,home
-emergency,emergency
-fire,fire
-fire,fire
-water,water
-team,team
-where,where
-good afternoon,good afternoon
 answer,answer
-happy birthday,happy birthday
-yes,yes
-where,where
-good evening,good evening
-happy birthday,happy birthday
-email,email
-change,change
-happy birthday,happy birthday
-sick,sick
-change,change
-yes,yes
-yes,yes
-how are you,fire
-home,home
-no,no
-accident,accident
-yes,yes
-happy birthday,happy birthday
-fire,fire
-food,food
-good afternoon,good evening
-answer,answer
-police,police
-home,home
 agree,agree
-shift,shift
-fire,fire
-fire,fire
-good evening,good evening
-police,police
-meet,meet
-police,police
-home,home
 food,food
-seat,seat
-no,no
-thirsty,thirsty
-good morning,good morning
-this,this
-food,food
-police,police
-how are you,how are you
-pass,pass
-accident,accident
-no,no
-how are you,how are you
-food,food
-this,this
-happy birthday,happy birthday
-seat,seat
-shift,shift
-how are you,how are you
 change,change
-where,where
-home,home
-shift,shift
-change,change
-no,no
-change,change
-answer,answer
-this,this
-accident,accident
-good morning,good morning
-no,no
-pass,pass
-water,water
-emergency,emergency
-good evening,good evening
-police,police
-this,this
+mother,mother
 fire,fire
-change,change
-please,please
-police,police
-together,together
-this,this
-change,change
-good morning,good morning
-water,water
-good evening,good evening
-nice,nice
-good evening,good evening
-nice,nice
-meet,meet
-happy birthday,happy birthday
-emergency,emergency
-water,water
-how are you,how are you
-seat,seat
-mistake,mistake
-shift,shift
-answer,answer
-please,please
-agree,agree
-emergency,emergency
-water,water
-sick,sick
-water,water
-together,together
-home,home
-home,home
-pass,pass
-please,please
-thirsty,thirsty
-pass,pass
-sick,sick
-sick,sick
-no,no
-answer,answer
-together,together
-where,where
-thirsty,thirsty
-water,water
-fire,fire
-nice,nice
-seat,seat
-please,please
-nice,nice
-pass,pass
-yes,yes
-answer,answer
-together,together
-accident,accident
-team,team
-home,home
-thirsty,thirsty
-email,email
-mistake,mistake
-good morning,good morning
-no,no
-please,please
-agree,agree
-home,home
-accident,accident
-yes,this
-good morning,good morning
-mistake,mistake
-no,no
-nice,nice
-accident,accident
-home,home
-police,police
-home,home
-home,home
 sun,sun
-pass,pass
 happy birthday,happy birthday
+police,police
+hospital,hospital
+good morning,good morning
+police,police
+sick,sick
+exercise,exercise
+home,home
+this,this
+how are you,how are you
+sun,sun
+home,home
+hospital,hospital
+please,please
+emergency,emergency
+food,food
+meet,meet
+hospital,hospital
+surgery,surgery
+this,this
+emergency,emergency
+happy birthday,happy birthday
+father,father
+fire,fire
+medicine,medicine
+no,no
+sun,sun
+home,home
+good morning,good morning
+yes,yes
+food,food
+together,together
+sun,sun
+good morning,good morning
+home,home
+home,home
+exercise,exercise
 good afternoon,good afternoon
-fire,fire
-water,water
-meet,meet
-sun,sun
-sun,sun
-home,home
-email,email
-meet,meet
+hospital,hospital
+family,family
+good morning,good morning
+walk,walk
 accident,accident
-where,fire
-water,water
+emergency,emergency
+fever,fever
+fever,fever
+mother,mother
+doctor,doctor
+understand,understand
 fire,fire
-change,change
-sick,sick
-meet,meet
-team,team
-team,team
-yes,yes
+answer,answer
+home,home
+fire,fire
+pain,pain
 nice,nice
 how are you,how are you
-answer,pass
-nice,nice
+father,father
+email,email
+water,water
+food,food
+team,team
+thirsty,thirsty
+pass,pass
+good afternoon,good afternoon
+agree,agree
+emergency,emergency
+mistake,mistake
+team,team
+team,team
+together,together
+water,water
+seat,seat
+hospital,hospital
+answer,answer
 home,home
+happy birthday,happy birthday
+emergency,emergency
+water,water
+accident,accident
+family,family
+doctor,doctor
+team,team
+how are you,how are you
+doctor,doctor
+water,water
+seat,seat
+police,police
+shift,shift
+answer,answer
+please wait,please wait
+home,home
+no,no
+emergency,emergency
+no,no
+nice,nice
+good afternoon,good afternoon
+change,change
+emergency,emergency
+good afternoon,good afternoon
+nice,nice
+sick,sick
+surgery,surgery
+food,food
+walk,walk
+where,where
+surgery,surgery
+happy birthday,happy birthday
+no,no
+home,home
+happy birthday,happy birthday
+exercise,exercise
+answer,answer
+good evening,good evening
+fever,fever
+exercise,exercise
+email,email
+water,water
+hospital,hospital
+this,this
+please,please
+family,family
+family,family
+please,please
+shift,shift
+please wait,please wait
+change,change
+food,food
+medicine,medicine
+water,water
+walk,walk
+home,home
+please,please
+good evening,good evening
+meet,meet
+good evening,good evening
+how are you,how are you
+good morning,good morning
+no,no
+good morning,good morning
+together,together
+accident,accident
+doctor,doctor
+change,change
+shift,shift
+exercise,exercise
+exercise,exercise
+good morning,good morning
+doctor,doctor
+thirsty,thirsty
+food,food
+seat,seat
+please wait,please wait
+answer,answer
+home,home
+sun,sun
+nice,nice
+emergency,emergency
+seat,seat
+how are you,how are you
+doctor,doctor
+home,home
+hospital,hospital
+medicine,medicine
+mistake,mistake
+police,police
+good evening,good evening
+team,team
+sick,sick
+emergency,emergency
+yes,yes
+hospital,hospital
+mother,mother
+understand,understand
+change,change
+food,food
+mistake,mistake
+shift,shift
+medicine,medicine
+agree,agree
+thirsty,thirsty
+team,team
+shift,shift
+exercise,exercise
+happy birthday,happy birthday
+yes,yes
+walk,walk
+no,no
+water,water
+yes,yes
+together,together
+good afternoon,good afternoon
+thirsty,thirsty
