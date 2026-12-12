@@ -1,0 +1,46 @@
+label,Original,Cleaned,Removed
+accident,53,53,0
+agree,40,15,25
+answer,40,40,0
+change,40,40,0
+doctor,60,60,0
+email,40,40,0
+emergency,50,50,0
+exercise,39,39,0
+family,40,40,0
+father,35,35,0
+fever,44,44,0
+fire,59,59,0
+food,60,60,0
+good afternoon,30,30,0
+good evening,60,60,0
+good morning,40,39,1
+happy birthday,40,40,0
+home,97,95,2
+hospital,60,60,0
+how are you,40,40,0
+medicine,40,40,0
+meet,40,30,10
+mistake,40,30,10
+mother,33,33,0
+nice,49,48,1
+no,60,60,0
+pain,35,35,0
+pass,40,40,0
+please,60,60,0
+please wait,39,39,0
+police,49,49,0
+seat,40,30,10
+shift,40,40,0
+sick,40,30,10
+sun,40,40,0
+surgery,40,39,1
+team,40,39,1
+thirsty,40,30,10
+this,40,30,10
+together,40,40,0
+understand,30,30,0
+walk,40,40,0
+water,60,60,0
+where,40,30,10
+yes,59,59,0
